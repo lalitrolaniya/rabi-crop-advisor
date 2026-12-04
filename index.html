@@ -287,7 +287,9 @@ footer{font-size:13px;color:var(--muted);text-align:center}
   <li><b>एल्यूमिनियम फॉस्फाइड:</b> केवल सरकारी या अनुमोदित विशेषज्ञ ही उपयोग कर सकते हैं।</li>
  </ol>
 </details>
-<div class="disc"><b>ध्यान दें:</b> खाद की मात्रा सामान्य सिफारिश है; मिट्टी जाँच रिपोर्ट हो तो उसी के अनुसार खाद दें। दवा की सभी मात्राएँ बाजार में मिलने वाली दवा की हैं। शीशी या पैकेट पर लिखी शक्ति (जैसे 30% EC) यहाँ लिखी शक्ति से मिलाएँ। हर दवा के आगे लगा चिह्न बताता है कि मात्रा लेबल, राज्य की पुस्तिका या शोध से ली गई है। दवाओं का मिलान सरकारी प्रतिबंध सूची और CIB&RC की लेबल सूची (30.09.2025 तक) से 4 दिसंबर 2026 को किया गया। अंतिम निर्णय दवा के लेबल और कृषि अधिकारी की सलाह से लें।</div>
+<div class="disc" id="discChem"><b>ध्यान दें:</b> दवा की सभी मात्राएँ बाजार में मिलने वाली दवा की हैं, सक्रिय तत्व की नहीं। शीशी या पैकेट पर लिखी शक्ति (जैसे 30% EC) यहाँ लिखी शक्ति से मिलाएँ। हर दवा के आगे लगा चिह्न बताता है कि मात्रा लेबल, राज्य की पुस्तिका या शोध से ली गई है। दवाओं का मिलान सरकारी प्रतिबंध सूची और CIB&RC की लेबल सूची (30.09.2025 तक) से 4 दिसंबर 2026 को किया गया। अंतिम निर्णय दवा के लेबल और कृषि अधिकारी की सलाह से लें।</div>
+<div class="disc" id="discFert" hidden><b>ध्यान दें:</b> खाद की मात्रा सामान्य सिफारिश है; मिट्टी जाँच रिपोर्ट हो तो उसी के अनुसार खाद दें। बोरी पर लिखा ग्रेड (जैसे यूरिया 46% नत्रजन, DAP 18:46:0) यहाँ माने गए ग्रेड से मिलाएँ; ग्रेड अलग हो तो मात्रा बदल जाएगी। <span class="tag s" style="margin-left:0">PAU</span> चिह्न वाली फसलों की मात्रा पंजाब कृषि विश्वविद्यालय की है, क्योंकि राजस्थान की पुस्तिका में उस फसल की खाद सिफारिश नहीं है। अंतिम निर्णय मिट्टी जाँच और कृषि अधिकारी की सलाह से लें।</div>
+<div class="disc" id="discDef" hidden><b>ध्यान दें:</b> लक्षण देखकर की गई पहचान केवल अनुमान है; पक्की पहचान मिट्टी या पौधे की जाँच से होती है। छिड़काव की मात्रा 15 लीटर टंकी के लिए है; घोल इससे तेज न बनाएँ। अंतिम निर्णय कृषि अधिकारी या कृषि विज्ञान केंद्र की सलाह से लें।</div>
 <details>
  <summary>स्रोत</summary>
  <ol class="src" id="srcList"></ol>
@@ -648,7 +650,7 @@ function setTab(t){
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===t)));
  $("stepCrop").hidden = t==="def"; $("stepLand").hidden = t==="def"; $("stepTank").hidden = !(t==="herb"||t==="pest"); $("pestResult").hidden = t!=="pest";
  $("result").hidden = t!=="herb"; $("fertResult").hidden = t!=="fert"; $("defResult").hidden = t!=="def";
- $("rulesBox").hidden = t!=="herb"; $("pestRules").hidden = t!=="pest"; $("fertRules").hidden = t!=="fert"; $("defRules").hidden = t!=="def"; $("restrictBox").hidden = !(t==="herb"||t==="pest"); $("gradeBox").hidden = t!=="fert";
+ $("rulesBox").hidden = t!=="herb"; $("discChem").hidden = !(t==="herb"||t==="pest"); $("discFert").hidden = t!=="fert"; $("discDef").hidden = t!=="def"; $("pestRules").hidden = t!=="pest"; $("fertRules").hidden = t!=="fert"; $("defRules").hidden = t!=="def"; $("restrictBox").hidden = !(t==="herb"||t==="pest"); $("gradeBox").hidden = t!=="fert";
  if(t==="def") defRender();
  calc();
 }
