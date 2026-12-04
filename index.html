@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>रबी खरपतवार दवा कैलकुलेटर</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow phone column. Three numbered steps on top, live result cards below. */
+:root{--bg:#edf2ea;--surface:#ffffff;--ink:#15241a;--muted:#56675a;--brand:#1f5a36;--brand-ink:#ffffff;--accent:#e8b21e;--accent-soft:#fff3cf;--line:#cdd8ca;--warn:#b3261e;--warn-soft:#fdeeeb;--chip:#e3ebdf;
+ --display:"Baloo 2","Mukta","Noto Sans Devanagari",sans-serif;--body:"Mukta","Noto Sans Devanagari","Nirmala UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1711;--surface:#18231b;--ink:#e8f0e6;--muted:#9fb2a3;--brand:#27704a;--brand-ink:#ffffff;--accent:#f0c541;--accent-soft:#3a3212;--line:#2c3b30;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#223026;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1711;--surface:#18231b;--ink:#e8f0e6;--muted:#9fb2a3;--brand:#27704a;--brand-ink:#ffffff;--accent:#f0c541;--accent-soft:#3a3212;--line:#2c3b30;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#223026;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px;display:flex;flex-direction:column;gap:14px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand);color:var(--brand-ink)}
+.top .in{max-width:720px;margin:0 auto;padding:18px 16px 16px}
+.top .k{font-size:13px;opacity:.85;letter-spacing:.2px}
+.top h1{font-family:var(--display);font-size:30px;line-height:1.2;margin:2px 0 4px;text-wrap:balance}
+.top p{margin:0;font-size:15px;opacity:.92}
+.top .bar{height:5px;background:var(--accent)}
+</style>
+<header class="top">
+ <div class="in">
+  <div class="k">राजस्थान की रबी फसलें · 19 फसलें · निःशुल्क</div>
+  <h1>खरपतवार दवा कैलकुलेटर</h1>
+  <p>फसल, जमीन और टंकी चुनें। दवा की सही मात्रा तुरंत देखें।</p>
+ </div>
+ <div class="bar"></div>
+</header>
+
+<main class="wrap">
+
+<style>
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.step+.step{margin-top:0}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#1b2a12;font-weight:700;display:grid;place-items:center;font-family:var(--display)}
+.sh h2{font-family:var(--display);font-size:20px;margin:0;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700}
+.crops{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}
+.crop{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 6px;cursor:pointer;text-align:center;font-weight:500;min-height:46px}
+.crop[aria-pressed="true"]{border-color:var(--brand);background:var(--accent-soft);font-weight:700;box-shadow:inset 0 -4px 0 var(--accent)}
+</style>
+<section class="step" aria-labelledby="h-crop">
+ <div class="sh"><span class="sn">1</span><h2 id="h-crop">फसल चुनें</h2></div>
+ <div class="chips" id="secChips" role="group" aria-label="फसल वर्ग"></div>
+ <div class="crops" id="cropGrid" role="group" aria-label="फसल"></div>
+</section>
+
+<style>
+.units{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:560px){.units{grid-template-columns:repeat(4,1fr)}}
+.unit{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 6px;cursor:pointer;text-align:center;line-height:1.25}
+.unit b{display:block;font-size:16px}
+.unit span{font-size:12.5px;color:var(--muted)}
+.unit[aria-pressed="true"]{border-color:var(--brand);background:var(--accent-soft);box-shadow:inset 0 -4px 0 var(--accent)}
+.area{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.area label{font-weight:700}
+.stepper{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.stepper button{width:46px;border:0;background:var(--chip);font-size:22px;cursor:pointer}
+.stepper input{width:92px;border:0;text-align:center;font-size:20px;font-weight:700;background:transparent;padding:6px 0}
+.area .eq{color:var(--muted);font-size:14px}
+</style>
+<section class="step" aria-labelledby="h-land">
+ <div class="sh"><span class="sn">2</span><h2 id="h-land">जमीन कितनी है</h2></div>
+ <div class="units" id="unitGrid" role="group" aria-label="जमीन की इकाई"></div>
+ <div class="area">
+  <label for="areaInput">क्षेत्रफल</label>
+  <div class="stepper">
+   <button type="button" id="areaMinus" aria-label="घटाएँ">−</button>
+   <input id="areaInput" type="number" inputmode="decimal" min="0.1" step="0.5" value="1">
+   <button type="button" id="areaPlus" aria-label="बढ़ाएँ">+</button>
+  </div>
+  <span class="eq num" id="areaEq"></span>
+ </div>
+</section>
+
+<style>
+.row2{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.fld label{display:block;font-weight:700;margin-bottom:6px}
+.fld select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);min-height:44px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tile{background:var(--chip);border-radius:10px;padding:8px 10px;line-height:1.25}
+.tile small{display:block;color:var(--muted);font-size:12.5px}
+.tile b{font-size:18px;font-family:var(--display)}
+</style>
+<section class="step" aria-labelledby="h-tank">
+ <div class="sh"><span class="sn">3</span><h2 id="h-tank">टंकी और पानी</h2></div>
+ <div class="row2">
+  <div class="fld"><label id="tankLbl">टंकी का आकार</label><div class="chips" id="tankChips" role="group" aria-labelledby="tankLbl"></div></div>
+  <div class="fld"><label for="waterSel">पानी की मात्रा</label>
+   <select id="waterSel">
+    <option value="375">375 लीटर प्रति हेक्टेयर (कम पानी)</option>
+    <option value="500" selected>500 लीटर प्रति हेक्टेयर (सामान्य)</option>
+    <option value="600">600 लीटर प्रति हेक्टेयर</option>
+    <option value="750">750 लीटर प्रति हेक्टेयर (अधिक पानी)</option>
+   </select></div>
+ </div>
+ <div class="sum" aria-live="polite">
+  <div class="tile"><small>कुल क्षेत्रफल</small><b class="num" id="tArea"></b></div>
+  <div class="tile"><small>कुल पानी</small><b class="num" id="tWater"></b></div>
+  <div class="tile"><small>कितनी टंकी</small><b class="num" id="tTanks"></b></div>
+ </div>
+</section>
+
+<style>
+.res h2{font-family:var(--display);font-size:24px;margin:8px 0 2px;line-height:1.2}
+.res .intro{margin:0 0 4px;color:var(--muted)}
+.grp{font-weight:700;font-size:14.5px;margin:14px 0 6px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.card h3{margin:0;font-size:17.5px;line-height:1.3}
+.card .en{color:var(--muted);font-size:13px}
+.card .when{display:inline-block;margin-top:6px;background:var(--chip);border-radius:6px;padding:2px 8px;font-size:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 5px;vertical-align:2px;margin-left:4px}
+.big{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:10px}
+.big div{border-radius:10px;padding:7px 9px;background:var(--chip);line-height:1.25;min-width:0}
+.big div.main{background:var(--accent-soft);box-shadow:inset 0 -4px 0 var(--accent)}
+.big small{display:block;font-size:12.5px;color:var(--muted)}
+.big b{font-family:var(--display);font-size:19px;overflow-wrap:anywhere}
+.big .main b{font-size:23px}
+.per{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px;margin-top:10px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+@media (min-width:560px){.per{grid-template-columns:repeat(4,1fr)}}
+.per span{color:var(--muted);display:block;font-size:12.5px}
+.tip{margin-top:8px;font-size:14px;background:var(--warn-soft);border-radius:8px;padding:6px 10px}
+.notes{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:10px 14px 10px 30px;margin:4px 0 0}
+.notes li{margin:3px 0}
+.none{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px}
+.copy{margin-top:10px;border:0;background:var(--brand);color:var(--brand-ink);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.copied{margin-left:8px;color:var(--muted);font-size:14px}
+</style>
+<section class="res" id="result" aria-live="polite"></section>
+
+<style>
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:18px}
+details ol{padding-left:22px;margin:8px 0 2px}
+details li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted)}
+.disc{font-size:14px;border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 12px}
+footer{font-size:13px;color:var(--muted);text-align:center}
+</style>
+<details open>
+ <summary>छिड़काव के 10 जरूरी नियम</summary>
+ <ol>
+  <li><b>सही नोजल:</b> खरपतवारनाशी के लिए फ्लैट फैन या फ्लड जेट नोजल लगाएँ।</li>
+  <li><b>नमी:</b> बुवाई के बाद वाली दवा नम मिट्टी पर ही असर करती है।</li>
+  <li><b>समय:</b> खड़ी फसल की दवा तब डालें जब खरपतवार 2-4 पत्ती के हों। साफ, बिना हवा वाले दिन छिड़कें।</li>
+  <li><b>नाप:</b> दवा सीरिंज, नपने या तराजू से नापकर डालें, अंदाज से नहीं।</li>
+  <li><b>एकसार छिड़काव:</b> एक ही जगह दोबारा छिड़काव न हो। दोहरा छिड़काव फसल को नुकसान करता है।</li>
+  <li><b>पीछे चलते हुए:</b> बुवाई के बाद वाली दवा छिड़कते समय पीछे की ओर चलें।</li>
+  <li><b>टंकी की धुलाई:</b> छिड़काव के बाद टंकी को साफ पानी से, फिर कपड़े धोने के सोडे के घोल (15 लीटर में 75 ग्राम) से धोएँ।</li>
+  <li><b>अलग टंकी:</b> 2,4-D वाली टंकी सरसों, चना, जीरा या सब्जी में कभी न चलाएँ।</li>
+  <li><b>सुरक्षा:</b> दस्ताने, मास्क, चश्मा और पूरी बाँह के कपड़े पहनें।</li>
+  <li><b>दवा अकेली काफी नहीं:</b> दवा के 30-45 दिन बाद एक निराई-गुड़ाई जरूर करें।</li>
+ </ol>
+</details>
+<div class="disc"><b>ध्यान दें:</b> सभी मात्राएँ बाजार में मिलने वाली दवा की हैं। शीशी या पैकेट पर लिखी शक्ति (जैसे 30% EC) यहाँ लिखी शक्ति से मिलाएँ। <span class="tag" style="margin-left:0">शोध</span> वाली मात्रा कृषि संस्थानों के परीक्षणों पर आधारित है और उस फसल के लेबल पर दर्ज होना जरूरी नहीं। अंतिम निर्णय दवा के लेबल और कृषि अधिकारी की सलाह से लें।</div>
+<details>
+ <summary>स्रोत</summary>
+ <ol class="src" id="srcList"></ol>
+</details>
+<footer><b style="display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px">संकलन: डॉ. ललित कुमार रोलानिया</b>1 पक्का बीघा = 2500 वर्ग मी. · 1 कच्चा बीघा = 1000 वर्ग मी. · 1 एकड़ = 4047 वर्ग मी. · 1 हेक्टेयर = 10000 वर्ग मी.</footer>
+</main>
+
+<script>
+const DATA = [{"title": "1. अनाज फसलें", "short": "अनाज", "crops": [{"name": "गेहूँ", "intro": "खरपतवार से गेहूँ की उपज 15 से 30% तक घटती है। बुवाई के बाद पहले 30 से 45 दिन सबसे नाजुक हैं। पहली सिंचाई के बाद एक निराई-गुड़ाई जरूर करें।", "rows": [{"group": "बुवाई के तुरंत बाद (अंकुरण से पहले): संकरी व चौड़ी पत्ती दोनों"}, {"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 0-3 दिन में, नम मिट्टी पर", "ha": 3300, "u": "ml", "tag": ""}, {"group": "चौड़ी पत्ती वाले खरपतवार (बथुआ, खरतुआ, हिरनखुरी, सेंजी आदि)"}, {"name": "2,4-D एथिल एस्टर 38% EC", "en": "2,4-D Ethyl Ester 38% EC", "when": "बुवाई के 30-35 दिन बाद", "ha": 1300, "u": "ml", "tag": ""}, {"name": "2,4-D सोडियम लवण 80% WP", "en": "2,4-D Sodium Salt 80% WP", "when": "बुवाई के 30-35 दिन बाद", "ha": 625, "u": "g", "tag": ""}, {"name": "मेटसल्फ्यूरॉन मिथाइल 20% WP", "en": "Metsulfuron methyl 20% WP", "when": "30-35 दिन बाद, चिपकने वाले पदार्थ के साथ", "ha": 20, "u": "g", "tag": ""}, {"name": "कारफेन्ट्राजोन इथाइल 40% DF", "en": "Carfentrazone ethyl 40% DF", "when": "25-35 दिन बाद", "ha": 50, "u": "g", "tag": ""}, {"name": "मेटसल्फ्यूरॉन 10% + कारफेन्ट्राजोन 40% DF", "en": "Metsulfuron 10% + Carfentrazone 40% DF", "when": "25-35 दिन बाद", "ha": 50, "u": "g", "tag": ""}, {"group": "संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"}, {"name": "क्लोडिनाफॉप प्रोपार्जिल 15% WP", "en": "Clodinafop propargyl 15% WP", "when": "30-35 दिन बाद", "ha": 400, "u": "g", "tag": ""}, {"name": "पिनोक्साडेन 5.1% EC", "en": "Pinoxaden 5.1% EC", "when": "30-35 दिन बाद", "ha": 900, "u": "ml", "tag": ""}, {"name": "आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)", "en": "Isoproturon 75% WP", "when": "30-35 दिन बाद", "ha": 1000, "u": "g", "tag": ""}, {"name": "आइसोप्रोट्यूरॉन 75% WP (भारी मिट्टी)", "en": "Isoproturon 75% WP", "when": "30-35 दिन बाद", "ha": 1333, "u": "g", "tag": ""}, {"group": "संकरी व चौड़ी पत्ती दोनों एक साथ"}, {"name": "सल्फोसल्फ्यूरॉन 75% WG", "en": "Sulfosulfuron 75% WG", "when": "30-35 दिन बाद, चिपकने वाले पदार्थ के साथ", "ha": 33, "u": "g", "tag": ""}, {"name": "सल्फोसल्फ्यूरॉन 75% + मेटसल्फ्यूरॉन 5% WG", "en": "Sulfosulfuron 75% + Metsulfuron 5% WG", "when": "30-35 दिन बाद", "ha": 40, "u": "g", "tag": ""}, {"name": "क्लोडिनाफॉप 15% + मेटसल्फ्यूरॉन 1% WP", "en": "Clodinafop 15% + Metsulfuron 1% WP", "when": "30-35 दिन बाद", "ha": 400, "u": "g", "tag": ""}, {"name": "मेसोसल्फ्यूरॉन 3% + आयोडोसल्फ्यूरॉन 0.6% WG", "en": "Mesosulfuron 3% + Iodosulfuron 0.6% WG", "when": "30-35 दिन बाद", "ha": 400, "u": "g", "tag": ""}], "notes": ["2,4-D का छिड़काव 30 दिन से पहले न करें, नहीं तो बालियाँ टेढ़ी हो सकती हैं।", "गेहूँ के साथ सरसों या चना बोया हो तो 2,4-D, मेटसल्फ्यूरॉन, कारफेन्ट्राजोन और सल्फोसल्फ्यूरॉन का प्रयोग न करें।", "क्लोडिनाफॉप या पिनोक्साडेन को 2,4-D या मेटसल्फ्यूरॉन के साथ टंकी में न मिलाएँ। दोनों छिड़काव में 3-5 दिन का अंतर रखें।", "जहाँ गेहूँ के बाद ज्वार, मक्का या कपास लेनी हो वहाँ सल्फोसल्फ्यूरॉन वाली दवा न डालें।", "हर साल दवा का समूह बदलें, इससे गुल्ली डंडा में प्रतिरोध नहीं बनता।"]}, {"name": "जौ", "intro": "जौ में चौड़ी पत्ती के खरपतवार बुवाई के 30-35 दिन (बौनी किस्म) या 40-45 दिन (अन्य किस्म) पर नियंत्रित करें। पहली सिंचाई के बाद 25-30 दिन पर एक निराई-गुड़ाई करें।", "rows": [{"group": "चौड़ी पत्ती वाले खरपतवार"}, {"name": "2,4-D एथिल एस्टर 38% EC", "en": "2,4-D Ethyl Ester 38% EC", "when": "30-35 दिन (बौनी), 40-45 दिन (अन्य किस्म)", "ha": 1300, "u": "ml", "tag": ""}, {"name": "मेटसल्फ्यूरॉन मिथाइल 20% WP", "en": "Metsulfuron methyl 20% WP", "when": "30-35 दिन बाद", "ha": 20, "u": "g", "tag": "शोध"}, {"group": "संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"}, {"name": "आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)", "en": "Isoproturon 75% WP", "when": "30-35 दिन बाद", "ha": 1000, "u": "g", "tag": ""}, {"name": "आइसोप्रोट्यूरॉन 75% WP (भारी मिट्टी)", "en": "Isoproturon 75% WP", "when": "30-35 दिन बाद", "ha": 1333, "u": "g", "tag": ""}, {"name": "पिनोक्साडेन 5.1% EC", "en": "Pinoxaden 5.1% EC", "when": "30-35 दिन बाद", "ha": 900, "u": "ml", "tag": "शोध"}], "notes": ["जौ में सल्फोसल्फ्यूरॉन वाली दवा बिल्कुल न डालें, इससे जौ को भारी नुकसान होता है।"]}]}, {"title": "2. दलहन फसलें", "short": "दलहन", "crops": [{"name": "चना", "intro": "खरपतवार से चने की उपज औसतन 48% तक घट सकती है। बुवाई के 30 से 45 दिन सबसे नाजुक हैं। पहली निराई-गुड़ाई 30-35 दिन पर और दूसरी इसके 20 दिन बाद करें।", "rows": [{"group": "बुवाई के तुरंत बाद (अंकुरण से पहले)"}, {"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में, सुबह के समय", "ha": 2500, "u": "ml", "tag": ""}, {"name": "पेंडीमेथालिन 38.7% CS", "en": "Pendimethalin 38.7% CS", "when": "बुवाई के 1-2 दिन में", "ha": 1750, "u": "ml", "tag": ""}, {"group": "खड़ी फसल में संकरी पत्ती (घास कुल) के खरपतवार"}, {"name": "क्विजालोफॉप इथाइल 5% EC", "en": "Quizalofop ethyl 5% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 800, "u": "ml", "tag": ""}, {"name": "प्रोपाक्विजाफॉप 10% EC", "en": "Propaquizafop 10% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 625, "u": "ml", "tag": ""}, {"group": "खड़ी फसल में चौड़ी पत्ती (नया विकल्प, वैज्ञानिक की सलाह से)"}, {"name": "टोप्रामेजोन 33.6% SC", "en": "Topramezone 33.6% SC", "when": "बुवाई के 15-25 दिन बाद", "ha": 75, "u": "ml", "tag": "शोध"}], "notes": ["चने के पास 2,4-D या मेटसल्फ्यूरॉन का छिड़काव न करें। गेहूँ वाली टंकी को धोए बिना चने में न चलाएँ।", "इमेजेथापायर से चने में पीलापन और बढ़वार रुकने की शिकायत मिली है, इसलिए बिना सलाह न डालें।", "चना + सरसों की मिलवाँ फसल में घास कुल के लिए क्विजालोफॉप ही सुरक्षित पाया गया है।", "टोप्रामेजोन पहले खेत के छोटे हिस्से में परखें।"]}, {"name": "मसूर", "intro": "खरपतवार से मसूर में औसतन 59% तक नुकसान दर्ज हुआ है। फसल छोटी और धीमी बढ़वार की होती है, इसलिए 30 और 60 दिन पर निराई करें।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में", "ha": 2500, "u": "ml", "tag": ""}, {"name": "क्विजालोफॉप इथाइल 5% EC (घास कुल)", "en": "Quizalofop ethyl 5% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 800, "u": "ml", "tag": ""}], "notes": ["मसूर इमेजेथापायर के प्रति संवेदनशील है, बिना वैज्ञानिक सलाह इसका प्रयोग न करें।"]}, {"name": "मटर (दाना)", "intro": "खरपतवार से मटर में औसतन 47% तक नुकसान होता है। 3 और 6 सप्ताह पर दो गुड़ाई करें।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में (हल्की मिट्टी में 2.5 लीटर/हे.)", "ha": 3300, "u": "ml", "tag": ""}, {"name": "क्विजालोफॉप इथाइल 5% EC (घास कुल)", "en": "Quizalofop ethyl 5% EC", "when": "बुवाई के 20-30 दिन बाद", "ha": 800, "u": "ml", "tag": ""}, {"name": "इमेजेथापायर 10% SL", "en": "Imazethapyr 10% SL", "when": "बुवाई के 20-30 दिन बाद", "ha": 500, "u": "ml", "tag": "शोध"}], "notes": []}]}, {"title": "3. तिलहन फसलें", "short": "तिलहन", "crops": [{"name": "सरसों / राई", "intro": "खरपतवार से सरसों में लगभग 24% नुकसान होता है। ओरोबैंकी (आग्या, मरगोजा) वाले खेतों में ग्लाइफोसेट की दो हल्की खुराक से 85-91% नियंत्रण मिला है। 20-25 दिन पर एक निराई और छँटाई करें।", "rows": [{"group": "बुवाई के तुरंत बाद (अंकुरण से पहले)"}, {"name": "पेंडीमेथालिन 38.7% CS", "en": "Pendimethalin 38.7% CS", "when": "बुवाई के 2 दिन के भीतर", "ha": 875, "u": "ml", "tag": ""}, {"name": "पेंडीमेथालिन 30% EC (हल्की मिट्टी)", "en": "Pendimethalin 30% EC", "when": "बुवाई के 2 दिन के भीतर", "ha": 1670, "u": "ml", "tag": ""}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 2 दिन के भीतर", "ha": 1500, "u": "ml", "tag": ""}, {"group": "खड़ी फसल में घास कुल के खरपतवार"}, {"name": "क्विजालोफॉप इथाइल 5% EC", "en": "Quizalofop ethyl 5% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 800, "u": "ml", "tag": "शोध"}, {"group": "ओरोबैंकी (आग्या) नियंत्रण: दोनों छिड़काव जरूरी"}, {"name": "ग्लाइफोसेट 41% SL (पहला छिड़काव)", "en": "Glyphosate 41% SL", "when": "बुवाई के 25-30 दिन बाद", "ha": 61, "u": "ml", "tag": "शोध"}, {"name": "ग्लाइफोसेट 41% SL (दूसरा छिड़काव)", "en": "Glyphosate 41% SL", "when": "बुवाई के 55 दिन बाद", "ha": 122, "u": "ml", "tag": "शोध"}], "notes": ["हल्की रेतीली मिट्टी में पेंडीमेथालिन की मात्रा न बढ़ाएँ, अधिक मात्रा से जमाव घटता है।", "ग्लाइफोसेट की मात्रा नापकर ही डालें। थोड़ी भी अधिक मात्रा से सरसों जल जाती है। छिड़काव के समय खेत में नमी हो और फसल पर पानी की कमी का तनाव न हो।", "ग्लाइफोसेट के घोल में 1% अमोनियम सल्फेट (15 लीटर टंकी में 150 ग्राम) मिलाएँ।", "ओरोबैंकी वाले खेत में 2-3 साल सरसों की जगह चना, गेहूँ या जौ लें।"]}, {"name": "तारामीरा", "intro": "तारामीरा के लिए कोई खरपतवारनाशी सिफारिश नहीं है। बुवाई के 20-25 दिन बाद एक निराई-गुड़ाई करें और घने पौधे निकालकर पौधे से पौधे की दूरी 8-10 सेमी रखें। समय पर निराई से ही पूरा लाभ मिलता है।", "rows": [], "notes": []}, {"name": "अलसी", "intro": "अलसी की शुरुआती बढ़वार धीमी होती है। 3 और 6 सप्ताह पर दो गुड़ाई करें। शोध में मेटसल्फ्यूरॉन 4 ग्राम सक्रिय तत्व से दो निराई के बराबर उपज मिली है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में", "ha": 2500, "u": "ml", "tag": "शोध"}, {"name": "मेटसल्फ्यूरॉन मिथाइल 20% WP (चौड़ी पत्ती)", "en": "Metsulfuron methyl 20% WP", "when": "बुवाई के 25-30 दिन बाद", "ha": 20, "u": "g", "tag": "शोध"}, {"name": "क्लोडिनाफॉप प्रोपार्जिल 15% WP (घास कुल)", "en": "Clodinafop propargyl 15% WP", "when": "बुवाई के 25-30 दिन बाद", "ha": 400, "u": "g", "tag": "शोध"}], "notes": []}]}, {"title": "4. बीजीय मसाला फसलें", "short": "मसाले", "crops": [{"name": "जीरा", "intro": "जीरा बहुत धीमे उगता है, इसलिए खरपतवार सबसे अधिक नुकसान करते हैं। मंडोर (जोधपुर) में पेंडीमेथालिन + एक निराई से दो हाथ निराई की तुलना में 57% अधिक उपज मिली। पहली निराई 30-35 दिन पर करें।", "rows": [{"group": "बुवाई के तुरंत बाद (अंकुरण से पहले)"}, {"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में", "ha": 2500, "u": "ml", "tag": ""}, {"name": "पेंडीमेथालिन 38.7% CS", "en": "Pendimethalin 38.7% CS", "when": "बुवाई के 1-2 दिन में", "ha": 1500, "u": "ml", "tag": ""}, {"group": "खड़ी फसल में (बथुआ, खरतुआ आदि)"}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 18-20 दिन बाद", "ha": 830, "u": "ml", "tag": ""}, {"name": "ऑक्सीफ्लोरफेन 23.5% EC", "en": "Oxyfluorfen 23.5% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 200, "u": "ml", "tag": ""}], "notes": ["खड़ी फसल में ऑक्साडायर्जिल की मात्रा 830 मिली/हे. से न बढ़ाएँ, अधिक मात्रा से जीरा झुलसता है।", "पेंडीमेथालिन की अधिक मात्रा से अगली बाजरा फसल का जमाव घट सकता है।"]}, {"name": "धनिया", "intro": "धनिया में बुवाई के बाद पेंडीमेथालिन और 40-45 दिन पर एक निराई से खरपतवार नियंत्रण दक्षता 88% तक मिली है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में", "ha": 3300, "u": "ml", "tag": "शोध"}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 1-2 दिन में", "ha": 1000, "u": "ml", "tag": "शोध"}], "notes": []}, {"name": "सौंफ", "intro": "पौधे 8-10 सेमी के हों तब पहली गुड़ाई करें। अजमेर के परीक्षण में बुवाई के बाद दवा और 45 दिन पर एक निराई सबसे लाभकारी रही। बुवाई के 60 दिन बाद एक बार और खरपतवार निकालें।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के तुरंत बाद, सुबह के समय", "ha": 3300, "u": "ml", "tag": ""}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 1-2 दिन में", "ha": 1250, "u": "ml", "tag": "शोध"}], "notes": []}, {"name": "मेथी", "intro": "अजमेर के परीक्षण में मेथी में बुवाई के बाद दवा और 45 दिन पर एक निराई सबसे लाभकारी रही। छिड़काव के समय मिट्टी में नमी जरूरी है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में, नम मिट्टी पर", "ha": 2500, "u": "ml", "tag": ""}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 1-2 दिन में", "ha": 1250, "u": "ml", "tag": "शोध"}], "notes": []}]}, {"title": "5. औषधीय एवं सुगंधित फसलें", "short": "औषधीय", "crops": [{"name": "ईसबगोल", "intro": "खरपतवार से ईसबगोल में 50% तक नुकसान हो सकता है। पहली निराई 20 दिन और दूसरी 40-45 दिन पर करें।", "rows": [{"name": "आइसोप्रोट्यूरॉन 75% WP", "en": "Isoproturon 75% WP", "when": "बुवाई के 1-2 दिन में या 20-25 दिन बाद", "ha": 667, "u": "g", "tag": ""}], "notes": ["यही एक दवा ईसबगोल में परखी हुई है। गेहूँ वाली अन्य दवाएँ न डालें।"]}, {"name": "सुवा", "intro": "सुवा की शुरुआती बढ़वार धीमी है। हर 25-30 दिन पर 2-3 निराई-गुड़ाई करें और पौधे से पौधे की दूरी 20 सेमी रखें। दवा के अच्छे असर के लिए मिट्टी में पर्याप्त नमी जरूरी है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के बाद, खरपतवार उगने से पहले", "ha": 3300, "u": "ml", "tag": ""}], "notes": []}]}, {"title": "6. चारा फसलें", "short": "चारा", "crops": [{"name": "रिजका", "intro": "रिजके में अमरबेल सबसे बड़ी समस्या है। अमरबेल रहित शुद्ध बीज ही बोएँ। पेंडीमेथालिन और इमेजेथापायर दोनों से अमरबेल पर अच्छा नियंत्रण मिला है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के बाद, उगने से पहले (भारी मिट्टी में 3.3 लीटर/हे. तक)", "ha": 2500, "u": "ml", "tag": ""}, {"name": "इमेजेथापायर 10% SL", "en": "Imazethapyr 10% SL", "when": "बुवाई के 12-20 दिन बाद", "ha": 750, "u": "ml", "tag": "शोध"}], "notes": ["दवा डालने के बाद चारा तभी काटें जब लेबल पर लिखी प्रतीक्षा अवधि पूरी हो जाए।"]}, {"name": "बरसीम", "intro": "खरपतवार (कासनी आदि) से बरसीम के हरे चारे और बीज में 25-35% कमी आती है। कासनी रहित बीज बोएँ। झाँसी के परीक्षण में इमेजेथापायर से 82% तक नियंत्रण मिला।", "rows": [{"name": "इमेजेथापायर 10% SL", "en": "Imazethapyr 10% SL", "when": "बुवाई के 20 दिन बाद", "ha": 1000, "u": "ml", "tag": "शोध"}], "notes": ["छिड़काव के बाद पहली कटाई लेबल की प्रतीक्षा अवधि के बाद ही पशुओं को खिलाएँ।"]}, {"name": "जई (चारा)", "intro": "जई तेजी से बढ़कर खरपतवार को दबा लेती है। जरूरत हो तो 20-25 दिन पर एक निराई करें। चौड़ी पत्ती के खरपतवार अधिक हों तभी दवा डालें।", "rows": [{"name": "मेटसल्फ्यूरॉन मिथाइल 20% WP", "en": "Metsulfuron methyl 20% WP", "when": "बुवाई के 20 दिन बाद", "ha": 20, "u": "g", "tag": ""}], "notes": ["जई के साथ बरसीम, रिजका या सरसों मिलाकर बोई हो तो यह दवा न डालें, ये फसलें इससे नष्ट हो जाती हैं।"]}]}, {"title": "7. प्याज एवं लहसुन", "short": "प्याज-लहसुन", "crops": [{"name": "प्याज (रबी)", "intro": "प्याज में खरपतवार से 30-60% तक उपज घटती है। रोपाई के 40-60 दिन बाद एक निराई जरूर करें।", "rows": [{"name": "ऑक्सीफ्लोरफेन 23.5% EC", "en": "Oxyfluorfen 23.5% EC", "when": "रोपाई से ठीक पहले या रोपाई के तुरंत बाद", "ha": 425, "u": "ml", "tag": ""}, {"name": "पेंडीमेथालिन 38.7% CS", "en": "Pendimethalin 38.7% CS", "when": "रोपाई के 1-2 दिन में", "ha": 1500, "u": "ml", "tag": ""}, {"name": "क्विजालोफॉप इथाइल 5% EC (घास कुल)", "en": "Quizalofop ethyl 5% EC", "when": "रोपाई के 20-30 दिन बाद", "ha": 800, "u": "ml", "tag": ""}], "notes": []}, {"name": "लहसुन", "intro": "गुड़ाई गहरी न करें। दवा के बाद 25-30 दिन की फसल में एक हल्की गुड़ाई करें। शोध में दवा + एक निराई से 78% नियंत्रण मिला।", "rows": [{"name": "ऑक्सीफ्लोरफेन 23.5% EC", "en": "Oxyfluorfen 23.5% EC", "when": "बुवाई के बाद, अंकुरण से पहले", "ha": 638, "u": "ml", "tag": ""}, {"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के बाद, अंकुरण से पहले", "ha": 3300, "u": "ml", "tag": ""}], "notes": []}]}];
+const SOURCES = ["कृषि विभाग राजस्थान: प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड जोन 1-सी, 2026-27", "पंजाब कृषि विश्वविद्यालय, लुधियाना: Package of Practices for Crops of Punjab, Rabi 2025-26", "CIB&RC, फरीदाबाद: Major Uses of Pesticides, Approved Uses of Registered Herbicides", "ICAR-IIWBR, करनाल: Chemical weed control in wheat, Indian Farming, नवंबर 2018", "ICAR-DWR, जबलपुर: Weed Management in Wheat (फोल्डर); AICRP-WM वार्षिक समीक्षा कार्यवाही 2022-2024", "ICAR-IIPR, कानपुर: Kumar et al. 2015 (चना + सरसों, IJAS); Nath et al. 2021 (टोप्रामेजोन, Crop Protection)", "ICAR-IARI: Integrated weed management in pulse crops, Indian Farming, फरवरी 2026; ICAR-RCER: Indian Farming, जुलाई 2023", "ICAR-DWR / CCS HAU: Management of Orobanche in mustard through glyphosate, Indian Farming, अगस्त 2018; IJWS 52(1) 2020", "ICAR-NRCSS, अजमेर: Meena एवं Mehta (जीरा, सौंफ, मेथी); ARS मंडोर, जोधपुर: Yadav et al. 2004, Parihar एवं Singh 1994 (जीरा)", "ICAR-IGFRI, झाँसी: Wasnik et al. 2017 (बरसीम); ICAR-DOGR, राजगुरुनगर (प्याज); SKNAU जोबनर एवं AU कोटा (धनिया)"];
+const UNITS = [
+ {id:"pb", name:"पक्का बीघा", m2:2500},
+ {id:"kb", name:"कच्चा बीघा", m2:1000},
+ {id:"ac", name:"एकड़", m2:4046.86},
+ {id:"ha", name:"हेक्टेयर", m2:10000}
+];
+const TANKS = [15,16,20,500];
+const S = {sec:"all", crop:0, unit:"pb", area:1, tank:15, water:500};
+try{Object.assign(S, JSON.parse(localStorage.getItem("rabiDose")||"{}"));}catch(e){}
+const CROPS = []; DATA.forEach((s,si)=>s.crops.forEach(c=>CROPS.push(Object.assign({si:si}, c))));
+if(!(S.crop>=0 && S.crop<CROPS.length)) S.crop=0;
+const $ = id=>document.getElementById(id);
+const el = (t,cls,txt)=>{const e=document.createElement(t); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;};
+
+function num(v){
+ let s = v<1 ? v.toFixed(2) : v<10 ? v.toFixed(1) : String(Math.round(v));
+ if(s.indexOf(".")>=0) s=s.replace(/0+$/,"").replace(/\.$/,"");
+ return s;
+}
+function amt(v,u){
+ if(u==="ml") return v>=1000 ? num2(v/1000)+" लीटर" : num(v)+" मिली";
+ return v>=1000 ? num2(v/1000)+" किग्रा" : num(v)+" ग्राम";
+}
+function num2(v){return v.toFixed(2).replace(/0+$/,"").replace(/\.$/,"");}
+function save(){try{localStorage.setItem("rabiDose", JSON.stringify(S));}catch(e){}}
+
+function drawPickers(){
+ const sc=$("secChips"); sc.textContent="";
+ const add=(id,label)=>{const b=el("button","chip",label); b.type="button"; b.setAttribute("aria-pressed", String(S.sec===id)); b.onclick=()=>{S.sec=id; drawPickers();}; sc.appendChild(b);};
+ add("all","सभी"); DATA.forEach((s,i)=>add(String(i), s.short));
+ const cg=$("cropGrid"); cg.textContent="";
+ CROPS.forEach((c,i)=>{ if(S.sec!=="all" && String(c.si)!==S.sec) return;
+  const b=el("button","crop",c.name); b.type="button"; b.setAttribute("aria-pressed", String(S.crop===i));
+  b.onclick=()=>{S.crop=i; drawPickers(); calc();}; cg.appendChild(b);});
+ const ug=$("unitGrid"); ug.textContent="";
+ UNITS.forEach(u=>{const b=el("button","unit"); b.type="button"; b.appendChild(el("b",null,u.name)); b.appendChild(el("span",null, Math.round(u.m2)+" वर्ग मी."));
+  b.setAttribute("aria-pressed", String(S.unit===u.id)); b.onclick=()=>{S.unit=u.id; drawPickers(); calc();}; ug.appendChild(b);});
+ const tc=$("tankChips"); tc.textContent="";
+ TANKS.forEach(t=>{const b=el("button","chip", t+" लीटर"+(t===500?" (ट्रैक्टर)":"")); b.type="button"; b.setAttribute("aria-pressed", String(S.tank===t)); b.onclick=()=>{S.tank=t; drawPickers(); calc();}; tc.appendChild(b);});
+}
+
+function calc(){
+ const u = UNITS.find(x=>x.id===S.unit), c = CROPS[S.crop];
+ const area = S.area>0 ? S.area : 0, m2 = area*u.m2, ha = m2/10000;
+ const water = ha*S.water, tanks = water/S.tank;
+ $("areaEq").textContent = "= "+num(m2)+" वर्ग मी. = "+num2(ha)+" हेक्टेयर";
+ $("tArea").textContent = num(area)+" "+u.name;
+ $("tWater").textContent = num(water)+" लीटर";
+ $("tTanks").textContent = num(tanks)+" टंकी";
+ const R=$("result"); R.textContent="";
+ R.appendChild(el("h2",null,c.name+": दवा और मात्रा"));
+ R.appendChild(el("p","intro",c.intro));
+ const lines=[c.name+" | "+num(area)+" "+u.name+" | पानी "+num(water)+" लीटर ("+num(tanks)+" टंकी, "+S.tank+" लीटर)"];
+ if(!c.rows.length){ R.appendChild(el("div","none","इस फसल में दवा की सिफारिश नहीं है। समय पर निराई-गुड़ाई ही करें।")); }
+ c.rows.forEach(r=>{
+  if(r.group){ R.appendChild(el("div","grp",r.group)); return; }
+  const card=el("div","card");
+  const h=el("h3",null,r.name); if(r.tag){h.appendChild(el("span","tag",r.tag));} card.appendChild(h);
+  card.appendChild(el("div","en",r.en));
+  card.appendChild(el("div","when","कब: "+r.when));
+  const total=r.ha*ha, perTank=r.ha*S.tank/S.water, perL=r.ha/S.water;
+  const big=el("div","big");
+  const mk=(cls,lab,val)=>{const d=el("div",cls); d.appendChild(el("small",null,lab)); d.appendChild(el("b","num",val)); big.appendChild(d);};
+  mk("main","कुल दवा ("+num(area)+" "+u.name+")", amt(total,r.u));
+  mk("", "हर "+S.tank+" लीटर टंकी में", amt(perTank,r.u));
+  mk("", "1 लीटर पानी में", amt(perL,r.u));
+  card.appendChild(big);
+  const per=el("div","per");
+  UNITS.forEach(x=>{const d=el("div"); d.appendChild(el("span",null,"प्रति "+x.name)); d.appendChild(el("b","num",amt(r.ha*x.m2/10000,r.u))); per.appendChild(d);});
+  card.appendChild(per);
+  if(perTank<2 && S.tank<100 && tanks>=1){
+   card.appendChild(el("div","tip","मात्रा बहुत कम है। कुल "+amt(total,r.u)+" दवा को 1 लीटर पानी में घोलें और हर टंकी में इस घोल का "+num(1000/tanks)+" मिली डालें।"));
+  }
+  R.appendChild(card);
+  lines.push(r.name+": कुल "+amt(total,r.u)+", हर टंकी "+amt(perTank,r.u)+" ("+r.when+")");
+ });
+ if(c.notes.length){ const ul=el("ul","notes"); c.notes.forEach(n=>ul.appendChild(el("li",null,n))); R.appendChild(ul); }
+ const cb=el("button","copy","यह हिसाब कॉपी करें"); cb.type="button"; const ok=el("span","copied","");
+ cb.onclick=()=>{ try{ navigator.clipboard.writeText(lines.join("\n")).then(()=>{ok.textContent="कॉपी हो गया";},()=>{ok.textContent="कॉपी नहीं हो सका";}); }catch(e){ok.textContent="कॉपी नहीं हो सका";} };
+ R.appendChild(cb); R.appendChild(ok);
+ save();
+}
+
+$("areaInput").value=S.area; $("waterSel").value=String(S.water);
+$("areaInput").addEventListener("input",e=>{S.area=parseFloat(e.target.value)||0; calc();});
+$("areaMinus").onclick=()=>{S.area=Math.max(0.5, Math.round((S.area-0.5)*100)/100); $("areaInput").value=S.area; calc();};
+$("areaPlus").onclick=()=>{S.area=Math.round((S.area+0.5)*100)/100; $("areaInput").value=S.area; calc();};
+$("waterSel").addEventListener("change",e=>{S.water=parseInt(e.target.value,10); calc();});
+SOURCES.forEach(s=>$("srcList").appendChild(el("li",null,s)));
+drawPickers(); calc();
+</script>
+</body>
+</html>
