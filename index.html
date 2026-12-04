@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f4426">
 <title>रबी फसल सलाहकार</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: one narrow phone column. Three numbered steps on top, live result cards below. */
-:root{--bg:#edf2ea;--surface:#ffffff;--ink:#15241a;--muted:#56675a;--brand:#1f5a36;--brand-ink:#ffffff;--accent:#e8b21e;--accent-soft:#fff3cf;--line:#cdd8ca;--warn:#b3261e;--warn-soft:#fdeeeb;--chip:#e3ebdf;--good:#1c6b3a;--amber:#8a5a00;
+/* Layout idea: one narrow phone column. Deep green header with a gold wheat ear, icon tabs, three numbered steps on top, live result cards below. */
+:root{--bg:#eef3e4;--surface:#ffffff;--ink:#0f2318;--muted:#4d5f52;--brand:#14532d;--brand-2:#1f7a43;--brand-ink:#ffffff;--leaf:#17603a;--tint:#dcebd6;--accent:#f2b705;--accent-soft:#fff0bf;--gold-a:#ffe696;--gold-b:#f6c531;--gold-ink:#2b2100;--line:#c4d3bd;--warn:#b3261e;--warn-soft:#fdeeeb;--chip:#e4eddc;--good:#1c6b3a;--amber:#8a5a00;--shadow:0 1px 2px rgba(15,35,24,.07),0 10px 20px -14px rgba(15,35,24,.45);
  --display:"Baloo 2","Mukta","Noto Sans Devanagari",sans-serif;--body:"Mukta","Noto Sans Devanagari","Nirmala UI",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1711;--surface:#18231b;--ink:#e8f0e6;--muted:#9fb2a3;--brand:#27704a;--brand-ink:#ffffff;--accent:#f0c541;--accent-soft:#3a3212;--line:#2c3b30;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#223026;--good:#7ad39b;--amber:#f0c541;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1711;--surface:#18231b;--ink:#e8f0e6;--muted:#9fb2a3;--brand:#27704a;--brand-ink:#ffffff;--accent:#f0c541;--accent-soft:#3a3212;--line:#2c3b30;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#223026;--good:#7ad39b;--amber:#f0c541;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
@@ -25,50 +26,59 @@ button,input,select{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{background:var(--brand);color:var(--brand-ink)}
-.top .in{max-width:720px;margin:0 auto;padding:18px 16px 16px}
-.top .k{font-size:13px;opacity:.85;letter-spacing:.2px}
-.top h1{font-family:var(--display);font-size:30px;line-height:1.2;margin:2px 0 4px;text-wrap:balance}
-.top p{margin:0;font-size:15px;opacity:.92}
-.top .bar{height:5px;background:var(--accent)}
+.top{color:#fff;overflow:hidden;background:repeating-linear-gradient(102deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px),linear-gradient(120deg,#0b3a20 0%,#17603a 62%,#23814a 100%)}
+.top .in{max-width:720px;margin:0 auto;padding:20px 16px 18px;display:flex;align-items:center;gap:12px}
+.top .tt{flex:1;min-width:0}
+.top h1{font-family:var(--display);font-size:32px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
+.top p{margin:0;font-size:15px;color:#dcecdf}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
+.facts li{font-size:13px;font-weight:700;color:#ffe08a;border:1px solid rgba(242,183,5,.75);background:rgba(0,0,0,.18);border-radius:999px;padding:1px 10px}
+.top .ear{flex:none;width:58px;height:92px}
+.top .bar{height:6px;background:linear-gradient(90deg,#f2b705,#ffe08a 50%,#f2b705)}
 </style>
 <header class="top">
  <div class="in">
-  <div class="k">राजस्थान की रबी फसलें · 19 फसलें · निःशुल्क</div>
-  <h1>रबी फसल सलाहकार</h1>
-  <p>खरपतवार, खाद-उर्वरक, कीट-रोग और पोषक तत्वों की कमी की पहचान।</p>
+  <div class="tt">
+   <h1>रबी फसल सलाहकार</h1>
+   <p>खरपतवार, खाद-उर्वरक, कीट-रोग और पोषक तत्वों की कमी की पहचान।</p>
+   <ul class="facts"><li>राजस्थान</li><li>19 फसलें</li><li>निःशुल्क</li></ul>
+  </div>
+  <svg class="ear" viewBox="0 0 64 100" aria-hidden="true"><path d="M32 98V28" stroke="#d9a400" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M32 90C25 82 16 81 8 87" stroke="#d9a400" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M22 70L14 57M42 70L50 57" stroke="#ffd95e" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="25" cy="78" rx="5" ry="9" fill="#f5c033" transform="rotate(-28 25 78)"/><ellipse cx="39" cy="78" rx="5" ry="9" fill="#f2b705" transform="rotate(28 39 78)"/><path d="M22 59L14 46M42 59L50 46" stroke="#ffd95e" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="25" cy="67" rx="5" ry="9" fill="#f5c033" transform="rotate(-28 25 67)"/><ellipse cx="39" cy="67" rx="5" ry="9" fill="#f2b705" transform="rotate(28 39 67)"/><path d="M22 48L14 35M42 48L50 35" stroke="#ffd95e" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="25" cy="56" rx="5" ry="9" fill="#f5c033" transform="rotate(-28 25 56)"/><ellipse cx="39" cy="56" rx="5" ry="9" fill="#f2b705" transform="rotate(28 39 56)"/><path d="M22 37L14 24M42 37L50 24" stroke="#ffd95e" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="25" cy="45" rx="5" ry="9" fill="#f5c033" transform="rotate(-28 25 45)"/><ellipse cx="39" cy="45" rx="5" ry="9" fill="#f2b705" transform="rotate(28 39 45)"/><path d="M22 26L14 13M42 26L50 13" stroke="#ffd95e" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="25" cy="34" rx="5" ry="9" fill="#f5c033" transform="rotate(-28 25 34)"/><ellipse cx="39" cy="34" rx="5" ry="9" fill="#f2b705" transform="rotate(28 39 34)"/><path d="M32 12V2" stroke="#ffd95e" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="32" cy="21" rx="5" ry="9" fill="#f7c93a"/></svg>
  </div>
  <div class="bar"></div>
 </header>
 
 <style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 12px -12px rgba(15,35,24,.55)}
 .tabs .in{max-width:720px;margin:0 auto;padding:8px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 2px;cursor:pointer;font-weight:700;min-height:48px;line-height:1.2;font-size:14.5px}
-.tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid var(--line);background:var(--surface);color:var(--leaf);border-radius:12px;padding:6px 2px 7px;cursor:pointer;font-weight:700;min-height:60px;line-height:1.15;font-size:13.5px}
+.tab svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab span{color:var(--ink)}
+.tab[aria-selected="true"]{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:#ffd95e;border-color:var(--brand);box-shadow:inset 0 -4px 0 var(--accent)}
+.tab[aria-selected="true"] span{color:#fff}
 [hidden]{display:none!important}
 </style>
 <nav class="tabs"><div class="in" role="tablist" aria-label="विषय">
- <button class="tab" role="tab" type="button" data-tab="herb" id="tab-herb">खरपतवार</button>
- <button class="tab" role="tab" type="button" data-tab="fert" id="tab-fert">खाद-उर्वरक</button>
- <button class="tab" role="tab" type="button" data-tab="pest" id="tab-pest">कीट-रोग</button>
- <button class="tab" role="tab" type="button" data-tab="def" id="tab-def">कमी के लक्षण</button>
+ <button class="tab" role="tab" type="button" data-tab="herb" id="tab-herb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>खरपतवार</span></button>
+ <button class="tab" role="tab" type="button" data-tab="fert" id="tab-fert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8l2.5 4.5V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-7.5z"/><path d="M9 7 8 3.5h8L15 7"/><path d="M9.5 15h5"/></svg><span>खाद-उर्वरक</span></button>
+ <button class="tab" role="tab" type="button" data-tab="pest" id="tab-pest"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="4.5" ry="6"/><circle cx="12" cy="6" r="2"/><path d="M12 8v12M7.6 12 4 10.5M7.5 15H4M8.2 18 5 20M16.4 12 20 10.5M16.5 15H20M15.8 18 19 20"/></svg><span>कीट-रोग</span></button>
+ <button class="tab" role="tab" type="button" data-tab="def" id="tab-def"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19 14.5 9.5"/><circle cx="14.5" cy="14" r="1" fill="currentColor"/><circle cx="10" cy="11.5" r="1" fill="currentColor"/></svg><span>कमी के लक्षण</span></button>
 </div></nav>
 
 <main class="wrap">
 
 <style>
-.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;box-shadow:var(--shadow)}
 .step+.step{margin-top:0}
 .sh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#1b2a12;font-weight:700;display:grid;place-items:center;font-family:var(--display)}
-.sh h2{font-family:var(--display);font-size:20px;margin:0;line-height:1.2}
+.sn{flex:none;width:30px;height:30px;border-radius:50%;background:#f2b705;color:#1b2a12;font-weight:700;display:grid;place-items:center;font-family:var(--display);box-shadow:0 0 0 3px var(--tint)}
+.sh h2{font-family:var(--display);font-size:21px;margin:0;line-height:1.2;color:var(--leaf)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
-.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700}
+.chip[aria-pressed="true"]{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);border-color:var(--brand);font-weight:700}
 .crops{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}
 .crop{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 6px;cursor:pointer;text-align:center;font-weight:500;min-height:46px}
-.crop[aria-pressed="true"]{border-color:var(--brand);background:var(--accent-soft);font-weight:700;box-shadow:inset 0 -4px 0 var(--accent)}
+.crop[aria-pressed="true"]{border-color:var(--brand);background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);font-weight:700;box-shadow:inset 0 -4px 0 var(--accent)}
 </style>
 <section class="step" id="stepCrop" aria-labelledby="h-crop">
  <div class="sh"><span class="sn">1</span><h2 id="h-crop">फसल चुनें</h2></div>
@@ -82,11 +92,12 @@ button,input,select{font:inherit;color:inherit}
 .unit{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 6px;cursor:pointer;text-align:center;line-height:1.25}
 .unit b{display:block;font-size:16px}
 .unit span{font-size:12.5px;color:var(--muted)}
-.unit[aria-pressed="true"]{border-color:var(--brand);background:var(--accent-soft);box-shadow:inset 0 -4px 0 var(--accent)}
+.unit[aria-pressed="true"]{border-color:var(--brand);background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);box-shadow:inset 0 -4px 0 var(--accent)}
+.unit[aria-pressed="true"] span{color:#d3e9d8}
 .area{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .area label{font-weight:700}
 .stepper{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.stepper button{width:46px;border:0;background:var(--chip);font-size:22px;cursor:pointer}
+.stepper button{width:46px;border:0;background:var(--tint);color:var(--leaf);font-size:24px;font-weight:700;cursor:pointer}
 .stepper input{width:110px;border:0;text-align:center;font-size:20px;font-weight:700;background:transparent;padding:6px 0}
 .area .eq{color:var(--muted);font-size:14px}
 </style>
@@ -109,10 +120,11 @@ button,input,select{font:inherit;color:inherit}
 @media (min-width:560px){.row2{grid-template-columns:1fr 1fr}}
 .fld label{display:block;font-weight:700;margin-bottom:6px}
 .fld select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);min-height:44px}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.tile{background:var(--chip);border-radius:10px;padding:8px 10px;line-height:1.25}
-.tile small{display:block;color:var(--muted);font-size:12.5px}
-.tile b{font-size:18px;font-family:var(--display)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-radius:12px;overflow:hidden;color:#fff;background:linear-gradient(140deg,#0b3a20,#1c6f3d)}
+.tile{padding:9px 10px;line-height:1.25;min-width:0}
+.tile+.tile{border-left:1px solid rgba(255,255,255,.2)}
+.tile small{display:block;color:#cfe6d5;font-size:12.5px}
+.tile b{font-size:19px;font-family:var(--display);color:#ffd95e;overflow-wrap:anywhere}
 </style>
 <section class="step" id="stepTank" aria-labelledby="h-tank">
  <div class="sh"><span class="sn">3</span><h2 id="h-tank">टंकी और पानी</h2></div>
@@ -134,13 +146,14 @@ button,input,select{font:inherit;color:inherit}
 </section>
 
 <style>
-.res h2{font-family:var(--display);font-size:24px;margin:8px 0 2px;line-height:1.2}
+.res h2{font-family:var(--display);font-size:25px;margin:8px 0 4px;line-height:1.2;color:var(--leaf)}
+.res h2::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--accent);margin-top:3px}
 .res .intro{margin:0 0 4px;color:var(--muted)}
-.grp{font-weight:700;font-size:14.5px;margin:14px 0 6px;padding-left:10px;border-left:4px solid var(--accent)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.grp{font-weight:700;font-size:14.5px;margin:16px 0 8px;padding:6px 12px;border-left:5px solid var(--accent);background:var(--tint);border-radius:0 8px 8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .card h3{margin:0;font-size:17.5px;line-height:1.3}
 .card .en{color:var(--muted);font-size:13px}
-.card .when{display:inline-block;margin-top:6px;background:var(--chip);border-radius:6px;padding:2px 8px;font-size:14px}
+.card .when{display:inline-block;margin-top:6px;background:var(--tint);border-radius:6px;padding:2px 8px;font-size:14px}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 5px;vertical-align:2px;margin-left:4px;white-space:nowrap}
 .tag.l{color:var(--good);border-color:var(--good)}
 .tag.s{color:var(--amber);border-color:var(--amber)}
@@ -149,7 +162,8 @@ button,input,select{font:inherit;color:inherit}
 .legend .tag{margin-left:0;margin-right:4px}
 .big{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:10px}
 .big div{border-radius:10px;padding:7px 9px;background:var(--chip);line-height:1.25;min-width:0}
-.big div.main{background:var(--accent-soft);box-shadow:inset 0 -4px 0 var(--accent)}
+.big div.main{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:var(--gold-ink)}
+.big div.main small{color:var(--gold-ink);opacity:.82}
 .big small{display:block;font-size:12.5px;color:var(--muted)}
 .big b{font-family:var(--display);font-size:19px;overflow-wrap:anywhere}
 .big .main b{font-size:23px}
@@ -160,23 +174,24 @@ button,input,select{font:inherit;color:inherit}
 .notes{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:10px 14px 10px 30px;margin:4px 0 0}
 .notes li{margin:3px 0}
 .none{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px}
-.copy{margin-top:10px;border:0;background:var(--brand);color:var(--brand-ink);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.copy{margin-top:10px;border:0;background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:46px;box-shadow:inset 0 -3px 0 var(--accent)}
 .copied{margin-left:8px;color:var(--muted);font-size:14px}
 </style>
 <section class="res" id="result" aria-live="polite"></section>
 
 <style>
-.opt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
 .opt .lab{font-weight:700;margin-bottom:4px}
 .npk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.npk div{border-radius:10px;background:var(--chip);padding:7px 10px;line-height:1.25}
+.npk div{border-radius:10px;background:var(--tint);padding:7px 10px;line-height:1.25}
 .npk small{display:block;color:var(--muted);font-size:12.5px}
-.npk b{font-family:var(--display);font-size:20px}
+.npk b{font-family:var(--display);font-size:20px;color:var(--leaf)}
 .sched h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .sched h3 span{font-size:13px;font-weight:400;color:var(--muted)}
 .items{display:grid;gap:6px;margin-top:8px}
 .item{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-radius:10px;background:var(--chip);padding:7px 10px}
-.item.main{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.item.main{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:var(--gold-ink)}
+.item.main small{color:var(--gold-ink);opacity:.82}
 .item b{font-family:var(--display);font-size:19px;white-space:nowrap}
 .item small{color:var(--muted);display:block;font-size:12.5px}
 .srcline{font-size:13px;color:var(--muted);margin:2px 0 0}
@@ -192,10 +207,10 @@ table.gr td.n,table.gr th.n{text-align:right;font-variant-numeric:tabular-nums}
 .key{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .key div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.35}
 .key b{display:block;font-family:var(--display);font-size:17px}
-.dcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .dhead{display:flex;gap:12px;align-items:center}
 .dhead svg{flex:none}
-.dhead h3{margin:0;font-family:var(--display);font-size:20px;line-height:1.2}
+.dhead h3{margin:0;font-family:var(--display);font-size:20px;line-height:1.2;color:var(--leaf)}
 .where{display:inline-block;margin-top:3px;font-size:13.5px;background:var(--accent-soft);border-radius:6px;padding:1px 8px}
 .dcard ul{margin:8px 0 0;padding-left:20px}
 .dcard li{margin:3px 0}
@@ -207,13 +222,15 @@ table.gr td.n,table.gr th.n{text-align:right;font-variant-numeric:tabular-nums}
 <section class="res" id="defResult" hidden></section>
 
 <style>
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:18px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:18px;color:var(--leaf)}
+#restrictBox{border-left:5px solid var(--warn)}
+#restrictBox summary{color:var(--warn)}
 details ol{padding-left:22px;margin:8px 0 2px}
 details li{margin:4px 0}
 .src{font-size:13.5px;color:var(--muted)}
 .disc{font-size:14px;border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 12px}
-footer{font-size:13px;color:var(--muted);text-align:center}
+footer{font-size:13px;color:var(--muted);text-align:center;border-top:3px solid var(--accent);padding-top:12px;margin-top:4px}
 </style>
 <details open id="rulesBox">
  <summary>खरपतवारनाशी छिड़काव के 10 जरूरी नियम</summary>
