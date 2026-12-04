@@ -36,21 +36,22 @@ button,input,select{font:inherit;color:inherit}
  <div class="in">
   <div class="k">राजस्थान की रबी फसलें · 19 फसलें · निःशुल्क</div>
   <h1>रबी फसल सलाहकार</h1>
-  <p>खरपतवार दवा, खाद-उर्वरक और पोषक तत्वों की कमी की पहचान।</p>
+  <p>खरपतवार, खाद-उर्वरक, कीट-रोग और पोषक तत्वों की कमी की पहचान।</p>
  </div>
  <div class="bar"></div>
 </header>
 
 <style>
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .in{max-width:720px;margin:0 auto;padding:8px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 4px;cursor:pointer;font-weight:700;min-height:46px;line-height:1.2}
+.tabs .in{max-width:720px;margin:0 auto;padding:8px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 2px;cursor:pointer;font-weight:700;min-height:48px;line-height:1.2;font-size:14.5px}
 .tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 [hidden]{display:none!important}
 </style>
 <nav class="tabs"><div class="in" role="tablist" aria-label="विषय">
- <button class="tab" role="tab" type="button" data-tab="herb" id="tab-herb">खरपतवार दवा</button>
+ <button class="tab" role="tab" type="button" data-tab="herb" id="tab-herb">खरपतवार</button>
  <button class="tab" role="tab" type="button" data-tab="fert" id="tab-fert">खाद-उर्वरक</button>
+ <button class="tab" role="tab" type="button" data-tab="pest" id="tab-pest">कीट-रोग</button>
  <button class="tab" role="tab" type="button" data-tab="def" id="tab-def">कमी के लक्षण</button>
 </div></nav>
 
@@ -180,6 +181,7 @@ table.gr td.n,table.gr th.n{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 </style>
 <section class="res" id="fertResult" aria-live="polite" hidden></section>
+<section class="res" id="pestResult" aria-live="polite" hidden></section>
 
 <style>
 .key{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -332,7 +334,7 @@ $("areaInput").step=stepNow();
 $("areaMinus").onclick=()=>{const st=stepNow(); S.area=Math.max(st, Math.round((S.area-st)*100)/100); $("areaInput").value=S.area; calc();};
 $("areaPlus").onclick=()=>{const st=stepNow(); S.area=Math.round((S.area+st)*100)/100; $("areaInput").value=S.area; calc();};
 $("waterSel").addEventListener("change",e=>{S.water=parseInt(e.target.value,10); calc();});
-SOURCES.concat(["खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
+SOURCES.concat(["खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
 
 /* ---------- Fertilizer advisor ---------- */
 const SRC_RAJ = "स्रोत: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27";
@@ -581,18 +583,187 @@ function defRender(){
  R.appendChild(el("div","tip","पीलापन रोग, खारे पानी, जलभराव या पाले से भी हो सकता है। पक्की पहचान के लिए मिट्टी की जाँच कराएँ और कृषि विज्ञान केंद्र को पौधा दिखाएँ।"));
 }
 
-function renderExtra(){ if(S.tab==="fert") fertRender(); }
+function renderExtra(){ if(S.tab==="fert") fertRender(); if(S.tab==="pest") pestRender(); }
 function setTab(t){
  S.tab=t;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===t)));
- $("stepCrop").hidden = t==="def"; $("stepLand").hidden = t==="def"; $("stepTank").hidden = t!=="herb";
+ $("stepCrop").hidden = t==="def"; $("stepLand").hidden = t==="def"; $("stepTank").hidden = !(t==="herb"||t==="pest"); $("pestResult").hidden = t!=="pest";
  $("result").hidden = t!=="herb"; $("fertResult").hidden = t!=="fert"; $("defResult").hidden = t!=="def";
- $("rulesBox").hidden = t!=="herb"; $("gradeBox").hidden = t==="herb";
+ $("rulesBox").hidden = !(t==="herb"||t==="pest"); $("gradeBox").hidden = t!=="fert";
  if(t==="def") defRender();
  calc();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 GRADES.forEach(g=>{const tr=el("tr"); tr.appendChild(el("td",null,g[0])); [1,2,3].forEach(i=>tr.appendChild(el("td","n",g[i]||"-"))); tr.appendChild(el("td",null,g[4]||"-")); $("gradeRows").appendChild(tr);});
+
+/* ---------- Insect pests and diseases ---------- */
+// row kinds: {n,en,ha,u} spray dose per hectare | {n,en,pl,u} spray dose per litre | {n,en,dust} kg per ha, dusted | {n,en,irr,u} per ha with irrigation | {txt}
+const P_RAJ = "स्रोत: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27";
+const P_PAU = "स्रोत: PAU लुधियाना, Package of Practices Rabi 2025-26 (इस फसल के लिए कोई दवा नहीं बताई गई है)";
+const QD = {n:"क्यूनॉलफॉस 1.5% चूर्ण", en:"Quinalphos 1.5% DP", dust:24};
+const MZ2 = {n:"मैन्कोजेब 75% WP", en:"Mancozeb 75% WP", pl:2, u:"g"};
+const SD = {n:"गंधक चूर्ण", en:"Sulphur dust", dust:24};
+const WS = {n:"घुलनशील गंधक 80% WP", en:"Wettable sulphur 80% WP", pl:2, u:"g"};
+const DIM = {n:"डाइमिथोएट 30% EC", en:"Dimethoate 30% EC", ha:1200, u:"ml"};
+const THX = {n:"थायमिथोक्जाम 25% WG", en:"Thiamethoxam 25% WG", ha:100, u:"g"};
+const CPI = {n:"क्लोरपायरीफॉस 20% EC", en:"Chlorpyrifos 20% EC", irr:2400, u:"ml"};
+const PEST = {
+ "गेहूँ": {src:P_RAJ, list:[
+  {t:"कीट", name:"खड़ी फसल में दीमक", rows:[CPI], note:"दवा सिंचाई के पानी के साथ दें, छिड़काव नहीं।"},
+  {t:"कीट", name:"तना छेदक मक्खी और थ्रिप्स", sym:"अंकुरण के समय नुकसान करते हैं।", rows:[{txt:"बचाव के लिए बुवाई मध्य नवंबर से मध्य दिसंबर के बीच करें।"}]},
+  {t:"कीट", name:"लाल बरूथी (माइट), मोयला और तेला", sym:"बरूथी का प्रकोप दिसंबर मध्य से शुरू होता है।", rows:[{n:"मिथाइल डिमेटान 25% EC", en:"Methyl demeton 25% EC", pl:2, u:"ml"},{n:"डाइमिथोएट 30% EC", en:"Dimethoate 30% EC", pl:2, u:"ml"}], note:"जरूरत हो तो 15 दिन बाद छिड़काव दोहराएँ।"},
+  {t:"कीट", name:"सैन्य कीट, फली बीटल, ग्रास हॉपर", rows:[QD]},
+  {t:"कीट", name:"चूहे", sym:"फसल उगते और पकते समय अधिक सक्रिय रहते हैं।", rows:[{txt:"1 भाग जिंक फॉस्फाइड, 47 भाग आटा और 2 भाग तिल या मूँगफली का तेल मिलाकर चुग्गा बनाएँ। पहले 2-3 दिन बिना जहर का चुग्गा रखें, फिर जहर वाला चुग्गा हर आबाद बिल के पास 6 ग्राम रखें। अभियान सामूहिक रूप से चलाएँ।"}]},
+  {t:"रोग", name:"झुलसा और पत्ती धब्बा", rows:[MZ2], note:"पहला छिड़काव जनवरी के पहले सप्ताह में। जरूरत हो तो 15 दिन के अंतर पर 3-4 छिड़काव।"},
+  {t:"रोग", name:"रोली (रतुआ)", rows:[{txt:"सबसे अच्छा उपाय रोली रोधी किस्में हैं: राज 4083, राज 3077, राज 1482, राज 4120।"},{n:"गंधक चूर्ण", en:"Sulphur dust", dust:24},{n:"मैन्कोजेब 75% WP", en:"Mancozeb 75% WP", pl:3, u:"g"},{n:"प्रोपीकोनाजोल 25% EC", en:"Propiconazole 25% EC", pl:1, u:"ml"}], note:"गंधक का भुरकाव 15 दिन के अंतर पर 2-3 बार, सुबह या शाम।"},
+  {t:"रोग", name:"अनावृत कण्डवा और पत्ती कण्डवा", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बोक्सीन (37.5%) प्रति किलो बीज। रोगी बालियों वाले पौधे उखाड़कर जला दें।"}]},
+  {t:"रोग", name:"मोल्या (सूत्रकृमि)", sym:"पौधे छोटे और पीले रह जाते हैं, जड़ों में गाँठें बनती हैं।", rows:[{txt:"1-2 साल उस खेत में गेहूँ न लें। चना, सरसों, प्याज या मेथी लें, या जौ की रोधी किस्म आर.डी. 2052 बोएँ। मई-जून में 15 दिन के अंतर से दो गहरी जुताई करें।"}]}
+ ]},
+ "जौ": {src:P_RAJ, list:[
+  {t:"कीट", name:"दीमक (बीज उपचार)", rows:[{txt:"100 किलो बीज को 450 मिली क्लोरपायरीफॉस 20% EC या 300 मिली इमिडाक्लोप्रिड 17.8% SL को 5 लीटर पानी में घोलकर उपचारित करें, फिर छाया में सुखाकर बोएँ।"}]},
+  {t:"कीट", name:"खड़ी फसल में दीमक और जड़ चेपा", rows:[CPI], note:"दवा सिंचाई के पानी के साथ दें।"},
+  {t:"कीट", name:"फ्ली बीटल और फील्ड क्रिकेट", rows:[QD], note:"भुरकाव सुबह या शाम करें।"},
+  {t:"कीट", name:"माइट और मोयला", rows:[{n:"मिथाइल डिमेटान 25% EC", en:"Methyl demeton 25% EC", pl:2, u:"ml"},{n:"डाइमिथोएट 30% EC", en:"Dimethoate 30% EC", pl:2, u:"ml"}], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"रोली (रतुआ)", rows:[SD,{n:"मैन्कोजेब 75% WP", en:"Mancozeb 75% WP", pl:3, u:"g"},{n:"प्रोपीकोनाजोल 25% EC", en:"Propiconazole 25% EC", pl:1, u:"ml"}]},
+  {t:"रोग", name:"कण्डवा", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बोक्सीन (37.5%) प्रति किलो बीज। अन्य बीज जनित रोगों के लिए 2-3 ग्राम मैन्कोजेब या 3 ग्राम थाइरम प्रति किलो बीज।"}]},
+  {t:"रोग", name:"मोल्या (सूत्रकृमि)", rows:[{txt:"रोधी किस्म आर.डी. 2052 बोएँ, या 1-2 साल गेहूँ-जौ की जगह चना, सरसों, मेथी लें। मई-जून में दो गहरी जुताई करें।"}]}
+ ]},
+ "चना": {src:P_RAJ, list:[
+  {t:"कीट", name:"कटवर्म और वायरवर्म", sym:"लटें दिन में ढेलों के नीचे छिपी रहती हैं और रात में पौधे काटती हैं।", rows:[{n:"क्यूनॉलफॉस 1.5% चूर्ण", en:"Quinalphos 1.5% DP", dust:25}], note:"आखिरी जुताई से पहले मिट्टी में मिलाएँ। प्रकोप दिखने पर शाम को भुरकें।"},
+  {t:"कीट", name:"दीमक", rows:[{txt:"बीज उपचार: 100 किलो बीज को 600 मिली क्लोरपायरीफॉस 20% EC को 5 लीटर पानी में घोलकर उपचारित करें।"},{n:"क्लोरपायरीफॉस 20% EC", en:"Chlorpyrifos 20% EC", irr:4000, u:"ml"}], note:"खड़ी फसल में दवा सिंचाई के साथ दें।"},
+  {t:"कीट", name:"फली छेदक", sym:"हरी लट पहले पत्तियाँ खाती है, फिर फली में छेद करके दाना खोखला कर देती है।",
+   rows:[{txt:"जनवरी-फरवरी से 4 फेरोमोन ट्रैप प्रति हेक्टेयर लगाएँ। 50% फूल आने पर नीम आधारित कीटनाशी (1000 पीपीएम) 3 मिली प्रति लीटर छिड़कें।"},
+    {n:"क्यूनॉलफॉस 1.5% चूर्ण", en:"Quinalphos 1.5% DP", dust:24},
+    {n:"क्यूनॉलफॉस 25% EC", en:"Quinalphos 25% EC", ha:1000, u:"ml"},
+    {n:"इन्डोक्साकार्ब 14.5% SC", en:"Indoxacarb 14.5% SC", pl:1, u:"ml"},
+    {n:"इमामेक्टिन बेन्जोएट 5% SG", en:"Emamectin benzoate 5% SG", pl:0.5, u:"g"},
+    {n:"स्पाइनोसेड 45% SC", en:"Spinosad 45% SC", pl:0.33, u:"ml"}],
+   note:"इनमें से कोई एक दवा लें। 10-15 दिन बाद जरूरत हो तो दूसरी दवा बदलकर छिड़कें। छिड़काव शाम को करें। छिड़काव के 15 दिन बाद तक फसल खाने के काम न लें।"},
+  {t:"रोग", name:"जड़ गलन और उखटा", rows:[{txt:"बीज उपचार: 2.5 ग्राम थाइरम या 2 ग्राम मैन्कोजेब या कार्बेन्डाजिम प्रति किलो बीज। बुवाई से पहले 4 किलो ट्राइकोडर्मा को 400 किलो गोबर की खाद में मिलाकर प्रति हेक्टेयर खेत में डालें।"}]},
+  {t:"रोग", name:"झुलसा (एस्कोकाइटा ब्लाइट)", sym:"तने, पत्तियों और फलियों पर भूरे धब्बे; तना और डंठल टूटकर झुक जाते हैं।", rows:[{n:"क्लोरोथेलोनिल 75% WP", en:"Chlorothalonil 75% WP", pl:1, u:"g"},{n:"मैन्कोजेब 75% WP", en:"Mancozeb 75% WP", pl:2.5, u:"g"}], note:"नमी और रुक-रुककर बारिश हो तो 10-15 दिन के अंतर पर 3 छिड़काव तक।"}
+ ]},
+ "मसूर": {src:P_PAU, pau:true, list:[
+  {t:"कीट", name:"फली छेदक", sym:"लट पत्तियाँ, कलियाँ, फूल, फलियाँ और दाने खाती है।", rows:[{txt:"खेत की नियमित निगरानी करें। दवा के लिए कृषि अधिकारी से सलाह लें।"}]},
+  {t:"रोग", name:"झुलसा", sym:"तने, शाखाओं, पत्तियों और फलियों पर गहरे भूरे धब्बे।", rows:[{txt:"रोग रहित बीज बोएँ। कटाई के बाद रोगी पौधों के अवशेष नष्ट करें।"}]},
+  {t:"रोग", name:"रोली (रतुआ)", sym:"तने, पत्तियों और फलियों पर पीले-सफेद, बाद में भूरे फफोले। बादल और रुक-रुककर बारिश में बढ़ता है।", rows:[{txt:"साफ, रोगी अवशेष रहित बीज बोएँ।"}]}
+ ]},
+ "मटर (दाना)": {src:P_PAU, pau:true, list:[
+  {t:"कीट", name:"तना मक्खी", sym:"अगेती फसल में पौध अवस्था पर भारी नुकसान।", rows:[{txt:"मध्य अक्टूबर से पहले बुवाई न करें।"}]},
+  {t:"कीट", name:"पर्ण सुरंगक, थ्रिप्स, मोयला, फली छेदक", sym:"पर्ण सुरंगक से पत्तियों में सफेद टेढ़ी-मेढ़ी सुरंगें बनती हैं (दिसंबर से मार्च)। मोयला से पत्तियाँ पीली पड़कर सूखती हैं।", rows:[{txt:"खेत की नियमित निगरानी करें। दवा के लिए कृषि अधिकारी से सलाह लें।"}]},
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"तने, पत्तियों और फलियों पर सफेद आटे जैसे धब्बे।", rows:[{txt:"दवा के लिए कृषि अधिकारी से सलाह लें।"}]},
+  {t:"रोग", name:"उखटा", sym:"जड़ें सड़ती हैं, निचली पत्तियाँ पीली होकर पौधा मुरझाता है।", rows:[{txt:"रोग वाले क्षेत्र में सिफारिश से पहले बुवाई न करें।"}]},
+  {t:"रोग", name:"रोली (रतुआ)", sym:"दिसंबर से पत्तियों, तनों और फलियों पर पीले से लाल-भूरे उभरे फफोले।", rows:[{txt:"खेत को रेवाड़ी खरपतवार से मुक्त रखें, रोग इसी से फैलता है।"}]}
+ ]},
+ "सरसों / राई": {src:P_RAJ, list:[
+  {t:"कीट", name:"आरा मक्खी और पेन्टेड बग", sym:"अंकुरण के 7 से 10 दिन में सबसे अधिक नुकसान।", rows:[{n:"क्यूनॉलफॉस 1.5% या मेलाथियान 5% चूर्ण", en:"Quinalphos 1.5% DP / Malathion 5% DP", dust:25},{n:"मेलाथियान 50% EC", en:"Malathion 50% EC", ha:1200, u:"ml"},{n:"डाइमिथोएट 30% EC", en:"Dimethoate 30% EC", ha:1000, u:"ml"},THX], note:"भुरकाव सुबह या शाम। जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+  {t:"कीट", name:"हीरक तितली (डायमंड बैक मॉथ)", rows:[{n:"क्यूनॉलफॉस 25% EC", en:"Quinalphos 25% EC", ha:1200, u:"ml"}]},
+  {t:"कीट", name:"मोयला (चेपा)", rows:[QD,THX,DIM], note:"छिड़काव शाम को करें, ताकि मधुमक्खियों को नुकसान न हो।"},
+  {t:"रोग", name:"झुलसा, तुलासिता और सफेद रोली", rows:[{n:"मैन्कोजेब या जाइनेब", en:"Mancozeb 75% WP / Zineb 75% WP", pl:2, u:"g"},{n:"सफेद रोली के लिए मेटालेक्सिल + मैन्कोजेब (रिडोमिल MZ)", en:"Metalaxyl + Mancozeb", pl:2, u:"g"}], note:"लक्षण दिखते ही छिड़कें। जरूरत हो तो 20 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[{n:"गंधक चूर्ण", en:"Sulphur dust", dust:20},{n:"घुलनशील गंधक 80% WP", en:"Wettable sulphur 80% WP", ha:600, u:"g"}]},
+  {t:"रोग", name:"तना गलन", sym:"तने पर लंबे पनीले धब्बे और रुई जैसी फफूँद; पौधा मुरझाकर सूखता है, तना फट जाता है।", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बेन्डाजिम प्रति किलो बीज। बुवाई से पहले 10 किलो ट्राइकोडर्मा 400 किलो गोबर की खाद में मिलाकर प्रति हेक्टेयर डालें।"},{n:"कार्बोक्सीन + थाइरम (विटावेक्स पावर)", en:"Carboxin 37.5% + Thiram 37.5%", pl:2, u:"g"}], note:"लक्षण दिखने पर दो छिड़काव।"},
+  {t:"रोग", name:"ओरोबैंकी (भूमिफोड़)", rows:[{txt:"बीज बनने से पहले उखाड़कर नष्ट करें और फसल चक्र अपनाएँ। ग्लाइफोसेट की मात्रा के लिए खरपतवार टैब देखें।"}]}
+ ]},
+ "तारामीरा": {src:P_RAJ, list:[
+  {t:"कीट", name:"मोयला (चेपा)", rows:[QD,THX,DIM]},
+  {t:"रोग", name:"झुलसा, तुलासिता और सफेद रोली", rows:[MZ2,{n:"मेटालेक्सिल + मैन्कोजेब (रिडोमिल MZ)", en:"Metalaxyl + Mancozeb", pl:1, u:"g"}], note:"प्रकोप अधिक हो तो 20 दिन बाद दोहराएँ।"}
+ ]},
+ "अलसी": {src:P_PAU, pau:true, list:[
+  {t:"रोग", name:"रोली, उखटा और छाछ्या", sym:"रोली में पत्तियों, तनों और फलियों पर गुलाबी फफोले। छाछ्या में बढ़वार वाले सिरों पर स्लेटी-सफेद चूर्ण।", rows:[{txt:"रोग रोधी या सहनशील किस्में बोएँ। दवा के लिए कृषि अधिकारी से सलाह लें।"}]}
+ ]},
+ "जीरा": {src:P_RAJ, list:[
+  {t:"कीट", name:"मोयला (चेपा)", sym:"कोमल भागों से रस चूसता है, फूल आने के समय अधिक।", rows:[DIM,THX], note:"जरूरत हो तो 10-15 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों पर सफेद चूर्ण; जल्दी लगे तो बीज नहीं बनता।", rows:[SD,WS], note:"जरूरत हो तो 10-15 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"झुलसा (ब्लाइट)", sym:"फूल के समय बादल हों तो जरूर आता है। पत्तियों और तनों पर गहरे भूरे धब्बे, पौधे के सिरे झुक जाते हैं।", rows:[{n:"मैन्कोजेब 75% WP", en:"Mancozeb 75% WP", pl:2.5, u:"g"},{n:"हेक्साकोनाजोल 5% EC", en:"Hexaconazole 5% EC", pl:1, u:"ml"}], note:"फूल आना शुरू होते ही छिड़कें। 10-15 दिन बाद या बादल दिखते ही दोहराएँ। घोल में तरल साबुन मिलाएँ।"},
+  {t:"रोग", name:"उखटा", sym:"पौधे हरे के हरे मुरझा जाते हैं, छोटी अवस्था में अधिक।", rows:[{txt:"गर्मी में गहरी जुताई करें। बीज को 2 ग्राम कार्बेन्डाजिम प्रति किलो से उपचारित करें। रोग वाले खेत में 3 साल जीरा न बोएँ। बुवाई से पहले 4 किलो ट्राइकोडर्मा 400 किलो गोबर की खाद में मिलाकर प्रति हेक्टेयर डालें।"}]},
+  {t:"रोग", name:"छिड़काव कार्यक्रम", rows:[{txt:"पहला: बुवाई के 30-35 दिन बाद मैन्कोजेब 2-3 ग्राम प्रति लीटर। दूसरा: 40-45 दिन बाद मैन्कोजेब के साथ डाइमिथोएट या थायमिथोक्जाम। तीसरा: इसके 10-15 दिन बाद।"}]}
+ ]},
+ "धनिया": {src:"स्रोत: TNAU Agritech Portal और Vikaspedia (राजस्थान की पुस्तिका में धनिया नहीं है)", pau:true, tag:"TNAU", list:[
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और कलियों पर सफेद चूर्ण; रोगी पौधों में बीज नहीं बनता।", rows:[{n:"गंधक चूर्ण", en:"Sulphur dust", dust:22},{n:"घुलनशील गंधक 80% WP", en:"Wettable sulphur 80% WP", pl:2.5, u:"g"}], note:"पकी फसल की कटाई में देर न करें।"},
+  {t:"रोग", name:"उखटा", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बेन्डाजिम या थाइरम प्रति किलो बीज।"}]},
+  {t:"रोग", name:"तना पिटिका (स्टेम गॉल / लौंगिया)", rows:[{txt:"खेत में नमी संतुलित रखें। दवा के लिए कृषि अधिकारी से सलाह लें।"}]}
+ ]},
+ "सौंफ": {src:P_RAJ, list:[
+  {t:"कीट", name:"मोयला, थ्रिप्स और बरूथी", sym:"मोयला कोमल भागों का रस चूसता है। थ्रिप्स से पत्तियों पर धब्बे पड़कर पत्ते पीले होकर सूखते हैं।", rows:[{n:"डाइमिथोएट 30% EC", en:"Dimethoate 30% EC", pl:1, u:"ml"},{n:"मैलाथियान 50% EC", en:"Malathion 50% EC", pl:1, u:"ml"}], note:"जरूरत हो तो 15-20 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण।", rows:[{n:"गंधक चूर्ण", en:"Sulphur dust", dust:22}], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"जड़ और तना गलन", sym:"तना नीचे से मुलायम हो जाता है और जड़ गल जाती है।", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बेन्डाजिम प्रति किलो बीज।"},{n:"कैप्टान 50% WP (भूमि उपचार)", en:"Captan 50% WP", pl:2, u:"g"}]}
+ ]},
+ "मेथी": {src:P_RAJ, list:[
+  {t:"कीट", name:"मोयला (चेपा)", rows:[DIM,THX]},
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों पर सफेद चूर्ण जम जाता है।", rows:[SD,WS]},
+  {t:"रोग", name:"बीज जनित रोग", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बेन्डाजिम प्रति किलो बीज।"}]}
+ ]},
+ "ईसबगोल": {src:P_RAJ, list:[
+  {t:"कीट", name:"दीमक और भूमिगत कीट", rows:[{n:"क्यूनॉलफॉस 1.5% चूर्ण", en:"Quinalphos 1.5% DP", dust:24}], note:"अंतिम जुताई के समय मिट्टी में मिलाएँ।"},
+  {t:"कीट", name:"मोयला (चेपा)", rows:[DIM]},
+  {t:"रोग", name:"चूर्ण फफूँद (छाछ्या)", rows:[WS], note:"15 दिन के अंतर से 2-3 बार।"},
+  {t:"रोग", name:"तुलासिता (डाउनी मिल्ड्यू)", rows:[{n:"मेटालेक्सिल + मैन्कोजेब 72% WP (रिडोमिल MZ)", en:"Metalaxyl + Mancozeb 72% WP", pl:1.5, u:"g"}], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"}
+ ]},
+ "सुवा": {src:P_RAJ, list:[
+  {t:"कीट", name:"माहू (मोयला)", sym:"फूल आने के बाद आक्रमण शुरू होता है और नर्म भागों का रस चूसता है।", rows:[{txt:"छिड़काव शाम को करें और फूल की अवस्था में सुरक्षित कीटनाशी ही लें। पुस्तिका में दी गई दवा (फॉस्फामिडान) अब प्रतिबंधित है, इसलिए दवा के लिए कृषि अधिकारी से सलाह लें।"}]},
+  {t:"कीट", name:"दीमक", rows:[{n:"क्लोरपायरीफॉस 20% EC", en:"Chlorpyrifos 20% EC", irr:4000, u:"ml"}], note:"दवा सिंचाई के पानी के साथ दें।"},
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण; रोकथाम न हो तो पूरा पौधा रोगी हो जाता है।", rows:[{n:"गंधक चूर्ण", en:"Sulphur dust", dust:22}], note:"जरूरत हो तो 15-20 दिन बाद दोहराएँ।"}
+ ]},
+ "रिजका": {src:P_PAU, pau:true, list:[
+  {t:"कीट", name:"रिजका की लट, जैसिड, वीविल और चेपा", rows:[{txt:"वीविल की लटें हों तो फसल को कम हिलाए काटें और चारे के साथ लटें खेत से बाहर निकाल दें। चारे की फसल पर कीटनाशी न छिड़कें, यह पशुओं के लिए हानिकारक है।"}]}
+ ]},
+ "बरसीम": {src:P_PAU, pau:true, list:[
+  {t:"कीट", name:"बालों वाली लट (कातरा) और सेमीलूपर", sym:"लटें पत्तियाँ खाती हैं; सेमीलूपर मार्च-अप्रैल में पत्तियों में गोल छेद करता है।", rows:[{txt:"बुवाई से पहले खेत के आसपास के खरपतवार (बथुआ, जंगली पालक) नष्ट करें। मार्च-अप्रैल में फसल 30 दिन के अंतर पर नियमित काटें। चारे की फसल पर कीटनाशी न छिड़कें।"}]},
+  {t:"रोग", name:"तना गलन", sym:"जनवरी-फरवरी में तने का निचला भाग सड़ता है और मिट्टी पर सफेद रुई जैसी फफूँद दिखती है।", rows:[{txt:"रोगी खेत में 3-4 साल बरसीम न बोएँ। गर्मी में खेत में पानी भरें। फसल काटकर मिट्टी को धूप लगने दें।"}]}
+ ]},
+ "जई (चारा)": {src:P_PAU, pau:true, list:[
+  {t:"कीट", name:"जई का चेपा", sym:"जनवरी से मार्च में रस चूसकर चारे की गुणवत्ता घटाता है।", rows:[{txt:"चारे की फसल पर कोई कीटनाशी न छिड़कें। लेडी बर्ड बीटल जैसे मित्र कीट और बारिश इसे अपने आप रोकते हैं।"}]},
+  {t:"रोग", name:"कण्डवा (स्मट)", rows:[{txt:"रोग रहित बीज बोएँ। रोगी बालियाँ निकालकर नष्ट करें।"}]}
+ ]},
+ "प्याज (रबी)": {src:P_RAJ, list:[
+  {t:"कीट", name:"पर्णजीवी (थ्रिप्स)", sym:"रस चूसने से पत्तियों पर सफेद चकत्ते पड़ते हैं। तापमान बढ़ने के साथ, मार्च में अधिक।", rows:[{n:"मैलाथियान 50% EC", en:"Malathion 50% EC", pl:1, u:"ml"}], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"तुलासिता / झुलसा", sym:"पत्तियों की निचली सतह पर सफेद रुई जैसी फफूँद।", rows:[{n:"मैन्कोजेब या जाइनेब", en:"Mancozeb 75% WP / Zineb 75% WP", pl:2, u:"g"}], note:"घोल में तरल साबुन जरूर मिलाएँ।"},
+  {t:"रोग", name:"अंगमारी (पर्पल ब्लॉच)", sym:"पत्तियों पर सफेद धब्बे, जो बाद में बीच से बैंगनी हो जाते हैं।", rows:[{n:"मैन्कोजेब या जाइनेब", en:"Mancozeb 75% WP / Zineb 75% WP", pl:2, u:"g"},{n:"हेक्साकोनाजोल 5% EC", en:"Hexaconazole 5% EC", pl:1, u:"ml"}], note:"घोल में तरल साबुन जरूर मिलाएँ।"},
+  {t:"रोग", name:"गुलाबी जड़ सड़न", rows:[{txt:"बीज उपचार: 1 ग्राम कार्बेन्डाजिम प्रति किलो बीज। रोपाई के समय पौध को 1 ग्राम कार्बेन्डाजिम प्रति लीटर के घोल में डुबोकर लगाएँ।"}]}
+ ]},
+ "लहसुन": {src:P_RAJ, list:[
+  {t:"कीट", name:"पर्णजीवी (थ्रिप्स)", sym:"पत्तियों पर चमकीले सफेद चकत्ते; अधिक प्रकोप में पत्तियों के सिरे मुड़कर सूखते हैं। मार्च में अधिक।", rows:[{n:"मिथाइल डिमेटान 25% EC", en:"Methyl demeton 25% EC", pl:1, u:"ml"}], note:"जरूरत हो तो 2-3 सप्ताह बाद दोहराएँ।"},
+  {t:"रोग", name:"तुलासिता और अंगमारी", sym:"तुलासिता में पत्तियों पर सफेद फफूँद; अंगमारी में सफेद धब्बे जो बीच से बैंगनी हो जाते हैं।", rows:[{n:"जाइनेब या मैन्कोजेब", en:"Zineb 75% WP / Mancozeb 75% WP", pl:2, u:"g"}], note:"घोल में तरल साबुन जरूर मिलाएँ।"}
+ ]}
+};
+
+function pestRender(){
+ const R=$("pestResult"); R.textContent="";
+ const u = UNITS.find(x=>x.id===S.unit), crop = CROPS[S.crop], P = PEST[crop.name];
+ const area = S.area>0 ? S.area : 0, ha = area*u.m2/10000;
+ const h=el("h2",null,crop.name+": कीट और रोग"); if(P.pau){h.appendChild(el("span","tag",P.tag||"PAU"));} R.appendChild(h);
+ R.appendChild(el("p","srcline",P.src));
+ const lines=[crop.name+" कीट-रोग | "+num(area)+" "+u.name+" | टंकी "+S.tank+" लीटर"];
+ let last="";
+ P.list.forEach(pr=>{
+  if(pr.t!==last){ R.appendChild(el("div","grp", pr.t==="कीट" ? "कीट" : "रोग")); last=pr.t; }
+  const card=el("div","card sched");
+  card.appendChild(el("h3",null,pr.name));
+  if(pr.sym) card.appendChild(el("div","en",pr.sym));
+  const drugs=pr.rows.filter(r=>!r.txt);
+  if(drugs.length>1) card.appendChild(el("div","when","नीचे की दवाओं में से कोई एक लें"));
+  const items=el("div","items");
+  pr.rows.forEach(r=>{
+   if(r.txt){ const d=el("div","item"); d.appendChild(el("div",null,r.txt)); items.appendChild(d); return; }
+   const d=el("div","item main"); const left=el("div"); left.appendChild(document.createTextNode(r.n));
+   let rate, right;
+   if(r.dust!=null){ rate=r.dust+" किलो प्रति हेक्टेयर, भुरकाव"; right="कुल "+kg(r.dust*ha); }
+   else if(r.irr!=null){ rate=amt(r.irr,r.u)+" प्रति हेक्टेयर, सिंचाई के साथ"; right="कुल "+amt(r.irr*ha,r.u); }
+   else if(r.pl!=null){ rate=amt(r.pl,r.u)+" प्रति लीटर पानी · कुल "+amt(r.pl*S.water*ha,r.u); right=amt(r.pl*S.tank,r.u)+" / टंकी"; }
+   else { rate=amt(r.ha,r.u)+" प्रति हेक्टेयर · कुल "+amt(r.ha*ha,r.u); right=amt(r.ha*S.tank/S.water,r.u)+" / टंकी"; }
+   left.appendChild(el("small",null,r.en+" · "+rate)); d.appendChild(left); d.appendChild(el("b","num",right)); items.appendChild(d);
+   lines.push(pr.name+": "+r.n+" "+right);
+  });
+  card.appendChild(items);
+  if(pr.note) card.appendChild(el("div","tip",pr.note));
+  R.appendChild(card);
+ });
+ const ul=el("ul","notes");
+ ["एक समय में एक ही दवा लें और अगली बार दवा बदलकर छिड़कें।","फूल की अवस्था में छिड़काव शाम को करें, ताकि मधुमक्खियाँ सुरक्षित रहें।","दवा के लेबल पर लिखी प्रतीक्षा अवधि पूरी होने के बाद ही फसल काटें, खाएँ या पशुओं को खिलाएँ।","इस सूची में मोनोक्रोटोफॉस, डाइनोकेप (कैराथेन) और फॉस्फामिडान नहीं रखे गए हैं, क्योंकि ये अब देश में प्रतिबंधित या बंद किए जा चुके हैं।"].forEach(n=>ul.appendChild(el("li",null,n)));
+ R.appendChild(ul);
+ const cb=el("button","copy","यह हिसाब कॉपी करें"); cb.type="button"; const ok=el("span","copied","");
+ cb.onclick=()=>{ try{ navigator.clipboard.writeText(lines.join("\n")).then(()=>{ok.textContent="कॉपी हो गया";},()=>{ok.textContent="कॉपी नहीं हो सका";}); }catch(e){ok.textContent="कॉपी नहीं हो सका";} };
+ R.appendChild(cb); R.appendChild(ok);
+}
 
 drawPickers(); setTab(S.tab);
 </script>
