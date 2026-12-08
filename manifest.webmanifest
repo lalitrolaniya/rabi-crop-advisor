@@ -1,0 +1,16 @@
+{
+  "name": "रबी फसल सलाहकार",
+  "short_name": "रबी सलाहकार",
+  "description": "राजस्थान की रबी फसलों के लिए खरपतवार, खाद, कीट-रोग की दवा और बुवाई कैलेंडर।",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3e4",
+  "theme_color": "#0f4426",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512m.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -10,10 +10,21 @@ No login, no install, no cost. Works on any phone browser.
 
 | Tab | What the farmer gets |
 |---|---|
-| खरपतवार (Weeds) | Herbicide, time of spray and dose for each crop |
+| बुवाई कैलेंडर (Sowing calendar) | Sowing time, seed quantity, spacing, seed treatment; enter the sowing date to get dated reminders for sprays, urea and irrigation |
+| खरपतवार (Weeds) | Herbicide, time of spray and dose for each crop, with a filter for weed type and spray timing |
 | खाद-उर्वरक (Fertilizer) | N-P-K dose converted to bags and kg of urea, DAP, SSP or NPK, with split timing |
 | कीट-रोग (Insects and diseases) | Insecticide and fungicide doses, with waiting period where the label gives one |
 | कमी के लक्षण (Deficiency symptoms) | Leaf symptoms and correction for 8 nutrients: N, P, K, S, Zn, Fe, Mn, B |
+
+## Helpers for the farmer
+
+- Spray weather check: wind and rain forecast for the phone's location or a chosen district (data from Open-Meteo.com)
+- Full tanks and the dose for the last part-filled tank
+- Cost for the field from the pack price
+- Shop slip: a list of what to buy, sent by WhatsApp or copied
+- Listen button that reads the dose aloud in Hindi (needs a Hindi voice on the phone)
+- Large text switch
+- Works without internet after the first visit and can be added to the home screen
 
 ## Crops (19)
 

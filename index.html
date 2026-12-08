@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f4426">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>रबी फसल सलाहकार</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: one narrow phone column. Deep green header with a gold wheat ear, icon tabs, three numbered steps on top, live result cards below. */
-:root{--bg:#eef3e4;--surface:#ffffff;--ink:#0f2318;--muted:#4d5f52;--brand:#14532d;--brand-2:#1f7a43;--brand-ink:#ffffff;--leaf:#17603a;--tint:#dcebd6;--accent:#f2b705;--accent-soft:#fff0bf;--gold-a:#ffe696;--gold-b:#f6c531;--gold-ink:#2b2100;--line:#c4d3bd;--warn:#b3261e;--warn-soft:#fdeeeb;--chip:#e4eddc;--good:#1c6b3a;--amber:#8a5a00;--shadow:0 1px 2px rgba(15,35,24,.07),0 10px 20px -14px rgba(15,35,24,.45);
+:root{--fs:1;--bg:#eef3e4;--surface:#ffffff;--ink:#0f2318;--muted:#4d5f52;--brand:#14532d;--brand-2:#1f7a43;--brand-ink:#ffffff;--leaf:#17603a;--tint:#dcebd6;--accent:#f2b705;--accent-soft:#fff0bf;--gold-a:#ffe696;--gold-b:#f6c531;--gold-ink:#2b2100;--line:#c4d3bd;--warn:#b3261e;--warn-soft:#fdeeeb;--chip:#e4eddc;--good:#1c6b3a;--amber:#8a5a00;--shadow:0 1px 2px rgba(15,35,24,.07),0 10px 20px -14px rgba(15,35,24,.45);
  --display:"Baloo 2","Mukta","Noto Sans Devanagari",sans-serif;--body:"Mukta","Noto Sans Devanagari","Nirmala UI",sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(16px*var(--fs));line-height:1.5}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 40px;display:flex;flex-direction:column;gap:14px}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -29,14 +31,18 @@ button,input,select{font:inherit;color:inherit}
 .top{color:#fff;overflow:hidden;background:repeating-linear-gradient(102deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px),linear-gradient(120deg,#0b3a20 0%,#17603a 62%,#23814a 100%)}
 .top .in{max-width:720px;margin:0 auto;padding:20px 16px 18px;display:flex;align-items:center;gap:12px}
 .top .tt{flex:1;min-width:0}
-.top h1{font-family:var(--display);font-size:32px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
-.top p{margin:0;font-size:15px;color:#dcecdf}
+.top h1{font-family:var(--display);font-size:calc(32px*var(--fs));line-height:1.15;margin:0 0 4px;text-wrap:balance}
+.top p{margin:0;font-size:calc(15px*var(--fs));color:#dcecdf}
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
-.facts li{font-size:13px;font-weight:700;color:#ffe08a;border:1px solid rgba(242,183,5,.75);background:rgba(0,0,0,.18);border-radius:999px;padding:1px 10px}
+.facts li{font-size:calc(13px*var(--fs));font-weight:700;color:#ffe08a;border:1px solid rgba(242,183,5,.75);background:rgba(0,0,0,.18);border-radius:999px;padding:1px 10px}
 .top .who{flex:none;width:104px;margin:0;text-align:center}
 .top .who img{display:block;width:88px;height:88px;margin:0 auto 6px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #f2b705;box-shadow:0 0 0 3px rgba(255,255,255,.16),0 8px 14px -8px rgba(0,0,0,.7)}
-.top .who figcaption{font-size:12.5px;line-height:1.25;font-weight:700;color:#fff}
-.top .who small{display:block;font-size:11.5px;font-weight:400;color:#cfe6d5}
+.top .who figcaption{font-size:calc(12.5px*var(--fs));line-height:1.25;font-weight:700;color:#fff}
+.top .who small{display:block;font-size:calc(11.5px*var(--fs));font-weight:400;color:#cfe6d5}
+.hbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hbtn{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:4px 10px;font-size:calc(13.5px*var(--fs));font-weight:700;cursor:pointer;min-height:34px}
+.hbtn[aria-pressed="true"]{background:#f2b705;color:#1b2a12;border-color:#f2b705}
+body.bigtext{--fs:1.2}
 .top .bar{height:6px;background:linear-gradient(90deg,#f2b705,#ffe08a 50%,#f2b705)}
 </style>
 <header class="top">
@@ -45,6 +51,7 @@ button,input,select{font:inherit;color:inherit}
    <h1>रबी फसल सलाहकार</h1>
    <p>खरपतवार, खाद-उर्वरक, कीट-रोग और पोषक तत्वों की कमी की पहचान।</p>
    <ul class="facts"><li>राजस्थान</li><li>19 फसलें</li><li>निःशुल्क</li></ul>
+   <div class="hbtns"><button type="button" class="hbtn" id="bigBtn" aria-pressed="false">अ+ बड़े अक्षर</button><button type="button" class="hbtn" id="instBtn" hidden>फोन में ऐप की तरह लगाएँ</button></div>
   </div>
   <figure class="who"><img src="data:image/jpeg;base64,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" alt="डॉ. ललित कुमार रोलानिया" width="88" height="88"><figcaption><small>संकलन</small>डॉ. ललित कुमार रोलानिया</figcaption></figure>
  </div>
@@ -53,8 +60,9 @@ button,input,select{font:inherit;color:inherit}
 
 <style>
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 12px -12px rgba(15,35,24,.55)}
-.tabs .in{max-width:720px;margin:0 auto;padding:8px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid var(--line);background:var(--surface);color:var(--leaf);border-radius:12px;padding:6px 2px 7px;cursor:pointer;font-weight:700;min-height:60px;line-height:1.15;font-size:13.5px}
+.tabs .in{max-width:720px;margin:0 auto;padding:8px 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid var(--line);background:var(--surface);color:var(--leaf);border-radius:12px;padding:6px 1px 7px;cursor:pointer;font-weight:700;min-height:62px;line-height:1.15;font-size:calc(12.5px*var(--fs))}
+@media (min-width:480px){.tab{font-size:calc(13.5px*var(--fs))}}
 .tab svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tab span{color:var(--ink)}
 .tab[aria-selected="true"]{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:#ffd95e;border-color:var(--brand);box-shadow:inset 0 -4px 0 var(--accent)}
@@ -62,6 +70,7 @@ button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
 </style>
 <nav class="tabs"><div class="in" role="tablist" aria-label="विषय">
+ <button class="tab" role="tab" type="button" data-tab="sow" id="tab-sow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><circle cx="9" cy="14.5" r="1" fill="currentColor"/><circle cx="14" cy="14.5" r="1" fill="currentColor"/></svg><span>बुवाई कैलेंडर</span></button>
  <button class="tab" role="tab" type="button" data-tab="herb" id="tab-herb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>खरपतवार</span></button>
  <button class="tab" role="tab" type="button" data-tab="fert" id="tab-fert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8l2.5 4.5V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-7.5z"/><path d="M9 7 8 3.5h8L15 7"/><path d="M9.5 15h5"/></svg><span>खाद-उर्वरक</span></button>
  <button class="tab" role="tab" type="button" data-tab="pest" id="tab-pest"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="4.5" ry="6"/><circle cx="12" cy="6" r="2"/><path d="M12 8v12M7.6 12 4 10.5M7.5 15H4M8.2 18 5 20M16.4 12 20 10.5M16.5 15H20M15.8 18 19 20"/></svg><span>कीट-रोग</span></button>
@@ -75,7 +84,7 @@ button,input,select{font:inherit;color:inherit}
 .step+.step{margin-top:0}
 .sh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .sn{flex:none;width:30px;height:30px;border-radius:50%;background:#f2b705;color:#1b2a12;font-weight:700;display:grid;place-items:center;font-family:var(--display);box-shadow:0 0 0 3px var(--tint)}
-.sh h2{font-family:var(--display);font-size:21px;margin:0;line-height:1.2;color:var(--leaf)}
+.sh h2{font-family:var(--display);font-size:calc(21px*var(--fs));margin:0;line-height:1.2;color:var(--leaf)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
 .chip[aria-pressed="true"]{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);border-color:var(--brand);font-weight:700}
@@ -93,16 +102,16 @@ button,input,select{font:inherit;color:inherit}
 .units{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media (min-width:560px){.units{grid-template-columns:repeat(3,1fr)}}
 .unit{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 6px;cursor:pointer;text-align:center;line-height:1.25}
-.unit b{display:block;font-size:16px}
-.unit span{font-size:12.5px;color:var(--muted)}
+.unit b{display:block;font-size:calc(16px*var(--fs))}
+.unit span{font-size:calc(12.5px*var(--fs));color:var(--muted)}
 .unit[aria-pressed="true"]{border-color:var(--brand);background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);box-shadow:inset 0 -4px 0 var(--accent)}
 .unit[aria-pressed="true"] span{color:#d3e9d8}
 .area{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .area label{font-weight:700}
 .stepper{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.stepper button{width:46px;border:0;background:var(--tint);color:var(--leaf);font-size:24px;font-weight:700;cursor:pointer}
-.stepper input{width:110px;border:0;text-align:center;font-size:20px;font-weight:700;background:transparent;padding:6px 0}
-.area .eq{color:var(--muted);font-size:14px}
+.stepper button{width:46px;border:0;background:var(--tint);color:var(--leaf);font-size:calc(24px*var(--fs));font-weight:700;cursor:pointer}
+.stepper input{width:110px;border:0;text-align:center;font-size:calc(20px*var(--fs));font-weight:700;background:transparent;padding:6px 0}
+.area .eq{color:var(--muted);font-size:calc(14px*var(--fs))}
 </style>
 <section class="step" id="stepLand" aria-labelledby="h-land">
  <div class="sh"><span class="sn">2</span><h2 id="h-land">जमीन कितनी है</h2></div>
@@ -126,8 +135,8 @@ button,input,select{font:inherit;color:inherit}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-radius:12px;overflow:hidden;color:#fff;background:linear-gradient(140deg,#0b3a20,#1c6f3d)}
 .tile{padding:9px 10px;line-height:1.25;min-width:0}
 .tile+.tile{border-left:1px solid rgba(255,255,255,.2)}
-.tile small{display:block;color:#cfe6d5;font-size:12.5px}
-.tile b{font-size:19px;font-family:var(--display);color:#ffd95e;overflow-wrap:anywhere}
+.tile small{display:block;color:#cfe6d5;font-size:calc(12.5px*var(--fs))}
+.tile b{font-size:calc(19px*var(--fs));font-family:var(--display);color:#ffd95e;overflow-wrap:anywhere}
 </style>
 <section class="step" id="stepTank" aria-labelledby="h-tank">
  <div class="sh"><span class="sn">3</span><h2 id="h-tank">टंकी और पानी</h2></div>
@@ -149,37 +158,106 @@ button,input,select{font:inherit;color:inherit}
 </section>
 
 <style>
-.res h2{font-family:var(--display);font-size:25px;margin:8px 0 4px;line-height:1.2;color:var(--leaf)}
+.wx .wxb{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.wx .wxb{grid-template-columns:1fr 1fr}}
+.wx button.go{border:0;border-radius:10px;min-height:46px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--brand-ink);background:linear-gradient(160deg,var(--brand),var(--brand-2));box-shadow:inset 0 -3px 0 var(--accent)}
+.wx select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);min-height:46px}
+#wxOut{margin-top:10px;display:grid;gap:8px}
+#wxOut:empty{display:none}
+.wxv{border-radius:10px;padding:9px 12px;line-height:1.3;border-left:6px solid var(--good);background:var(--tint)}
+.wxv b{display:block;font-family:var(--display);font-size:calc(20px*var(--fs))}
+.wxv small{display:block;font-size:calc(14px*var(--fs))}
+.wxv.warn{border-left-color:var(--accent);background:var(--accent-soft)}
+.wxv.bad{border-left-color:var(--warn);background:var(--warn-soft)}
+.sum.wxs{margin-top:0}
+.wxd{font-size:calc(15px*var(--fs))}
+.wxn{font-size:calc(12.5px*var(--fs));color:var(--muted)}
+</style>
+<section class="step wx" id="wxBox" aria-labelledby="h-wx">
+ <div class="sh"><span class="sn">4</span><h2 id="h-wx">आज छिड़काव के लिए मौसम</h2></div>
+ <div class="wxb">
+  <button type="button" class="go" id="wxGeo">मेरी जगह का मौसम देखें</button>
+  <select id="wxSel" aria-label="जिला चुनें"><option value="">या जिला चुनें</option></select>
+ </div>
+ <div id="wxOut" aria-live="polite"></div>
+</section>
+
+<style>
+.res h2{font-family:var(--display);font-size:calc(25px*var(--fs));margin:8px 0 4px;line-height:1.2;color:var(--leaf)}
 .res h2::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--accent);margin-top:3px}
 .res .intro{margin:0 0 4px;color:var(--muted)}
-.grp{font-weight:700;font-size:14.5px;margin:16px 0 8px;padding:6px 12px;border-left:5px solid var(--accent);background:var(--tint);border-radius:0 8px 8px 0}
+.grp{font-weight:700;font-size:calc(14.5px*var(--fs));margin:16px 0 8px;padding:6px 12px;border-left:5px solid var(--accent);background:var(--tint);border-radius:0 8px 8px 0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
-.card h3{margin:0;font-size:17.5px;line-height:1.3}
-.card .en{color:var(--muted);font-size:13px}
-.card .when{display:inline-block;margin-top:6px;background:var(--tint);border-radius:6px;padding:2px 8px;font-size:14px}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 5px;vertical-align:2px;margin-left:4px;white-space:nowrap}
+.card h3{margin:0;font-size:calc(17.5px*var(--fs));line-height:1.3}
+.card .en{color:var(--muted);font-size:calc(13px*var(--fs))}
+.card .when{display:inline-block;margin-top:6px;background:var(--tint);border-radius:6px;padding:2px 8px;font-size:calc(14px*var(--fs))}
+.tag{display:inline-block;font-size:calc(11.5px*var(--fs));font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 5px;vertical-align:2px;margin-left:4px;white-space:nowrap}
 .tag.l{color:var(--good);border-color:var(--good)}
 .tag.s{color:var(--amber);border-color:var(--amber)}
 .tag.r{color:var(--warn);border-color:var(--warn)}
-.legend{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.45;display:grid;gap:3px;margin:6px 0 4px}
+.legend{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:calc(13.5px*var(--fs));line-height:1.45;display:grid;gap:3px;margin:6px 0 4px}
 .legend .tag{margin-left:0;margin-right:4px}
 .big{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:10px}
 .big div{border-radius:10px;padding:7px 9px;background:var(--chip);line-height:1.25;min-width:0}
 .big div.main{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:var(--gold-ink)}
 .big div.main small{color:var(--gold-ink);opacity:.82}
-.big small{display:block;font-size:12.5px;color:var(--muted)}
-.big b{font-family:var(--display);font-size:19px;overflow-wrap:anywhere}
-.big .main b{font-size:23px}
-.per{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px;margin-top:10px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.big small{display:block;font-size:calc(12.5px*var(--fs));color:var(--muted)}
+.big b{font-family:var(--display);font-size:calc(19px*var(--fs));overflow-wrap:anywhere}
+.big .main b{font-size:calc(23px*var(--fs))}
+.per{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px;margin-top:10px;font-size:calc(14px*var(--fs));border-top:1px dashed var(--line);padding-top:8px}
 @media (min-width:560px){.per{grid-template-columns:repeat(4,1fr)}}
-.per span{color:var(--muted);display:block;font-size:12.5px}
-.tip{margin-top:8px;font-size:14px;background:var(--warn-soft);border-radius:8px;padding:6px 10px}
+.per span{color:var(--muted);display:block;font-size:calc(12.5px*var(--fs))}
+.tip{margin-top:8px;font-size:calc(14px*var(--fs));background:var(--warn-soft);border-radius:8px;padding:6px 10px}
 .notes{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:10px 14px 10px 30px;margin:4px 0 0}
 .notes li{margin:3px 0}
 .none{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px}
 .copy{margin-top:10px;border:0;background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:46px;box-shadow:inset 0 -3px 0 var(--accent)}
-.copied{margin-left:8px;color:var(--muted);font-size:14px}
+.copied{margin-left:8px;color:var(--muted);font-size:calc(14px*var(--fs))}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.share .copy{margin-top:0;text-decoration:none;display:inline-flex;align-items:center}
+.copy.wa{background:linear-gradient(160deg,#128a45,#1fa855);box-shadow:inset 0 -3px 0 #0c6b35}
+.copy.alt{background:var(--surface);color:var(--leaf);border:1.5px solid var(--leaf);box-shadow:none}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.mini{border:1.5px solid var(--line);background:var(--surface);color:var(--leaf);border-radius:999px;padding:5px 13px;font-size:calc(14px*var(--fs));font-weight:700;cursor:pointer;min-height:38px}
+.mini[aria-pressed="true"]{background:var(--tint);border-color:var(--leaf)}
+.last{margin-top:8px;font-size:calc(14.5px*var(--fs));background:var(--tint);border-radius:8px;padding:6px 10px}
+details.cost{box-shadow:none;border:1px dashed var(--line);border-radius:10px;padding:6px 10px;margin-top:8px}
+details.cost summary{font-family:var(--body);font-size:calc(14.5px*var(--fs))}
+.cost .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cost label{display:block;font-size:calc(12.5px*var(--fs));color:var(--muted)}
+.cost input{display:block;width:100%;margin-top:3px;padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-size:calc(16px*var(--fs));color:var(--ink)}
+.cost .out{margin-top:8px;font-weight:700;font-size:calc(15px*var(--fs))}
+.filt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;display:grid;gap:8px;box-shadow:var(--shadow)}
+.filt .lab{font-weight:700;font-size:calc(14.5px*var(--fs));margin-bottom:5px}
+.tip.plain{background:var(--tint)}
+.ptxt{margin:8px 0 0}
+.item b.tm{font-family:var(--body);font-size:calc(15.5px*var(--fs));text-align:right;white-space:normal}
+.drow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.drow label{font-weight:700}
+.drow input{padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:calc(16px*var(--fs));min-height:44px}
+.since{margin-top:8px;font-size:calc(14.5px*var(--fs));color:var(--muted)}
+.evs{margin-top:8px}
+.ev{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 8px;border-top:1px dashed var(--line);line-height:1.3}
+.ev .wn b{display:block;font-size:calc(15px*var(--fs))}
+.ev small{display:block;font-size:calc(12.5px*var(--fs));color:var(--muted)}
+.ev .wt b{display:block;font-size:calc(15.5px*var(--fs))}
+.ev.past{opacity:.55}
+.ev.now{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:var(--gold-ink);border-radius:10px;border-top-color:transparent}
+.ev.now small{color:var(--gold-ink);opacity:.85}
+.chipnow{display:inline-block;margin-top:3px;background:var(--brand);color:#fff;border-radius:999px;padding:0 9px;font-size:calc(12.5px*var(--fs));font-weight:700}
+.ev .nx{color:var(--leaf);font-weight:700}
+.und-h{margin-top:10px;font-weight:700;font-size:calc(14.5px*var(--fs))}
+.und{margin:4px 0 0;padding-left:20px;font-size:calc(14.5px*var(--fs))}
+#slipBar{position:fixed;left:0;right:0;bottom:0;z-index:6;color:#fff;background:linear-gradient(140deg,#0b3a20,#1c6f3d);box-shadow:0 -6px 14px -8px rgba(0,0,0,.6)}
+#slipBar .in{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+#slipBar a{background:#f2b705;color:#1b2a12;border-radius:10px;padding:7px 14px;text-decoration:none;font-weight:700;min-height:38px;display:inline-flex;align-items:center}
+body.hasbar .wrap{padding-bottom:96px}
+#slipList{list-style:none;margin:6px 0 0;padding:0}
+#slipList li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+#slipList b{font-family:var(--display);font-size:calc(17px*var(--fs));text-align:right}
+#slipHead{color:var(--muted);font-size:calc(14.5px*var(--fs))}
 </style>
+<section class="res" id="sowResult" hidden></section>
 <section class="res" id="result" aria-live="polite"></section>
 
 <style>
@@ -187,18 +265,18 @@ button,input,select{font:inherit;color:inherit}
 .opt .lab{font-weight:700;margin-bottom:4px}
 .npk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .npk div{border-radius:10px;background:var(--tint);padding:7px 10px;line-height:1.25}
-.npk small{display:block;color:var(--muted);font-size:12.5px}
-.npk b{font-family:var(--display);font-size:20px;color:var(--leaf)}
+.npk small{display:block;color:var(--muted);font-size:calc(12.5px*var(--fs))}
+.npk b{font-family:var(--display);font-size:calc(20px*var(--fs));color:var(--leaf)}
 .sched h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.sched h3 span{font-size:13px;font-weight:400;color:var(--muted)}
+.sched h3 span{font-size:calc(13px*var(--fs));font-weight:400;color:var(--muted)}
 .items{display:grid;gap:6px;margin-top:8px}
 .item{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-radius:10px;background:var(--chip);padding:7px 10px}
 .item.main{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:var(--gold-ink)}
 .item.main small{color:var(--gold-ink);opacity:.82}
-.item b{font-family:var(--display);font-size:19px;white-space:nowrap}
-.item small{color:var(--muted);display:block;font-size:12.5px}
-.srcline{font-size:13px;color:var(--muted);margin:2px 0 0}
-table.gr{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+.item b{font-family:var(--display);font-size:calc(19px*var(--fs));white-space:nowrap}
+.item small{color:var(--muted);display:block;font-size:calc(12.5px*var(--fs))}
+.srcline{font-size:calc(13px*var(--fs));color:var(--muted);margin:2px 0 0}
+table.gr{width:100%;border-collapse:collapse;font-size:calc(14.5px*var(--fs));margin-top:8px}
 table.gr th,table.gr td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
 table.gr td.n,table.gr th.n{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
@@ -209,31 +287,37 @@ table.gr td.n,table.gr th.n{text-align:right;font-variant-numeric:tabular-nums}
 <style>
 .key{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .key div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.35}
-.key b{display:block;font-family:var(--display);font-size:17px}
+.key b{display:block;font-family:var(--display);font-size:calc(17px*var(--fs))}
 .dcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .dhead{display:flex;gap:12px;align-items:center}
 .dhead svg{flex:none}
-.dhead h3{margin:0;font-family:var(--display);font-size:20px;line-height:1.2;color:var(--leaf)}
-.where{display:inline-block;margin-top:3px;font-size:13.5px;background:var(--accent-soft);border-radius:6px;padding:1px 8px}
+.dhead h3{margin:0;font-family:var(--display);font-size:calc(20px*var(--fs));line-height:1.2;color:var(--leaf)}
+.where{display:inline-block;margin-top:3px;font-size:calc(13.5px*var(--fs));background:var(--accent-soft);border-radius:6px;padding:1px 8px}
 .dcard ul{margin:8px 0 0;padding-left:20px}
 .dcard li{margin:3px 0}
 .fix{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
-.fix b.t{display:block;font-size:14px;color:var(--muted)}
+.fix b.t{display:block;font-size:calc(14px*var(--fs));color:var(--muted)}
 .spray{display:flex;justify-content:space-between;gap:10px;background:var(--chip);border-radius:10px;padding:7px 10px;margin-top:6px;align-items:baseline}
-.spray b{font-family:var(--display);font-size:17px;white-space:nowrap}
+.spray b{font-family:var(--display);font-size:calc(17px*var(--fs));white-space:nowrap}
 </style>
 <section class="res" id="defResult" hidden></section>
+<section class="step" id="slipBox" aria-labelledby="h-slip" hidden>
+ <div class="sh"><h2 id="h-slip">दुकान की पर्ची</h2></div>
+ <div id="slipHead"></div>
+ <ul id="slipList"></ul>
+ <div class="acts" id="slipActs"></div>
+</section>
 
 <style>
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
-summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:18px;color:var(--leaf)}
+summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:calc(18px*var(--fs));color:var(--leaf)}
 #restrictBox{border-left:5px solid var(--warn)}
 #restrictBox summary{color:var(--warn)}
 details ol{padding-left:22px;margin:8px 0 2px}
 details li{margin:4px 0}
-.src{font-size:13.5px;color:var(--muted)}
-.disc{font-size:14px;border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 12px}
-footer{font-size:13px;color:var(--muted);text-align:center;border-top:3px solid var(--accent);padding-top:12px;margin-top:4px}
+.src{font-size:calc(13.5px*var(--fs));color:var(--muted)}
+.disc{font-size:calc(14px*var(--fs));border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 12px}
+footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;border-top:3px solid var(--accent);padding-top:12px;margin-top:4px}
 </style>
 <details open id="rulesBox">
  <summary>खरपतवारनाशी छिड़काव के 10 जरूरी नियम</summary>
@@ -294,7 +378,7 @@ footer{font-size:13px;color:var(--muted);text-align:center;border-top:3px solid 
 </details>
 <details id="restrictBox">
  <summary>प्रतिबंधित और सीमित दवाएँ</summary>
- <p style="margin:8px 0 4px;font-size:14px;color:var(--muted)">सरकारी प्रतिबंध सूची और 2023 के आदेश से मिलान: 4 दिसंबर 2026। इस ऐप की हर दवा इस सूची से जाँची गई है।</p>
+ <p style="margin:8px 0 4px;font-size:calc(14px*var(--fs));color:var(--muted)">सरकारी प्रतिबंध सूची और 2023 के आदेश से मिलान: 4 दिसंबर 2026। इस ऐप की हर दवा इस सूची से जाँची गई है।</p>
  <ol>
   <li><b>पूरी तरह प्रतिबंधित (ऐप में नहीं हैं):</b> डाइनोकेप (कैराथेन), डाइकोफॉल, मेथोमिल, फॉस्फामिडान, फोरेट, ट्राइजोफॉस, डाइक्लोरवॉस, कार्बारिल, बेनोमिल, एलाक्लोर, मिथाइल पैराथियान, एन्डोसल्फान।</li>
   <li><b>मोनोक्रोटोफॉस 36% SL:</b> बंद किया जा चुका है और सब्जियों पर प्रतिबंधित है। ऐप में नहीं है।</li>
@@ -309,13 +393,15 @@ footer{font-size:13px;color:var(--muted);text-align:center;border-top:3px solid 
 </details>
 <div class="disc" id="discChem"><b>ध्यान दें:</b> दवा की सभी मात्राएँ बाजार में मिलने वाली दवा की हैं, सक्रिय तत्व की नहीं। शीशी या पैकेट पर लिखी शक्ति (जैसे 30% EC) यहाँ लिखी शक्ति से मिलाएँ। हर दवा के आगे लगा चिह्न बताता है कि मात्रा लेबल, राज्य की पुस्तिका या शोध से ली गई है। दवाओं का मिलान सरकारी प्रतिबंध सूची और CIB&RC की लेबल सूची (30.09.2025 तक) से 4 दिसंबर 2026 को किया गया। अंतिम निर्णय दवा के लेबल और कृषि अधिकारी की सलाह से लें।</div>
 <div class="disc" id="discFert" hidden><b>ध्यान दें:</b> खाद की मात्रा सामान्य सिफारिश है; मिट्टी जाँच रिपोर्ट हो तो उसी के अनुसार खाद दें। बोरी पर लिखा ग्रेड (जैसे यूरिया 46% नत्रजन, DAP 18:46:0) यहाँ माने गए ग्रेड से मिलाएँ; ग्रेड अलग हो तो मात्रा बदल जाएगी। <span class="tag s" style="margin-left:0">PAU</span> चिह्न वाली फसलों की मात्रा पंजाब कृषि विश्वविद्यालय की है, क्योंकि राजस्थान की पुस्तिका में उस फसल की खाद सिफारिश नहीं है। अंतिम निर्णय मिट्टी जाँच और कृषि अधिकारी की सलाह से लें।</div>
+<div class="disc" id="discSow" hidden><b>ध्यान दें:</b> बुवाई का समय और बीज की मात्रा सामान्य सिफारिश है; किस्म और खेत की नमी के अनुसार बदल सकती है। कैलेंडर की तारीखें बुवाई की तारीख से गिनकर निकाली गई हैं, इसलिए अनुमान हैं। सिंचाई, खाद और छिड़काव फसल की अवस्था और मौसम देखकर करें। <span class="tag s" style="margin-left:0">PAU</span> चिह्न वाली फसलों की जानकारी पंजाब कृषि विश्वविद्यालय की है।</div>
 <div class="disc" id="discDef" hidden><b>ध्यान दें:</b> लक्षण देखकर की गई पहचान केवल अनुमान है; पक्की पहचान मिट्टी या पौधे की जाँच से होती है। छिड़काव की मात्रा 15 लीटर टंकी के लिए है; घोल इससे तेज न बनाएँ। अंतिम निर्णय कृषि अधिकारी या कृषि विज्ञान केंद्र की सलाह से लें।</div>
 <details>
  <summary>स्रोत</summary>
  <ol class="src" id="srcList"></ol>
 </details>
-<footer><b style="display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px">संकलन: डॉ. ललित कुमार रोलानिया</b>1 पक्का बीघा = 2500 वर्ग मी. · 1 कच्चा बीघा = 1000 वर्ग मी. · 1 एकड़ = 4047 वर्ग मी. · 1 हेक्टेयर = 10000 वर्ग मी. · 1 वर्ग मी. = 10.76 वर्ग फुट</footer>
+<footer><b style="display:block;font-size:calc(14.5px*var(--fs));color:var(--ink);margin-bottom:4px">संकलन: डॉ. ललित कुमार रोलानिया</b>1 पक्का बीघा = 2500 वर्ग मी. · 1 कच्चा बीघा = 1000 वर्ग मी. · 1 एकड़ = 4047 वर्ग मी. · 1 हेक्टेयर = 10000 वर्ग मी. · 1 वर्ग मी. = 10.76 वर्ग फुट</footer>
 </main>
+<div id="slipBar" hidden><div class="in"><span id="slipCount"></span><a href="#slipBox">पर्ची देखें</a></div></div>
 
 <script>
 const DATA = [{"title": "1. अनाज फसलें", "short": "अनाज", "crops": [{"name": "गेहूँ", "intro": "खरपतवार से गेहूँ की उपज 15 से 30% तक घटती है। बुवाई के बाद पहले 30 से 45 दिन सबसे नाजुक हैं। पहली सिंचाई के बाद एक निराई-गुड़ाई जरूर करें।", "rows": [{"group": "बुवाई के तुरंत बाद (अंकुरण से पहले): संकरी व चौड़ी पत्ती दोनों"}, {"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 0-3 दिन में, नम मिट्टी पर", "ha": 3300, "u": "ml", "tag": "लेबल"}, {"group": "चौड़ी पत्ती वाले खरपतवार (बथुआ, खरतुआ, हिरनखुरी, सेंजी आदि)"}, {"name": "2,4-D एथिल एस्टर 38% EC", "en": "2,4-D Ethyl Ester 38% EC", "when": "बुवाई के 30-35 दिन बाद", "ha": 1300, "u": "ml", "tag": "लेबल"}, {"name": "2,4-D सोडियम लवण 80% WP", "en": "2,4-D Sodium Salt 80% WP", "when": "बुवाई के 30-35 दिन बाद", "ha": 625, "u": "g", "tag": "लेबल"}, {"name": "मेटसल्फ्यूरॉन मिथाइल 20% WP", "en": "Metsulfuron methyl 20% WP", "when": "30-35 दिन बाद, चिपकने वाले पदार्थ के साथ", "ha": 20, "u": "g", "tag": "लेबल"}, {"name": "कारफेन्ट्राजोन इथाइल 40% DF", "en": "Carfentrazone ethyl 40% DF", "when": "25-35 दिन बाद", "ha": 50, "u": "g", "tag": "लेबल"}, {"name": "मेटसल्फ्यूरॉन 10% + कारफेन्ट्राजोन 40% DF", "en": "Metsulfuron 10% + Carfentrazone 40% DF", "when": "25-35 दिन बाद", "ha": 50, "u": "g", "tag": "लेबल"}, {"group": "संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"}, {"name": "क्लोडिनाफॉप प्रोपार्जिल 15% WP", "en": "Clodinafop propargyl 15% WP", "when": "30-35 दिन बाद", "ha": 400, "u": "g", "tag": "लेबल"}, {"name": "पिनोक्साडेन 5.1% EC", "en": "Pinoxaden 5.1% EC", "when": "30-35 दिन बाद", "ha": 900, "u": "ml", "tag": "लेबल"}, {"name": "आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)", "en": "Isoproturon 75% WP", "when": "30-35 दिन बाद", "ha": 1067, "u": "g", "tag": "राज्य"}, {"name": "आइसोप्रोट्यूरॉन 75% WP (मध्यम व भारी मिट्टी)", "en": "Isoproturon 75% WP", "when": "30-35 दिन बाद", "ha": 1333, "u": "g", "tag": "लेबल"}, {"group": "संकरी व चौड़ी पत्ती दोनों एक साथ"}, {"name": "सल्फोसल्फ्यूरॉन 75% WG", "en": "Sulfosulfuron 75% WG", "when": "30-35 दिन बाद, चिपकने वाले पदार्थ के साथ", "ha": 33, "u": "g", "tag": "लेबल"}, {"name": "सल्फोसल्फ्यूरॉन 75% + मेटसल्फ्यूरॉन 5% WG", "en": "Sulfosulfuron 75% + Metsulfuron 5% WG", "when": "30-35 दिन बाद", "ha": 40, "u": "g", "tag": "लेबल"}, {"name": "क्लोडिनाफॉप 15% + मेटसल्फ्यूरॉन 1% WP", "en": "Clodinafop 15% + Metsulfuron 1% WP", "when": "30-35 दिन बाद", "ha": 400, "u": "g", "tag": "लेबल"}, {"name": "मेसोसल्फ्यूरॉन 3% + आयोडोसल्फ्यूरॉन 0.6% WG", "en": "Mesosulfuron 3% + Iodosulfuron 0.6% WG", "when": "30-35 दिन बाद", "ha": 400, "u": "g", "tag": "लेबल"}], "notes": ["2,4-D का छिड़काव 30 दिन से पहले न करें, नहीं तो बालियाँ टेढ़ी हो सकती हैं।", "गेहूँ के साथ सरसों या चना बोया हो तो 2,4-D, मेटसल्फ्यूरॉन, कारफेन्ट्राजोन और सल्फोसल्फ्यूरॉन का प्रयोग न करें।", "क्लोडिनाफॉप या पिनोक्साडेन को 2,4-D या मेटसल्फ्यूरॉन के साथ टंकी में न मिलाएँ। दोनों छिड़काव में 3-5 दिन का अंतर रखें।", "जहाँ गेहूँ के बाद ज्वार, मक्का या कपास लेनी हो वहाँ सल्फोसल्फ्यूरॉन वाली दवा न डालें।", "हर साल दवा का समूह बदलें, इससे गुल्ली डंडा में प्रतिरोध नहीं बनता।"]}, {"name": "जौ", "intro": "जौ में चौड़ी पत्ती के खरपतवार बुवाई के 30-35 दिन (बौनी किस्म) या 40-45 दिन (अन्य किस्म) पर नियंत्रित करें। पहली सिंचाई के बाद 25-30 दिन पर एक निराई-गुड़ाई करें।", "rows": [{"group": "चौड़ी पत्ती वाले खरपतवार"}, {"name": "2,4-D एथिल एस्टर 38% EC", "en": "2,4-D Ethyl Ester 38% EC", "when": "30-35 दिन (बौनी), 40-45 दिन (अन्य किस्म)", "ha": 1300, "u": "ml", "tag": "राज्य"}, {"name": "मेटसल्फ्यूरॉन मिथाइल 20% WP", "en": "Metsulfuron methyl 20% WP", "when": "30-35 दिन बाद", "ha": 20, "u": "g", "tag": "शोध"}, {"group": "संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"}, {"name": "आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)", "en": "Isoproturon 75% WP", "when": "30-35 दिन बाद", "ha": 933, "u": "g", "tag": "राज्य"}, {"name": "आइसोप्रोट्यूरॉन 75% WP (भारी मिट्टी)", "en": "Isoproturon 75% WP", "when": "30-35 दिन बाद", "ha": 1600, "u": "g", "tag": "राज्य"}, {"name": "पिनोक्साडेन 5.1% EC", "en": "Pinoxaden 5.1% EC", "when": "30-35 दिन बाद", "ha": 900, "u": "ml", "tag": "शोध"}], "notes": ["जौ में सल्फोसल्फ्यूरॉन वाली दवा बिल्कुल न डालें, इससे जौ को भारी नुकसान होता है।"]}]}, {"title": "2. दलहन फसलें", "short": "दलहन", "crops": [{"name": "चना", "intro": "खरपतवार से चने की उपज औसतन 48% तक घट सकती है। बुवाई के 30 से 45 दिन सबसे नाजुक हैं। पहली निराई-गुड़ाई 30-35 दिन पर और दूसरी इसके 20 दिन बाद करें।", "rows": [{"group": "बुवाई के तुरंत बाद (अंकुरण से पहले)"}, {"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में, सुबह के समय", "ha": 2500, "u": "ml", "tag": "राज्य"}, {"name": "पेंडीमेथालिन 38.7% CS", "en": "Pendimethalin 38.7% CS", "when": "बुवाई के 1-2 दिन में", "ha": 1750, "u": "ml", "tag": "शोध"}, {"group": "खड़ी फसल में संकरी पत्ती (घास कुल) के खरपतवार"}, {"name": "क्विजालोफॉप इथाइल 5% EC", "en": "Quizalofop ethyl 5% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 800, "u": "ml", "tag": "शोध"}, {"name": "प्रोपाक्विजाफॉप 10% EC", "en": "Propaquizafop 10% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 625, "u": "ml", "tag": "लेबल"}, {"group": "खड़ी फसल में चौड़ी पत्ती (नया विकल्प, वैज्ञानिक की सलाह से)"}, {"name": "टोप्रामेजोन 33.6% SC", "en": "Topramezone 33.6% SC", "when": "बुवाई के 15-25 दिन बाद", "ha": 75, "u": "ml", "tag": "शोध"}], "notes": ["चने के पास 2,4-D या मेटसल्फ्यूरॉन का छिड़काव न करें। गेहूँ वाली टंकी को धोए बिना चने में न चलाएँ।", "इमेजेथापायर से चने में पीलापन और बढ़वार रुकने की शिकायत मिली है, इसलिए बिना सलाह न डालें।", "चना + सरसों की मिलवाँ फसल में घास कुल के लिए क्विजालोफॉप ही सुरक्षित पाया गया है।", "टोप्रामेजोन पहले खेत के छोटे हिस्से में परखें।"]}, {"name": "मसूर", "intro": "खरपतवार से मसूर में औसतन 59% तक नुकसान दर्ज हुआ है। फसल छोटी और धीमी बढ़वार की होती है, इसलिए 30 और 60 दिन पर निराई करें।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में", "ha": 2500, "u": "ml", "tag": "शोध"}, {"name": "क्विजालोफॉप इथाइल 5% EC (घास कुल)", "en": "Quizalofop ethyl 5% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 800, "u": "ml", "tag": "शोध"}], "notes": ["मसूर इमेजेथापायर के प्रति संवेदनशील है, बिना वैज्ञानिक सलाह इसका प्रयोग न करें।"]}, {"name": "मटर (दाना)", "intro": "खरपतवार से मटर में औसतन 47% तक नुकसान होता है। 3 और 6 सप्ताह पर दो गुड़ाई करें।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में (हल्की मिट्टी में 2.5 लीटर/हे.)", "ha": 3300, "u": "ml", "tag": "शोध"}, {"name": "क्विजालोफॉप इथाइल 5% EC (घास कुल)", "en": "Quizalofop ethyl 5% EC", "when": "बुवाई के 20-30 दिन बाद", "ha": 800, "u": "ml", "tag": "शोध"}, {"name": "इमेजेथापायर 10% SL", "en": "Imazethapyr 10% SL", "when": "बुवाई के 20-30 दिन बाद", "ha": 500, "u": "ml", "tag": "शोध"}], "notes": []}]}, {"title": "3. तिलहन फसलें", "short": "तिलहन", "crops": [{"name": "सरसों / राई", "intro": "खरपतवार से सरसों में लगभग 24% नुकसान होता है। ओरोबैंकी (आग्या, मरगोजा) वाले खेतों में ग्लाइफोसेट की दो हल्की खुराक से 85-91% नियंत्रण मिला है। 20-25 दिन पर एक निराई और छँटाई करें।", "rows": [{"group": "बुवाई के तुरंत बाद (अंकुरण से पहले)"}, {"name": "पेंडीमेथालिन 38.7% CS", "en": "Pendimethalin 38.7% CS", "when": "बुवाई के 2 दिन के भीतर", "ha": 875, "u": "ml", "tag": "लेबल"}, {"name": "पेंडीमेथालिन 30% EC (हल्की मिट्टी)", "en": "Pendimethalin 30% EC", "when": "बुवाई के 2 दिन के भीतर", "ha": 1670, "u": "ml", "tag": "राज्य"}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 2 दिन के भीतर", "ha": 1500, "u": "ml", "tag": "लेबल"}, {"group": "खड़ी फसल में घास कुल के खरपतवार"}, {"name": "क्विजालोफॉप इथाइल 5% EC", "en": "Quizalofop ethyl 5% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 800, "u": "ml", "tag": "शोध"}, {"group": "ओरोबैंकी (आग्या) नियंत्रण: दोनों छिड़काव जरूरी"}, {"name": "ग्लाइफोसेट 41% SL (पहला छिड़काव)", "en": "Glyphosate 41% SL", "when": "बुवाई के 25-30 दिन बाद", "ha": 61, "u": "ml", "tag": "शोध"}, {"name": "ग्लाइफोसेट 41% SL (दूसरा छिड़काव)", "en": "Glyphosate 41% SL", "when": "बुवाई के 55 दिन बाद", "ha": 122, "u": "ml", "tag": "शोध"}], "notes": ["हल्की रेतीली मिट्टी में पेंडीमेथालिन की मात्रा न बढ़ाएँ, अधिक मात्रा से जमाव घटता है।", "ग्लाइफोसेट का लेबल केवल चाय और गैर-फसली क्षेत्र के लिए है, और 2022 के सरकारी आदेश से इसका उपयोग पेस्ट कंट्रोल ऑपरेटर तक सीमित किया गया है (मामला न्यायालय में है)। सरसों में यह उपयोग शोध पर आधारित है; कृषि विभाग या कृषि विज्ञान केंद्र की देखरेख में ही करें।", "ग्लाइफोसेट की मात्रा नापकर ही डालें। थोड़ी भी अधिक मात्रा से सरसों जल जाती है। छिड़काव के समय खेत में नमी हो और फसल पर पानी की कमी का तनाव न हो।", "ग्लाइफोसेट के घोल में 1% अमोनियम सल्फेट (15 लीटर टंकी में 150 ग्राम) मिलाएँ।", "ओरोबैंकी वाले खेत में 2-3 साल सरसों की जगह चना, गेहूँ या जौ लें।"]}, {"name": "तारामीरा", "intro": "तारामीरा के लिए कोई खरपतवारनाशी सिफारिश नहीं है। बुवाई के 20-25 दिन बाद एक निराई-गुड़ाई करें और घने पौधे निकालकर पौधे से पौधे की दूरी 8-10 सेमी रखें। समय पर निराई से ही पूरा लाभ मिलता है।", "rows": [], "notes": []}, {"name": "अलसी", "intro": "अलसी की शुरुआती बढ़वार धीमी होती है। 3 और 6 सप्ताह पर दो गुड़ाई करें। शोध में मेटसल्फ्यूरॉन 4 ग्राम सक्रिय तत्व से दो निराई के बराबर उपज मिली है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में", "ha": 2500, "u": "ml", "tag": "शोध"}, {"name": "मेटसल्फ्यूरॉन मिथाइल 20% WP (चौड़ी पत्ती)", "en": "Metsulfuron methyl 20% WP", "when": "बुवाई के 25-30 दिन बाद", "ha": 20, "u": "g", "tag": "शोध"}, {"name": "क्लोडिनाफॉप प्रोपार्जिल 15% WP (घास कुल)", "en": "Clodinafop propargyl 15% WP", "when": "बुवाई के 25-30 दिन बाद", "ha": 400, "u": "g", "tag": "शोध"}], "notes": []}]}, {"title": "4. बीजीय मसाला फसलें", "short": "मसाले", "crops": [{"name": "जीरा", "intro": "जीरा बहुत धीमे उगता है, इसलिए खरपतवार सबसे अधिक नुकसान करते हैं। मंडोर (जोधपुर) में पेंडीमेथालिन + एक निराई से दो हाथ निराई की तुलना में 57% अधिक उपज मिली। पहली निराई 30-35 दिन पर करें।", "rows": [{"group": "बुवाई के तुरंत बाद (अंकुरण से पहले)"}, {"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में", "ha": 2500, "u": "ml", "tag": "राज्य"}, {"name": "पेंडीमेथालिन 38.7% CS", "en": "Pendimethalin 38.7% CS", "when": "बुवाई के 1-2 दिन में", "ha": 1500, "u": "ml", "tag": "लेबल"}, {"group": "खड़ी फसल में (बथुआ, खरतुआ आदि)"}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 18-20 दिन बाद", "ha": 830, "u": "ml", "tag": "शोध"}, {"name": "ऑक्सीफ्लोरफेन 23.5% EC", "en": "Oxyfluorfen 23.5% EC", "when": "बुवाई के 20-25 दिन बाद", "ha": 200, "u": "ml", "tag": "राज्य"}], "notes": ["खड़ी फसल में ऑक्साडायर्जिल की मात्रा 830 मिली/हे. से न बढ़ाएँ, अधिक मात्रा से जीरा झुलसता है।", "पेंडीमेथालिन की अधिक मात्रा से अगली बाजरा फसल का जमाव घट सकता है।"]}, {"name": "धनिया", "intro": "धनिया में बुवाई के बाद पेंडीमेथालिन और 40-45 दिन पर एक निराई से खरपतवार नियंत्रण दक्षता 88% तक मिली है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में", "ha": 3300, "u": "ml", "tag": "शोध"}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 1-2 दिन में", "ha": 1000, "u": "ml", "tag": "शोध"}], "notes": []}, {"name": "सौंफ", "intro": "पौधे 8-10 सेमी के हों तब पहली गुड़ाई करें। अजमेर के परीक्षण में बुवाई के बाद दवा और 45 दिन पर एक निराई सबसे लाभकारी रही। बुवाई के 60 दिन बाद एक बार और खरपतवार निकालें।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के तुरंत बाद, सुबह के समय", "ha": 3300, "u": "ml", "tag": "राज्य"}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 1-2 दिन में", "ha": 1250, "u": "ml", "tag": "शोध"}], "notes": []}, {"name": "मेथी", "intro": "अजमेर के परीक्षण में मेथी में बुवाई के बाद दवा और 45 दिन पर एक निराई सबसे लाभकारी रही। छिड़काव के समय मिट्टी में नमी जरूरी है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के 1-2 दिन में, नम मिट्टी पर", "ha": 2500, "u": "ml", "tag": "राज्य"}, {"name": "ऑक्साडायर्जिल 6% EC", "en": "Oxadiargyl 6% EC", "when": "बुवाई के 1-2 दिन में", "ha": 1250, "u": "ml", "tag": "शोध"}], "notes": []}]}, {"title": "5. औषधीय एवं सुगंधित फसलें", "short": "औषधीय", "crops": [{"name": "ईसबगोल", "intro": "खरपतवार से ईसबगोल में 50% तक नुकसान हो सकता है। पहली निराई 20 दिन और दूसरी 40-45 दिन पर करें।", "rows": [{"name": "आइसोप्रोट्यूरॉन 75% WP", "en": "Isoproturon 75% WP", "when": "बुवाई के 1-2 दिन में या 20-25 दिन बाद", "ha": 667, "u": "g", "tag": "राज्य"}], "notes": ["यही एक दवा ईसबगोल में परखी हुई है। गेहूँ वाली अन्य दवाएँ न डालें।"]}, {"name": "सुवा", "intro": "सुवा की शुरुआती बढ़वार धीमी है। हर 25-30 दिन पर 2-3 निराई-गुड़ाई करें और पौधे से पौधे की दूरी 20 सेमी रखें। दवा के अच्छे असर के लिए मिट्टी में पर्याप्त नमी जरूरी है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के बाद, खरपतवार उगने से पहले", "ha": 3300, "u": "ml", "tag": "राज्य"}], "notes": []}]}, {"title": "6. चारा फसलें", "short": "चारा", "crops": [{"name": "रिजका", "intro": "रिजके में अमरबेल सबसे बड़ी समस्या है। अमरबेल रहित शुद्ध बीज ही बोएँ। पेंडीमेथालिन और इमेजेथापायर दोनों से अमरबेल पर अच्छा नियंत्रण मिला है।", "rows": [{"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के बाद, उगने से पहले (भारी मिट्टी में 3.3 लीटर/हे. तक)", "ha": 2500, "u": "ml", "tag": "राज्य"}, {"name": "इमेजेथापायर 10% SL", "en": "Imazethapyr 10% SL", "when": "बुवाई के 12-20 दिन बाद", "ha": 750, "u": "ml", "tag": "शोध"}], "notes": ["दवा डालने के बाद चारा तभी काटें जब लेबल पर लिखी प्रतीक्षा अवधि पूरी हो जाए।"]}, {"name": "बरसीम", "intro": "खरपतवार (कासनी आदि) से बरसीम के हरे चारे और बीज में 25-35% कमी आती है। कासनी रहित बीज बोएँ। झाँसी के परीक्षण में इमेजेथापायर से 82% तक नियंत्रण मिला।", "rows": [{"name": "इमेजेथापायर 10% SL", "en": "Imazethapyr 10% SL", "when": "बुवाई के 20 दिन बाद", "ha": 1000, "u": "ml", "tag": "शोध"}], "notes": ["छिड़काव के बाद पहली कटाई लेबल की प्रतीक्षा अवधि के बाद ही पशुओं को खिलाएँ।"]}, {"name": "जई (चारा)", "intro": "जई तेजी से बढ़कर खरपतवार को दबा लेती है। जरूरत हो तो 20-25 दिन पर एक निराई करें। चौड़ी पत्ती के खरपतवार अधिक हों तभी दवा डालें।", "rows": [{"name": "मेटसल्फ्यूरॉन मिथाइल 20% WP", "en": "Metsulfuron methyl 20% WP", "when": "बुवाई के 20 दिन बाद", "ha": 20, "u": "g", "tag": "राज्य"}], "notes": ["जई के साथ बरसीम, रिजका या सरसों मिलाकर बोई हो तो यह दवा न डालें, ये फसलें इससे नष्ट हो जाती हैं।"]}]}, {"title": "7. प्याज एवं लहसुन", "short": "प्याज-लहसुन", "crops": [{"name": "प्याज (रबी)", "intro": "प्याज में खरपतवार से 30-60% तक उपज घटती है। रोपाई के 40-60 दिन बाद एक निराई जरूर करें।", "rows": [{"name": "ऑक्सीफ्लोरफेन 23.5% EC", "en": "Oxyfluorfen 23.5% EC", "when": "रोपाई से ठीक पहले या रोपाई के तुरंत बाद", "ha": 425, "u": "ml", "tag": "लेबल"}, {"name": "पेंडीमेथालिन 38.7% CS", "en": "Pendimethalin 38.7% CS", "when": "रोपाई के 1-2 दिन में", "ha": 1500, "u": "ml", "tag": "लेबल"}, {"name": "क्विजालोफॉप इथाइल 5% EC (घास कुल)", "en": "Quizalofop ethyl 5% EC", "when": "रोपाई के 20-30 दिन बाद", "ha": 800, "u": "ml", "tag": "लेबल"}], "notes": []}, {"name": "लहसुन", "intro": "गुड़ाई गहरी न करें। दवा के बाद 25-30 दिन की फसल में एक हल्की गुड़ाई करें। शोध में दवा + एक निराई से 78% नियंत्रण मिला।", "rows": [{"name": "ऑक्सीफ्लोरफेन 23.5% EC", "en": "Oxyfluorfen 23.5% EC", "when": "बुवाई के बाद, अंकुरण से पहले", "ha": 638, "u": "ml", "tag": "राज्य"}, {"name": "पेंडीमेथालिन 30% EC", "en": "Pendimethalin 30% EC", "when": "बुवाई के बाद, अंकुरण से पहले", "ha": 3300, "u": "ml", "tag": "राज्य"}], "notes": []}]}];
@@ -356,7 +442,7 @@ function drawPickers(){
  const cg=$("cropGrid"); cg.textContent="";
  CROPS.forEach((c,i)=>{ if(S.sec!=="all" && String(c.si)!==S.sec) return;
   const b=el("button","crop",c.name); b.type="button"; b.setAttribute("aria-pressed", String(S.crop===i));
-  b.onclick=()=>{S.crop=i; drawPickers(); calc();}; cg.appendChild(b);});
+  b.onclick=()=>{S.crop=i; S.wt="all"; S.wtm="all"; drawPickers(); calc();}; cg.appendChild(b);});
  const ug=$("unitGrid"); ug.textContent="";
  UNITS.forEach(u=>{const b=el("button","unit"); b.type="button"; b.appendChild(el("b",null,u.name)); b.appendChild(el("span",null, u.custom ? u.sub : Math.round(u.m2)+" वर्ग मी."));
   b.setAttribute("aria-pressed", String(S.unit===u.id)); b.onclick=()=>{const old=UNITS.find(x=>x.id===S.unit); if(!!old.custom!==!!u.custom){S.area=u.custom?u.def:1; $("areaInput").value=S.area;} S.unit=u.id; $("areaInput").step=u.custom?u.step:0.5; drawPickers(); calc();}; ug.appendChild(b);});
@@ -371,15 +457,19 @@ function calc(){
  $("areaEq").textContent = "= "+num(m2)+" वर्ग मी. = "+num2(ha)+" हेक्टेयर";
  $("tArea").textContent = num(area)+" "+u.name;
  $("tWater").textContent = num(water)+" लीटर";
- $("tTanks").textContent = num(tanks)+" टंकी";
+ const full=Math.floor(tanks+1e-6); let remW=water-full*S.tank; if(remW<0.5) remW=0;
+ $("tTanks").textContent = full<1 ? "1 टंकी से कम" : remW>0 ? full+" टंकी + "+num(remW)+" लीटर" : full+" टंकी";
  const R=$("result"); R.textContent="";
  R.appendChild(el("h2",null,c.name+": दवा और मात्रा"));
  R.appendChild(el("p","intro",c.intro));
- if(c.rows.length) R.appendChild(legendEl());
+ if(c.rows.length){ R.appendChild(weedFilter(c)); R.appendChild(legendEl()); }
  const lines=[c.name+" | "+num(area)+" "+u.name+" | पानी "+num(water)+" लीटर ("+num(tanks)+" टंकी, "+S.tank+" लीटर)"];
  if(!c.rows.length){ R.appendChild(el("div","none","इस फसल में दवा की सिफारिश नहीं है। समय पर निराई-गुड़ाई ही करें।")); }
- c.rows.forEach(r=>{
-  if(r.group){ R.appendChild(el("div","grp",r.group)); return; }
+ let grp="", shown=0;
+ c.rows.forEach((r,ri)=>{
+  if(r.group){ grp=r.group; let any=false; for(let xi=ri+1; xi<c.rows.length && !c.rows[xi].group; xi++){ if(weedShow(c.rows[xi],grp)){ any=true; break; } } if(any) R.appendChild(el("div","grp",r.group)); return; }
+  if(!weedShow(r,grp)) return;
+  shown++;
   const card=el("div","card");
   const h=el("h3",null,r.name+" "); if(r.tag){h.appendChild(tagEl(r.tag));} card.appendChild(h);
   card.appendChild(el("div","en",r.en));
@@ -388,23 +478,30 @@ function calc(){
   const big=el("div","big");
   const mk=(cls,lab,val)=>{const d=el("div",cls); d.appendChild(el("small",null,lab)); d.appendChild(el("b","num",val)); big.appendChild(d);};
   mk("main","कुल दवा ("+num(area)+" "+u.name+")", amt(total,r.u));
-  mk("", "हर "+S.tank+" लीटर टंकी में", amt(perTank,r.u));
+  mk("", full<1 ? "पूरी टंकी ("+S.tank+" लीटर) हो तो" : "हर "+S.tank+" लीटर टंकी में", amt(perTank,r.u));
   mk("", "1 लीटर पानी में", amt(perL,r.u));
   card.appendChild(big);
   const per=el("div","per");
   UNITS.filter(x=>!x.custom).forEach(x=>{const d=el("div"); d.appendChild(el("span",null,"प्रति "+x.name)); d.appendChild(el("b","num",amt(r.ha*x.m2/10000,r.u))); per.appendChild(d);});
   card.appendChild(per);
+  if(full<1) card.appendChild(el("div","last","आपके खेत के लिए केवल "+num(water)+" लीटर पानी चाहिए। उसमें कुल "+amt(total,r.u)+" दवा डालें।"));
+  else if(remW>0) card.appendChild(el("div","last","आखिरी टंकी: "+num(remW)+" लीटर पानी में "+amt(perL*remW,r.u)+" दवा।"));
   if(perTank<2 && S.tank<100 && tanks>=1){
    card.appendChild(el("div","tip","मात्रा बहुत कम है। कुल "+amt(total,r.u)+" दवा को 1 लीटर पानी में घोलें और हर टंकी में इस घोल का "+num(1000/tanks)+" मिली डालें।"));
   }
+  card.appendChild(costBox(r.name, r.u, total, area, u.name));
+  const acts=el("div","acts");
+  acts.appendChild(slipBtn("h:"+S.crop+":"+ri));
+  acts.appendChild(speakBtn(()=>r.name+"। "+r.when+"। पूरे खेत के लिए "+amt(total,r.u)+"। हर "+S.tank+" लीटर टंकी में "+amt(perTank,r.u)+"।"));
+  card.appendChild(acts);
   R.appendChild(card);
   lines.push(r.name+": कुल "+amt(total,r.u)+", हर टंकी "+amt(perTank,r.u)+" ("+r.when+")");
  });
+ if(c.rows.length && !shown) R.appendChild(el("div","none","इस चुनाव के लिए इस फसल में कोई दवा नहीं है। ऊपर 'सभी दवाएँ दिखाएँ' चुनें, या निराई-गुड़ाई करें।"));
  if(c.notes.length){ const ul=el("ul","notes"); c.notes.forEach(n=>ul.appendChild(el("li",null,n))); R.appendChild(ul); }
- const cb=el("button","copy","यह हिसाब कॉपी करें"); cb.type="button"; const ok=el("span","copied","");
- cb.onclick=()=>{ try{ navigator.clipboard.writeText(lines.join("\n")).then(()=>{ok.textContent="कॉपी हो गया";},()=>{ok.textContent="कॉपी नहीं हो सका";}); }catch(e){ok.textContent="कॉपी नहीं हो सका";} };
- R.appendChild(cb); R.appendChild(ok);
+ R.appendChild(shareRow(lines));
  renderExtra();
+ slipRender();
  save();
 }
 
@@ -415,7 +512,7 @@ $("areaInput").step=stepNow();
 $("areaMinus").onclick=()=>{const st=stepNow(); S.area=Math.max(st, Math.round((S.area-st)*100)/100); $("areaInput").value=S.area; calc();};
 $("areaPlus").onclick=()=>{const st=stepNow(); S.area=Math.round((S.area+st)*100)/100; $("areaInput").value=S.area; calc();};
 $("waterSel").addEventListener("change",e=>{S.water=parseInt(e.target.value,10); calc();});
-SOURCES.concat(["प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
+SOURCES.concat(["प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
 
 /* ---------- Fertilizer advisor ---------- */
 const SRC_RAJ = "स्रोत: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27";
@@ -577,9 +674,9 @@ function fertRender(){
   card.appendChild(items); R.appendChild(card);
  }
  if(f.notes.length){ const ul=el("ul","notes"); f.notes.forEach(n=>ul.appendChild(el("li",null,n))); R.appendChild(ul); }
- const cb=el("button","copy","यह हिसाब कॉपी करें"); cb.type="button"; const ok=el("span","copied","");
- cb.onclick=()=>{ try{ navigator.clipboard.writeText(lines.join("\n")).then(()=>{ok.textContent="कॉपी हो गया";},()=>{ok.textContent="कॉपी नहीं हो सका";}); }catch(e){ok.textContent="कॉपी नहीं हो सका";} };
- R.appendChild(cb); R.appendChild(ok);
+ R.appendChild(fertCostCard(crop, ha, area, u.name));
+ const acts=el("div","acts"); acts.appendChild(slipBtn("f:"+S.crop)); acts.appendChild(speakBtn(()=>lines.join("। "))); R.appendChild(acts);
+ R.appendChild(shareRow(lines));
 }
 
 /* ---------- Deficiency guide ---------- */
@@ -664,11 +761,12 @@ function defRender(){
  R.appendChild(el("div","tip","पीलापन रोग, खारे पानी, जलभराव या पाले से भी हो सकता है। पक्की पहचान के लिए मिट्टी की जाँच कराएँ और कृषि विज्ञान केंद्र को पौधा दिखाएँ।"));
 }
 
-function renderExtra(){ if(S.tab==="fert") fertRender(); if(S.tab==="pest") pestRender(); }
+function renderExtra(){ if(S.tab==="fert") fertRender(); if(S.tab==="pest") pestRender(); if(S.tab==="sow") sowRender(); }
 function setTab(t){
  S.tab=t;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===t)));
  $("stepCrop").hidden = t==="def"; $("stepLand").hidden = t==="def"; $("stepTank").hidden = !(t==="herb"||t==="pest"); $("pestResult").hidden = t!=="pest";
+ $("wxBox").hidden = !(t==="herb"||t==="pest"); $("sowResult").hidden = t!=="sow"; $("discSow").hidden = t!=="sow";
  $("result").hidden = t!=="herb"; $("fertResult").hidden = t!=="fert"; $("defResult").hidden = t!=="def";
  $("rulesBox").hidden = t!=="herb"; $("discChem").hidden = !(t==="herb"||t==="pest"); $("discFert").hidden = t!=="fert"; $("discDef").hidden = t!=="def"; $("pestRules").hidden = t!=="pest"; $("fertRules").hidden = t!=="fert"; $("defRules").hidden = t!=="def"; $("restrictBox").hidden = !(t==="herb"||t==="pest"); $("gradeBox").hidden = t!=="fert";
  if(t==="def") defRender();
@@ -888,7 +986,8 @@ function pestRender(){
  R.appendChild(legendEl());
  const lines=[crop.name+" कीट-रोग | "+num(area)+" "+u.name+" | टंकी "+S.tank+" लीटर"];
  let last="";
- P.list.forEach(pr=>{
+ P.list.forEach((pr,pi)=>{
+  const say=[pr.name];
   if(pr.t!==last){ R.appendChild(el("div","grp", pr.t)); last=pr.t; }
   const card=el("div","card sched");
   card.appendChild(el("h3",null,pr.name));
@@ -896,7 +995,7 @@ function pestRender(){
   const drugs=pr.rows.filter(r=>!r.txt);
   if(drugs.length>1) card.appendChild(el("div","when","नीचे की दवाओं में से कोई एक लें"));
   const items=el("div","items");
-  pr.rows.forEach(r=>{
+  pr.rows.forEach((r,ri)=>{
    const tg = r.tag || P.tag;
    if(r.txt){ const d=el("div","item"); const t=el("div",null,r.txt+" "); if(tg) t.appendChild(tagEl(tg)); d.appendChild(t); items.appendChild(d); return; }
    const d=el("div","item main"); const left=el("div"); left.appendChild(document.createTextNode(r.n+" ")); if(tg) left.appendChild(tagEl(tg));
@@ -908,16 +1007,460 @@ function pestRender(){
    left.appendChild(el("small",null,r.en));
    left.appendChild(el("small",null,how+" · "+rate+(r.phi?" · प्रतीक्षा अवधि "+r.phi+" दिन":"")));
    d.appendChild(left); d.appendChild(el("b","num",right)); items.appendChild(d);
+   const a=el("div","acts"); a.appendChild(slipBtn("p:"+S.crop+":"+pi+":"+ri)); left.appendChild(a);
+   say.push(r.n+", "+how+", "+right.replace("/"," प्रति "));
    lines.push(pr.name+": "+r.n+" "+right);
   });
   card.appendChild(items);
   if(pr.note) card.appendChild(el("div","tip",pr.note));
+  if(say.length>1){ const a=el("div","acts"); a.appendChild(speakBtn(()=>say.join("। ")+(pr.note?"। "+pr.note:""))); card.appendChild(a); }
   R.appendChild(card);
  });
- const cb=el("button","copy","यह हिसाब कॉपी करें"); cb.type="button"; const ok=el("span","copied","");
- cb.onclick=()=>{ try{ navigator.clipboard.writeText(lines.join("\n")).then(()=>{ok.textContent="कॉपी हो गया";},()=>{ok.textContent="कॉपी नहीं हो सका";}); }catch(e){ok.textContent="कॉपी नहीं हो सका";} };
- R.appendChild(cb); R.appendChild(ok);
+ R.appendChild(shareRow(lines));
 }
+
+/* ================= बीज, बुवाई और कैलेंडर ================= */
+const SOW_RAJ = "स्रोत: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27";
+const SOW_PAU = "स्रोत: PAU लुधियाना, Package of Practices Rabi 2025-26 (राजस्थान की पुस्तिका में यह फसल नहीं है; समय पंजाब के अनुसार है)";
+// seed: [label, kg/ha from, kg/ha to]; irr: [day from, day to, text] (day null = stage only)
+const SOW = {
+ "गेहूँ": {src:SOW_RAJ,
+  time:[["समय पर बुवाई","10 से 25 नवंबर"],["देरी से बुवाई","26 नवंबर से 20 दिसंबर"]],
+  seed:[["समय पर बुवाई",100,100],["देरी से बुवाई",120,120]],
+  space:"कतार से कतार 17.5 से 20 सेमी। बीज 5 सेमी से गहरा न डालें।",
+  irr:[[20,25,"पहली सिंचाई: शीर्ष जड़ जमते समय"],[40,45,"दूसरी सिंचाई: फुटान के समय"],[60,65,"तीसरी सिंचाई: गाँठ बनते समय"],[75,80,"चौथी सिंचाई: बाली बनते समय"],[90,95,"पाँचवीं सिंचाई: दूधिया अवस्था"],[105,110,"छठी सिंचाई: दाना पकते समय"]],
+  irrNote:"कम से कम चार सिंचाई जरूरी हैं। देरी से बोई फसल में पहली सिंचाई बुवाई के 30-35 दिन बाद दें।",
+  ev:[[25,30,"पहली सिंचाई के बाद एक निराई-गुड़ाई"]]},
+ "जौ": {src:SOW_RAJ,
+  time:[["बुवाई","1 नवंबर से 20 दिसंबर"],["सबसे अच्छा समय","15 नवंबर से 5 दिसंबर"]],
+  seed:[["",80,100]],
+  space:"कतार से कतार 20 सेमी।",
+  irr:[[25,30,"पहली सिंचाई"],[65,70,"दूसरी सिंचाई (नहरी क्षेत्र)"],[100,110,"तीसरी सिंचाई (नहरी क्षेत्र)"]],
+  irrNote:"हल्की व दोमट मिट्टी में 4-5 और भारी मिट्टी में 2-3 सिंचाई लगती हैं। फूल आने और दाने की दूधिया अवस्था में पानी की कमी न होने दें।"},
+ "चना": {src:SOW_RAJ,
+  time:[["असिंचित (बारानी)","अक्टूबर के पहले सप्ताह तक"],["सिंचित","10 अक्टूबर से 5 नवंबर"]],
+  seed:[["सामान्य किस्म",60,60],["GNG 469 किस्म",80,80]],
+  space:"कतार से कतार 30 सेमी। सिंचित खेत में बीज 5-7 सेमी गहरा; बारानी में नमी के अनुसार 7-10 सेमी तक।",
+  treat:["राइजोबियम कल्चर: एक हेक्टेयर के बीज के लिए 600 ग्राम कल्चर। ढाई लीटर पानी में 300 ग्राम गुड़ घोलें, उसमें कल्चर मिलाकर बीज पर चढ़ाएँ और छाया में सुखाकर बोएँ।"],
+  irr:[[40,45,"पहली सिंचाई"],[null,null,"दूसरी सिंचाई: फली आने पर"]],
+  irrNote:"एक ही सिंचाई मिल सके तो बुवाई के 60 दिन पर दें। खेत में कहीं पानी न भरने दें, नहीं तो फसल पीली पड़ जाती है।"},
+ "मसूर": {src:SOW_PAU, pau:true,
+  time:[["बुवाई","अक्टूबर के अंत से नवंबर के पहले सप्ताह तक"]],
+  seed:[["",30,37]],
+  seedNote:"मोटे दाने की किस्म में 45 किलो प्रति हेक्टेयर तक।",
+  space:"कतार से कतार 22.5 सेमी; देरी से बुवाई में 20 सेमी।",
+  treat:["बीज को राइजोबियम कल्चर से उपचारित करके बोएँ।"],
+  irr:[[28,28,"पहली सिंचाई (दो सिंचाई देनी हों तो)"],[null,null,"दूसरी सिंचाई: फूल या फली बनते समय"]],
+  irrNote:"एक ही सिंचाई देनी हो तो बुवाई के 6 सप्ताह (42 दिन) बाद दें।"},
+ "मटर (दाना)": {src:SOW_PAU, pau:true,
+  time:[["बुवाई","अक्टूबर के अंत से मध्य नवंबर तक"]],
+  seed:[["",50,62]],
+  space:"कतार से कतार 30 सेमी।",
+  treat:["बीज को राइजोबियम कल्चर से उपचारित करके तुरंत बोएँ।"],
+  irr:[[null,null,"पलेवा: बुवाई से पहले की सिंचाई"],[null,null,"पहली सिंचाई: फूल आने से पहले"],[null,null,"दूसरी सिंचाई: फली बनते समय"]],
+  irrNote:"मध्य अक्टूबर से पहले बुवाई न करें।"},
+ "सरसों / राई": {src:SOW_RAJ,
+  time:[["बारानी","15 अक्टूबर तक"],["सिंचित","अक्टूबर के अंत तक"],["सिंचित, देरी से","25 अक्टूबर से 10 नवंबर"]],
+  seed:[["",4,5]],
+  space:"कतार से कतार 45 सेमी। सिंचित खेत में बीज 2-3 सेमी गहरा।",
+  irr:[[21,30,"पहली सिंचाई: शाखा व फूल आते समय"],[45,45,"दूसरी सिंचाई: फली आना शुरू होने पर"],[75,75,"तीसरी सिंचाई: फली बनते समय"]],
+  irrNote:"देर से बुवाई करने पर उपज घटती है और चेपा अधिक लगता है।"},
+ "तारामीरा": {src:SOW_RAJ,
+  time:[["बुवाई","15 अक्टूबर से 30 नवंबर (बारानी में नमी के अनुसार)"]],
+  seed:[["",4,4]],
+  space:"कतार से कतार 45 सेमी। पौधे घने हों तो बुवाई के 8-10 दिन बाद निकालकर पौधे से पौधे की दूरी 8-10 सेमी रखें।",
+  irr:[[40,45,"पहली सिंचाई (जहाँ पानी उपलब्ध हो)"],[null,null,"दूसरी सिंचाई: फली में दाना बनते समय"]]},
+ "अलसी": {src:SOW_PAU, pau:true,
+  time:[["बुवाई","अक्टूबर का पहला पखवाड़ा"]],
+  seed:[["",37,37]],
+  space:"कतार से कतार 23 सेमी, पौधे से पौधे 7-10 सेमी, गहराई 4-5 सेमी।",
+  irr:[[null,null,"फूल आने की शुरुआत पर सिंचाई जरूरी है"]],
+  irrNote:"वर्षा के अनुसार कुल 3-4 सिंचाई लगती हैं।"},
+ "जीरा": {src:SOW_RAJ,
+  time:[["बुवाई","1 से 15 नवंबर"]],
+  seed:[["",12,20]],
+  space:"क्यारियों में एकसार छिटककर दंताली फिराएँ, या 30 सेमी दूर उथली कतारों में बोएँ। बीज पर मिट्टी की परत 1 सेमी से मोटी न हो।",
+  irr:[[0,0,"बुवाई के तुरंत बाद हल्की सिंचाई"],[2,10,"दूसरी सिंचाई: बीज फूलने के समय"],[35,35,"तीसरी सिंचाई"],[60,60,"चौथी सिंचाई"],[85,85,"पाँचवीं सिंचाई"]],
+  irrNote:"पानी का बहाव तेज न रखें, नहीं तो बीज बह जाते हैं। पकती हुई फसल में सिंचाई न करें।"},
+ "धनिया": {src:SOW_PAU, pau:true,
+  time:[["बुवाई","अक्टूबर के आखिरी सप्ताह से नवंबर के पहले सप्ताह तक"]],
+  seed:[["",20,25]],
+  space:"कतार से कतार 30 सेमी। बोने से पहले दानों को हल्का रगड़कर 2 से 4 टुकड़े कर लें।",
+  irr:[[21,21,"पहली सिंचाई (लगभग 3 सप्ताह बाद)"]],
+  irrNote:"इसके बाद जरूरत के अनुसार 3-4 सिंचाई दें। फूल आने और दाना बनने के समय नमी की कमी न हो।"},
+ "सौंफ": {src:SOW_RAJ,
+  time:[["सीधी बुवाई","मध्य सितंबर से मध्य अक्टूबर"],["रोपाई विधि","पौधशाला जुलाई-अगस्त में, रोपाई सितंबर में"]],
+  seed:[["सीधी बुवाई",8,10],["रोपाई विधि",3,4]],
+  space:"छिटककर, कतारों में या रोपाई से। रोपाई के लिए 30 से 45 दिन की पौध लें और शाम के समय रोपें।",
+  irr:[[3,4,"हल्की सिंचाई (बुवाई के समय नमी कम हो तो)"],[12,15,"दूसरी सिंचाई"]],
+  irrNote:"इसके बाद सर्दियों में 15 से 20 दिन के अंतर पर सिंचाई करें। फूल आने के बाद पानी की कमी न होने दें।"},
+ "मेथी": {src:SOW_RAJ,
+  time:[["बुवाई","नवंबर का पहला पखवाड़ा"]],
+  seed:[["देशी मेथी",24,24],["कसूरी मेथी",10,10]],
+  space:"कतार से कतार 30 सेमी। बीज 2-3 सेमी से गहरा न बोएँ।",
+  irr:[[40,40,"पहली सिंचाई"],[80,80,"दूसरी सिंचाई"],[110,110,"तीसरी सिंचाई"]],
+  irrNote:"पलेवा करके बुवाई करें।"},
+ "ईसबगोल": {src:SOW_RAJ, fw:false,
+  time:[["बुवाई","अक्टूबर के अंत से नवंबर के पहले पखवाड़े तक"]],
+  seed:[["",5,5]],
+  space:"क्यारियों में छिटककर या 30 सेमी दूर कतारों में।",
+  irr:[[0,0,"बुवाई के तुरंत बाद हल्की सिंचाई"],[10,15,"दूसरी हल्की सिंचाई"]],
+  irrNote:"पलेवा सहित कुल चार सिंचाई लगती हैं। गेहूँ और जौ से 10-15 दिन पहले बुवाई कर लें।"},
+ "सुवा": {src:SOW_RAJ,
+  time:[["बारानी","मध्य अगस्त से मध्य सितंबर"],["सिंचित","मध्य अक्टूबर से नवंबर के पहले सप्ताह तक"]],
+  seed:[["बारानी",5,5],["सिंचित",3,3]],
+  space:"पहली निराई-गुड़ाई के समय फालतू पौधे निकालकर पौधे से पौधे की दूरी 20 सेमी रखें।",
+  treat:["कार्बेन्डाजिम या थाइरम 2 ग्राम प्रति किलो बीज।"],
+  irr:[[0,0,"नमी कम हो तो बुवाई के तुरंत बाद हल्की सिंचाई"]],
+  irrNote:"सिंचित फसल में 3 से 5 सिंचाई लगती हैं, 15-20 दिन के अंतराल पर।"},
+ "रिजका": {src:SOW_RAJ,
+  time:[["बुवाई","मध्य अक्टूबर से नवंबर के अंत तक (15 दिसंबर तक भी बो सकते हैं)"]],
+  seed:[["",24,28]],
+  space:"तैयार क्यारियों में बीज छिटककर ऊपर हल्की मिट्टी डालें और तुरंत सिंचाई करें।",
+  treat:["नई जमीन में बीज को रिजका कल्चर से उपचारित करें: एक पैकेट कल्चर एक हेक्टेयर के बीज के लिए। 125 ग्राम गुड़ का घोल ठंडा करके उसमें कल्चर मिलाएँ, बीज पर चढ़ाएँ और छाया में सुखाएँ।"],
+  irr:[],
+  irrNote:"सिंचाई 15-20 दिन के अंतराल पर करें।",
+  ev:[[60,60,"पहली कटाई"]],
+  evNote:"इसके बाद कटाई सर्दियों में 30 दिन और गर्मियों में 20-25 दिन के अंतर पर।"},
+ "बरसीम": {src:SOW_RAJ,
+  time:[["बुवाई","अक्टूबर"]],
+  seed:[["",24,28]],
+  space:"क्यारियों में खड़े पानी में बीज छिटकें, या बीज छिटककर ऊपर हल्की मिट्टी डालें और तुरंत सिंचाई करें। जल्दी चारे के लिए 2 किलो सरसों प्रति हेक्टेयर साथ मिलाकर बोएँ।",
+  treat:["नई जमीन में बीज को बरसीम कल्चर से उपचारित करें: एक पैकेट कल्चर एक हेक्टेयर के बीज के लिए। 125 ग्राम गुड़ का घोल ठंडा करके उसमें कल्चर मिलाएँ, बीज पर चढ़ाएँ और छाया में सुखाएँ।"],
+  irr:[],
+  irrNote:"सिंचाई सर्दियों में 15-20 दिन और गर्मियों में 8-10 दिन के अंतराल पर।",
+  ev:[[45,45,"पहली कटाई (अगेती फसल)"]],
+  evNote:"इसके बाद कटाई सर्दियों में 30 दिन और गर्मियों में 20 दिन के अंतर पर।"},
+ "जई (चारा)": {src:SOW_RAJ,
+  time:[["बुवाई","अक्टूबर से मध्य नवंबर"]],
+  seed:[["",100,120]],
+  space:"कतार से कतार 20 सेमी, पोरा (ड्रिल) से।",
+  irr:[[30,35,"पहली सिंचाई"]],
+  irrNote:"कुल छह सिंचाई लगती हैं; बाकी सिंचाई 15-20 दिन के अंतराल पर।",
+  ev:[[60,65,"चारे की पहली कटाई"]],
+  evNote:"दूसरी कटाई बाली आने की अवस्था पर।"},
+ "प्याज (रबी)": {src:SOW_RAJ, tr:true,
+  time:[["रोपाई","15 दिसंबर से 15 जनवरी"]],
+  seed:[],
+  seedNote:"पौध 3 x 1 मीटर की क्यारियों में तैयार करें; बीज 5-7 सेमी दूर कतारों में बोएँ। पौध लगभग 7 से 8 सप्ताह में रोपाई योग्य होती है।",
+  space:"कतार से कतार 15 सेमी, पौधे से पौधे 10 सेमी। रबी में जल्दी रोपाई करने से फूल (डंठल) निकल आते हैं।",
+  irr:[[0,0,"रोपाई के साथ हल्की सिंचाई"],[3,4,"दूसरी हल्की सिंचाई"]],
+  irrNote:"इसके बाद हर 8 से 12 दिन में सिंचाई। पत्तियों के शीर्ष पीले पड़कर गिरने लगें तो सिंचाई बंद कर दें।"},
+ "लहसुन": {src:SOW_RAJ,
+  time:[["कलियों की बुवाई","अक्टूबर से नवंबर"]],
+  seed:[["कलियाँ",500,500]],
+  seedNote:"यानी 5 क्विंटल कलियाँ प्रति हेक्टेयर।",
+  space:"कतार से कतार 15 सेमी, पौधे से पौधे 7-8 सेमी।",
+  irr:[[0,0,"बुवाई के बाद हल्की सिंचाई"]],
+  irrNote:"इसके बाद जरूरत के अनुसार 8 से 12 दिन के अंतर पर। पकने पर पत्तियाँ सूखने लगें तो सिंचाई बंद कर दें।"}
+};
+const MONTHS=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+if(!S.sd) S.sd={};
+function seedAmt(v){ return v<1 ? (Math.round(v*100)*10)+" ग्राम" : kg(v); }
+function seedRange(a,b,ha){ return a===b ? seedAmt(a*ha) : seedAmt(a*ha)+" से "+seedAmt(b*ha); }
+function parseDay(s){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m ? new Date(+m[1],+m[2]-1,+m[3]) : null; }
+function addDays(d,n){ const x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+function dayTxt(d){ return d.getDate()+" "+MONTHS[d.getMonth()]; }
+function spanTxt(d,a,b){ const x=addDays(d,a), y=addDays(d,b);
+ if(a===b) return dayTxt(x);
+ return x.getMonth()===y.getMonth() ? x.getDate()+" से "+dayTxt(y) : dayTxt(x)+" से "+dayTxt(y); }
+function herbWindows(when){
+ const out=[]; const re=/(\d+)\s*-\s*(\d+)\s*दिन/g; let m;
+ while((m=re.exec(when))) out.push([+m[1],+m[2]]);
+ if(!out.length){ m=/(\d+)\s*दिन के भीतर/.exec(when); if(m) out.push([0,+m[1]]); }
+ if(!out.length){ m=/(\d+)\s*दिन बाद/.exec(when); if(m) out.push([+m[1],+m[1]]); }
+ if(!out.length && /(तुरंत|पहले)/.test(when)) out.push([0,2]);
+ return out.map(w=> w[1]<=3 ? [0,w[1]] : w);
+}
+function splitWindow(label, irr){
+ if(label===B || /से पहले/.test(label)) return [0,0];
+ const later=irr.filter(i=>i[0]!=null && i[0]>0); let m;
+ if(/पहली सिंचाई/.test(label)) return later[0] ? [later[0][0],later[0][1]] : null;
+ if(/दूसरी सिंचाई/.test(label)) return later[1] ? [later[1][0],later[1][1]] : null;
+ if((m=/(\d+)\s*-\s*(\d+)\s*दिन/.exec(label))) return [+m[1],+m[2]];
+ if((m=/(\d+)\s*दिन/.exec(label))) return [+m[1],+m[1]];
+ if(/एक माह बाद/.test(label)) return [30,30];
+ if(/1 से 1\.5 माह/.test(label)) return [30,45];
+ return null;
+}
+function shortChem(n){ return n.replace(/\s*\(.*?\)/g,"").replace(/\s*\d[\d.]*%/g,"").replace(/\s+(EC|WP|WG|DF|CS|SL|SC|SG)\b/g,"").replace(/\s+/g," ").trim(); }
+function calEvents(crop, ha){
+ const sw=SOW[crop.name], ev=[], und=[];
+ const map={}; let grp="";
+ crop.rows.forEach(r=>{ if(r.group){ grp=r.group; return; } if(/ओरोबैंकी/.test(grp)) return;
+  herbWindows(r.when).forEach(w=>{ const k=w[0]+"-"+w[1]; if(!map[k]) map[k]={a:w[0],b:w[1],n:[]}; const s=shortChem(r.name); if(map[k].n.indexOf(s)<0) map[k].n.push(s); }); });
+ Object.keys(map).forEach(k=>{ const x=map[k];
+  ev.push({a:x.a,b:x.b,type:"herb",t: x.b<=3 ? "खरपतवार की दवा ("+(sw.tr?"रोपाई":"बुवाई")+" के तुरंत बाद वाली)" : "खरपतवार की दवा (खड़ी फसल वाली)", d:"इनमें से कोई एक: "+x.n.join(", ")+"। मात्रा खरपतवार टैब में देखें।"}); });
+ const f=FERT[crop.name], c=f.conds[S.cond>=f.conds.length?0:S.cond], dry=/असिंचित/.test(c.label);
+ if(!dry) sw.irr.forEach(x=>{ if(x[0]==null) und.push(x[2]); else ev.push({a:x[0],b:x[1],type:"irr",t:x[2]}); });
+ fertPlan(c,S.combo).plan.forEach(sp=>{ if(!sp.items.length) return;
+  const txt=sp.items.map(it=>it[0]+" "+kg(it[1]*ha)).join(", ");
+  const w = sw.fw===false && sp.t!==B ? null : splitWindow(sp.t, sw.irr);
+  if(w) ev.push({a:w[0],b:w[1],type:"fert",t:"खाद: "+sp.t,d:txt}); else und.push("खाद ("+sp.t+"): "+txt); });
+ (sw.ev||[]).forEach(x=>ev.push({a:x[0],b:x[1],type:"other",t:x[2]}));
+ const rank={fert:0,herb:1,irr:2,other:3};
+ ev.sort((p,q)=> p.a-q.a || p.b-q.b || rank[p.type]-rank[q.type]);
+ return {ev:ev, und:und, cond:c.label, dry:dry};
+}
+function sowRender(){
+ const R=$("sowResult"); R.textContent="";
+ const u=UNITS.find(x=>x.id===S.unit), crop=CROPS[S.crop], sw=SOW[crop.name];
+ const area=S.area>0?S.area:0, ha=area*u.m2/10000, W=sw.tr?"रोपाई":"बुवाई";
+ const h=el("h2",null,crop.name+": बीज, "+W+" और कैलेंडर"); if(sw.pau) h.appendChild(el("span","tag s","PAU")); R.appendChild(h);
+ R.appendChild(el("p","srcline",sw.src));
+ const lines=[crop.name+" | "+num(area)+" "+u.name];
+ const card=(title)=>{ const c=el("div","card sched"); c.appendChild(el("h3",null,title)); R.appendChild(c); return c; };
+ // time
+ let c=card(W+" का समय"); let items=el("div","items");
+ sw.time.forEach(t=>{ const d=el("div","item"); const l=el("div",null,t[0]); d.appendChild(l); d.appendChild(el("b","tm",t[1])); items.appendChild(d); lines.push(t[0]+": "+t[1]); });
+ c.appendChild(items);
+ // seed
+ c=card("बीज की मात्रा"); c.querySelector("h3").appendChild(el("span",null,num(area)+" "+u.name+" के लिए")); items=el("div","items");
+ sw.seed.forEach((s,i)=>{ const d=el("div","item main"); const left=el("div"); left.appendChild(document.createTextNode(s[0]||"बीज"));
+  left.appendChild(el("small",null,(s[1]===s[2]?nn(s[1]):nn(s[1])+" से "+nn(s[2]))+" किलो प्रति हेक्टेयर"));
+  d.appendChild(left); d.appendChild(el("b","num",seedRange(s[1],s[2],ha))); items.appendChild(d);
+  const per=el("div","per"); UNITS.filter(x=>!x.custom).forEach(x=>{ const p=el("div"); p.appendChild(el("span",null,"प्रति "+x.name)); p.appendChild(el("b","num",seedRange(s[1],s[2],x.m2/10000))); per.appendChild(p); }); items.appendChild(per);
+  const a=el("div","acts"); a.appendChild(slipBtn("s:"+S.crop+":"+i)); items.appendChild(a);
+  lines.push("बीज"+(s[0]?" ("+s[0]+")":"")+": "+seedRange(s[1],s[2],ha)); });
+ if(sw.seed.length) c.appendChild(items);
+ if(sw.seedNote) c.appendChild(el("div","tip plain",sw.seedNote));
+ // spacing
+ c=card("दूरी और तरीका"); c.appendChild(el("p","ptxt",sw.space));
+ // seed treatment
+ const tr=[]; (PEST[crop.name]?PEST[crop.name].list:[]).forEach(pr=>pr.rows.forEach(r=>{ if(r.txt && /^बीज उपचार/.test(r.txt)) tr.push([pr.name, r.txt.replace(/^बीज उपचार[^:]*:\s*/,""), r.tag||PEST[crop.name].tag]); }));
+ if(tr.length || (sw.treat&&sw.treat.length)){
+  c=card("बीज उपचार"); items=el("div","items");
+  tr.forEach(x=>{ const d=el("div","item"); const t=el("div"); t.appendChild(el("small",null,x[0]+" से बचाव")); t.appendChild(document.createTextNode(x[1]+" ")); if(x[2]) t.appendChild(tagEl(x[2])); d.appendChild(t); items.appendChild(d); });
+  (sw.treat||[]).forEach(x=>{ const d=el("div","item"); d.appendChild(el("div",null,x)); items.appendChild(d); });
+  c.appendChild(items);
+  if(tr.length>1) c.appendChild(el("div","tip plain","क्रम: पहले फफूँदनाशी, फिर कीटनाशी, और सबसे बाद में कल्चर।"));
+ }
+ // calendar
+ const cal=calEvents(crop, ha);
+ c=card(W+" की तारीख से कैलेंडर"); c.classList.add("cal");
+ const row=el("div","drow"); const lab=el("label",null,W+" की तारीख"); lab.htmlFor="sowDate";
+ const inp=el("input"); inp.type="date"; inp.id="sowDate"; inp.value=S.sd[crop.name]||"";
+ inp.onchange=()=>{ if(inp.value) S.sd[crop.name]=inp.value; else delete S.sd[crop.name]; save(); sowRender(); };
+ row.appendChild(lab); row.appendChild(inp); c.appendChild(row);
+ const d0=parseDay(S.sd[crop.name]);
+ let since=null;
+ if(d0){ const now=new Date(); const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()); since=Math.round((t0-d0)/86400000);
+  c.appendChild(el("div","since", since<0 ? W+" में अभी "+(-since)+" दिन बाकी हैं।" : since===0 ? "आज "+W+" का दिन है।" : W+" को आज "+since+" दिन हुए।")); }
+ else c.appendChild(el("div","since","तारीख डालें तो हर काम की तारीख दिखेगी। अभी केवल दिन दिखाए गए हैं।"));
+ const list=el("div","evs");
+ cal.ev.forEach(e=>{ const st = since==null ? "" : since<e.a ? "next" : since>e.b ? "past" : "now";
+  const r=el("div","ev "+st+" k-"+e.type);
+  const when=el("div","wn"); when.appendChild(el("b","num", d0 ? spanTxt(d0,e.a,e.b) : (e.a===e.b ? (e.a===0 ? W+" के दिन" : e.a+" दिन पर") : e.a+" से "+e.b+" दिन")));
+  if(d0) when.appendChild(el("small",null, e.a===e.b ? (e.a===0 ? W+" का दिन" : e.a+" दिन पर") : e.a+" से "+e.b+" दिन"));
+  if(st==="now") when.appendChild(el("span","chipnow","अभी"));
+  else if(st==="next") when.appendChild(el("small","nx",(e.a-since)+" दिन बाद"));
+  const what=el("div","wt"); what.appendChild(el("b",null,e.t)); if(e.d) what.appendChild(el("small",null,e.d));
+  r.appendChild(when); r.appendChild(what); list.appendChild(r);
+  lines.push((d0?spanTxt(d0,e.a,e.b):(e.a===e.b?e.a+" दिन":e.a+"-"+e.b+" दिन"))+": "+e.t+(e.type==="fert"&&e.d?" ("+e.d+")":"")); });
+ c.appendChild(list);
+ if(cal.und.length){ c.appendChild(el("div","und-h","फसल की अवस्था देखकर (तारीख तय नहीं)")); const ul=el("ul","und"); cal.und.forEach(x=>{ ul.appendChild(el("li",null,x)); lines.push(x); }); c.appendChild(ul); }
+ const notes=[]; if(!cal.dry && sw.irrNote) notes.push(sw.irrNote); if(sw.evNote) notes.push(sw.evNote);
+ notes.push("खाद की मात्रा खाद-उर्वरक टैब में चुनी गई खेत की स्थिति ("+cal.cond+") के अनुसार है।"+(cal.dry ? " असिंचित फसल चुनी है, इसलिए सिंचाई नहीं दिखाई गई। सिंचित फसल हो तो खाद-उर्वरक टैब में स्थिति बदलें।" : ""));
+ const ul=el("ul","notes"); notes.forEach(n=>ul.appendChild(el("li",null,n))); R.appendChild(ul);
+ const acts=el("div","acts"); acts.appendChild(speakBtn(()=>lines.slice(0,8).join("। "))); R.appendChild(acts);
+ R.appendChild(shareRow(lines));
+}
+
+/* ================= साझा सुविधाएँ: भेजना, सुनना, पर्ची, खर्च, मौसम ================= */
+const APP_URL="https://lalitrolaniya.github.io/rabi-crop-advisor/";
+if(!S.slip) S.slip=[];
+if(!S.price) S.price={};
+if(!S.wt) S.wt="all";
+if(!S.wtm) S.wtm="all";
+
+function shareRow(lines){
+ const w=el("div","share");
+ const wa=el("a","copy wa","WhatsApp पर भेजें"); wa.target="_blank"; wa.rel="noopener";
+ wa.href="https://wa.me/?text="+encodeURIComponent(lines.join("\n")+"\n\n"+APP_URL);
+ const cb=el("button","copy alt","कॉपी करें"); cb.type="button"; const ok=el("span","copied","");
+ cb.onclick=()=>{ try{ navigator.clipboard.writeText(lines.join("\n")).then(()=>{ok.textContent="कॉपी हो गया";},()=>{ok.textContent="कॉपी नहीं हो सका";}); }catch(e){ok.textContent="कॉपी नहीं हो सका";} };
+ w.appendChild(wa); w.appendChild(cb); w.appendChild(ok); return w;
+}
+
+/* ---- सुनें ---- */
+let SPK=null;
+function sayable(t){ return t.replace(/%/g," प्रतिशत ").replace(/\|/g,"। ").replace(/₹/g," रुपये ").replace(/\s+/g," "); }
+function speakBtn(getText){
+ const b=el("button","mini spk","सुनें"); b.type="button";
+ if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined"){ b.hidden=true; return b; }
+ b.onclick=()=>{
+  const syn=window.speechSynthesis;
+  if(SPK===b){ syn.cancel(); SPK=null; b.textContent="सुनें"; return; }
+  syn.cancel(); if(SPK) SPK.textContent="सुनें";
+  const u=new SpeechSynthesisUtterance(sayable(getText())); u.lang="hi-IN"; u.rate=0.9;
+  const vs=syn.getVoices(); const hv=vs.find(v=>/^hi/i.test(v.lang)); if(hv) u.voice=hv;
+  u.onend=u.onerror=()=>{ if(SPK===b){ SPK=null; b.textContent="सुनें"; } };
+  SPK=b; b.textContent="रोकें"; syn.speak(u);
+  if(vs.length && !hv && !b.dataset.w){ b.dataset.w="1"; b.insertAdjacentElement("afterend", el("span","copied","इस फोन में हिंदी आवाज नहीं मिली")); }
+ };
+ return b;
+}
+
+/* ---- दुकान की पर्ची ---- */
+function slipBtn(k){
+ const b=el("button","mini slipb"); b.type="button";
+ const set=()=>{ const on=S.slip.indexOf(k)>=0; b.textContent= on ? "✓ पर्ची में है" : "+ पर्ची में जोड़ें"; b.setAttribute("aria-pressed",String(on)); };
+ set();
+ b.onclick=()=>{ const i=S.slip.indexOf(k); if(i>=0) S.slip.splice(i,1); else S.slip.push(k); set(); slipRender(); save(); };
+ return b;
+}
+function pestQty(r,ha){ if(r.dust!=null) return kg(r.dust*ha); if(r.irr!=null) return amt(r.irr*ha,r.u); if(r.pl!=null) return amt(r.pl*S.water*ha,r.u); return amt(r.ha*ha,r.u); }
+function fertTotals(crop,ha){
+ const f=FERT[crop.name], c=f.conds[S.cond>=f.conds.length?0:S.cond], m={}, order=[];
+ fertPlan(c,S.combo).plan.forEach(sp=>sp.items.forEach(it=>{ if(!m[it[0]]){ m[it[0]]={q:0,bag:it[2]}; order.push(it[0]); } m[it[0]].q+=it[1]*ha; }));
+ return order.map(n=>({n:n,q:m[n].q,bag:m[n].bag}));
+}
+function slipItems(){
+ const u=UNITS.find(x=>x.id===S.unit), crop=CROPS[S.crop], ha=(S.area>0?S.area:0)*u.m2/10000, out=[];
+ S.slip.forEach(k=>{ const p=k.split(":"); if(+p[1]!==S.crop) return;
+  if(p[0]==="h"){ const r=crop.rows[+p[2]]; if(r && !r.group) out.push({k:k,n:r.name,q:amt(r.ha*ha,r.u)}); }
+  else if(p[0]==="p"){ const pr=PEST[crop.name].list[+p[2]], r=pr && pr.rows[+p[3]]; if(r && !r.txt) out.push({k:k,n:r.n,q:pestQty(r,ha)}); }
+  else if(p[0]==="f"){ fertTotals(crop,ha).forEach(x=>out.push({k:k,n:x.n,q:kg(x.q)+bags(x.q,x.bag)})); }
+  else if(p[0]==="s"){ const s=SOW[crop.name].seed[+p[2]]; if(s) out.push({k:k,n:crop.name+" का बीज"+(s[0]?" ("+s[0]+")":""),q:seedRange(s[1],s[2],ha)}); }
+ });
+ return out;
+}
+function slipRender(){
+ const box=$("slipBox"), bar=$("slipBar"), items= S.tab==="def" ? [] : slipItems();
+ const u=UNITS.find(x=>x.id===S.unit), crop=CROPS[S.crop];
+ box.hidden=bar.hidden=!items.length; document.body.classList.toggle("hasbar", !!items.length);
+ if(!items.length) return;
+ $("slipCount").textContent="पर्ची में "+items.length+" चीजें";
+ const L=$("slipList"); L.textContent="";
+ const head=crop.name+" | "+num(S.area)+" "+u.name;
+ $("slipHead").textContent=head;
+ const lines=["दुकान की पर्ची: "+head];
+ items.forEach(it=>{ const li=el("li"); li.appendChild(el("span",null,it.n)); li.appendChild(el("b","num",it.q)); L.appendChild(li); lines.push(it.n+": "+it.q); });
+ const A=$("slipActs"); A.textContent=""; A.appendChild(shareRow(lines));
+ const clr=el("button","mini","पर्ची खाली करें"); clr.type="button";
+ clr.onclick=()=>{ S.slip=S.slip.filter(k=>+k.split(":")[1]!==S.crop); save(); calc(); };
+ A.appendChild(clr);
+}
+
+/* ---- खर्च ---- */
+function rupee(v){ return "₹"+Math.round(v).toLocaleString("en-IN"); }
+function costBox(key, unit, total, area, uname){
+ const d=el("details","cost"); const sv=S.price[key]||{}; d.open=!!(sv.pack && sv.price);
+ d.appendChild(el("summary",null,"खर्च निकालें"));
+ const row=el("div","row"); const U= unit==="ml" ? "मिली" : "ग्राम";
+ const mk=(id,lab,val)=>{ const w=el("div"); const l=el("label",null,lab); const i=el("input"); i.type="number"; i.inputMode="decimal"; i.min="0"; i.value=val||""; l.appendChild(i); w.appendChild(l); row.appendChild(w); return i; };
+ const ip=mk("p","पैक में कितनी दवा ("+U+")",sv.pack), ir=mk("r","पैक का दाम (₹)",sv.price);
+ const out=el("div","out");
+ const upd=()=>{ const pack=parseFloat(ip.value)||0, pr=parseFloat(ir.value)||0;
+  if(pack>0 && pr>0){ S.price[key]={pack:pack,price:pr}; const c=total/pack*pr; const n=Math.ceil(total/pack-1e-9);
+   out.textContent="आपके खेत का खर्च लगभग "+rupee(c)+(area>0?" ("+rupee(c/area)+" प्रति "+uname+")":"")+"। "+n+" पैक खरीदने होंगे।"; }
+  else { out.textContent="पैक की मात्रा और दाम डालें।"; }
+  save(); };
+ ip.oninput=ir.oninput=upd; upd();
+ d.appendChild(row); d.appendChild(out); return d;
+}
+function fertCostCard(crop, ha, area, uname){
+ const tot=fertTotals(crop,ha); const card=el("div","card sched");
+ const d=el("details","cost"); d.appendChild(el("summary",null,"खाद का खर्च निकालें"));
+ const out=el("div","out"); const ins=[];
+ const row=el("div","row");
+ tot.forEach(x=>{ const key="bag:"+x.n; const w=el("div"); const l=el("label",null,x.n+": एक बोरी ("+x.bag+" किलो) का दाम (₹)"); const i=el("input"); i.type="number"; i.inputMode="decimal"; i.min="0"; i.value=(S.price[key]&&S.price[key].price)||""; l.appendChild(i); w.appendChild(l); row.appendChild(w); ins.push([i,x,key]); });
+ const upd=()=>{ let c=0, any=false; ins.forEach(a=>{ const p=parseFloat(a[0].value)||0; if(p>0){ any=true; S.price[a[2]]={price:p}; c+=a[1].q/a[1].bag*p; } });
+  out.textContent = any ? "आपके खेत की खाद का खर्च लगभग "+rupee(c)+(area>0?" ("+rupee(c/area)+" प्रति "+uname+")":"")+"।" : "बोरी का दाम डालें।"; save(); };
+ ins.forEach(a=>a[0].oninput=upd); d.open=ins.some(a=>a[0].value); upd();
+ d.appendChild(row); d.appendChild(out); card.appendChild(d); return card;
+}
+
+/* ---- खरपतवार का प्रकार ---- */
+function weedKind(r, grp){
+ const s=(grp||"")+" "+r.name;
+ if(/ओरोबैंकी/.test(s)) return "x";
+ const br=/चौड़ी/.test(s), gr=/संकरी|घास/.test(s);
+ if(br && !gr) return "b"; if(gr && !br) return "g"; if(br && gr) return "bg";
+ if(/^(2,4-D|मेटसल्फ्यूरॉन|कारफेन्ट्राजोन|टोप्रामेजोन)/.test(r.name)) return "b";
+ if(/^(क्लोडिनाफॉप प्रोपार्जिल|पिनोक्साडेन|क्विजालोफॉप|प्रोपाक्विजाफॉप)/.test(r.name)) return "g";
+ return "bg";
+}
+function weedTime(r){ const pre=/(तुरंत|भीतर|दिन में|अंकुरण से पहले|उगने से पहले|से ठीक पहले)/.test(r.when); const post=/दिन बाद|दिन \(/.test(r.when); return pre && post ? "both" : pre ? "pre" : "post"; }
+function weedShow(r, grp){
+ const k=weedKind(r,grp), t=weedTime(r);
+ if(S.wt!=="all"){ if(k==="x") return false; if(S.wt==="bg" ? k!=="bg" : !(k===S.wt || k==="bg")) return false; }
+ if(S.wtm!=="all" && !(t===S.wtm || t==="both")) return false;
+ return true;
+}
+function weedFilter(crop){
+ const n=crop.rows.filter(r=>!r.group).length; const f=el("div","filt");
+ if(n<3){ S.wt="all"; S.wtm="all"; f.hidden=true; return f; }
+ const grp=(lab,key,opts)=>{ const d=el("div"); d.appendChild(el("div","lab",lab)); const ch=el("div","chips");
+  opts.forEach(o=>{ const b=el("button","chip",o[1]); b.type="button"; b.setAttribute("aria-pressed",String(S[key]===o[0])); b.onclick=()=>{ S[key]=o[0]; calc(); }; ch.appendChild(b); }); d.appendChild(ch); f.appendChild(d); };
+ grp("खेत में कौन से खरपतवार हैं?","wt",[["all","सभी दवाएँ दिखाएँ"],["b","चौड़ी पत्ती"],["g","संकरी पत्ती (घास)"],["bg","दोनों तरह के"]]);
+ grp("छिड़काव कब करना है?","wtm",[["all","कभी भी"],["pre",(SOW[crop.name].tr?"रोपाई":"बुवाई")+" के तुरंत बाद"],["post","खड़ी फसल में"]]);
+ return f;
+}
+
+/* ---- बड़े अक्षर ---- */
+function bigSet(){ document.body.classList.toggle("bigtext", !!S.big); $("bigBtn").setAttribute("aria-pressed", String(!!S.big)); }
+$("bigBtn").onclick=()=>{ S.big=!S.big; bigSet(); save(); };
+bigSet();
+
+/* ---- छिड़काव के लिए मौसम ---- */
+const DIST=[["अजमेर",26.45,74.64],["अलवर",27.55,76.6],["उदयपुर",24.58,73.71],["करौली",26.5,77.02],["कोटा",25.18,75.83],["गंगानगर",29.9,73.88],["चित्तौड़गढ़",24.88,74.63],["चूरू",28.3,74.97],["जयपुर",26.91,75.79],["जालोर",25.35,72.62],["जैसलमेर",26.92,70.91],["जोधपुर",26.24,73.02],["झालावाड़",24.6,76.16],["झुंझुनूं",28.13,75.4],["टोंक",26.17,75.79],["डूंगरपुर",23.84,73.71],["दौसा",26.89,76.34],["धौलपुर",26.7,77.89],["नागौर",27.2,73.73],["पाली",25.77,73.32],["प्रतापगढ़",24.03,74.78],["बाड़मेर",25.75,71.39],["बाराँ",25.1,76.51],["बाँसवाड़ा",23.55,74.44],["बीकानेर",28.02,73.31],["बूंदी",25.44,75.64],["भरतपुर",27.22,77.49],["भीलवाड़ा",25.35,74.64],["राजसमंद",25.07,73.88],["सवाई माधोपुर",26.02,76.35],["सिरोही",24.89,72.86],["सीकर",27.61,75.14],["हनुमानगढ़",29.58,74.33]];
+function hourTxt(h){ return h<12 ? "सुबह "+h : h===12 ? "दोपहर 12" : h<16 ? "दोपहर "+(h-12) : "शाम "+(h-12); }
+function wxJudge(H,i){
+ const wind=H.wind_speed_10m[i], temp=H.temperature_2m[i]; let rp=0, rs=0;
+ for(let k=i;k<Math.min(i+6,H.time.length);k++){ rp=Math.max(rp,H.precipitation_probability[k]||0); rs+=H.precipitation[k]||0; }
+ let s="good"; const why=[];
+ if(wind>15){ s="bad"; why.push("हवा तेज है"); }
+ if(rp>=40 || rs>=0.3){ s="bad"; why.push("अगले 6 घंटे में बारिश की संभावना है"); }
+ if(s==="good"){ if(wind<3){ s="warn"; why.push("हवा बिल्कुल शांत है, दवा की फुहार हवा में ठहर सकती है"); } if(temp>=30){ s="warn"; why.push("गर्मी अधिक है"); } }
+ return {s:s, why:why, wind:wind, temp:temp, rp:rp};
+}
+function wxShow(j,label){
+ const out=$("wxOut"); out.textContent="";
+ const H=j.hourly, nowKey=new Date(Date.now()+j.utc_offset_seconds*1000).toISOString().slice(0,13);
+ let i0=H.time.findIndex(t=>t.slice(0,13)===nowKey); if(i0<0) i0=0;
+ const J=wxJudge(H,i0);
+ const v=el("div","wxv "+J.s); v.appendChild(el("b",null, J.s==="good" ? "अभी छिड़काव कर सकते हैं" : J.s==="warn" ? "अभी छिड़काव सावधानी से करें" : "अभी छिड़काव न करें"));
+ if(J.why.length) v.appendChild(el("small",null,J.why.join("; ")+"।"));
+ out.appendChild(v);
+ const t=el("div","sum wxs");
+ [["हवा",num(J.wind)+" किमी/घंटा"],["6 घंटे में बारिश",Math.round(J.rp)+"% संभावना"],["तापमान",Math.round(J.temp)+"°C"]].forEach(x=>{ const d=el("div","tile"); d.appendChild(el("small",null,x[0])); d.appendChild(el("b","num",x[1])); t.appendChild(d); });
+ out.appendChild(t);
+ const days={}; const order=[];
+ for(let i=i0;i<H.time.length;i++){ const day=H.time[i].slice(0,10), h=+H.time[i].slice(11,13); if(h<7||h>17) continue; if(!days[day]){ days[day]=[]; order.push(day); } if(wxJudge(H,i).s==="good") days[day].push(h); }
+ const today=H.time[i0].slice(0,10);
+ order.slice(0,2).forEach((day,n)=>{ const hs=days[day], rg=[]; let a=null,p=null;
+  hs.forEach(h=>{ if(a==null){a=h;p=h;} else if(h===p+1){p=h;} else { rg.push([a,p]); a=h;p=h; } }); if(a!=null) rg.push([a,p]);
+  const txt = rg.length ? rg.map(r=>hourTxt(r[0])+" से "+hourTxt(r[1]+1)+" बजे").join(", ") : "दिन में कोई अच्छा समय नहीं दिख रहा";
+  const d=el("div","wxd"); d.appendChild(el("b",null,(day===today?"आज":"कल")+" छिड़काव का अच्छा समय: ")); d.appendChild(document.createTextNode(txt)); out.appendChild(d); });
+ out.appendChild(el("div","wxn",label+" का पूर्वानुमान। नियम: हवा 3 से 15 किमी/घंटा हो और अगले 6 घंटे में बारिश की संभावना 40% से कम हो। दवा का लेबल बारिश के बारे में जो कहे वही मानें। फूल वाली फसल में कीटनाशी शाम को ही छिड़कें। मौसम के आँकड़े: Open-Meteo.com"));
+}
+function wxLoad(lat,lon,label){
+ const out=$("wxOut"); out.textContent="मौसम देखा जा रहा है...";
+ const url="https://api.open-meteo.com/v1/forecast?latitude="+lat.toFixed(1)+"&longitude="+lon.toFixed(1)+"&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m&forecast_days=2&timezone=auto";
+ fetch(url).then(r=>{ if(!r.ok) throw new Error("x"); return r.json(); }).then(j=>{ S.wx={lat:+lat.toFixed(1),lon:+lon.toFixed(1),label:label}; save(); wxShow(j,label); })
+  .catch(()=>{ out.textContent="मौसम की जानकारी नहीं मिल सकी। इंटरनेट चालू करके फिर कोशिश करें।"; });
+}
+(function(){
+ const sel=$("wxSel"); DIST.forEach((d,i)=>{ const o=el("option",null,d[0]); o.value=String(i); sel.appendChild(o); });
+ sel.onchange=()=>{ const d=DIST[+sel.value]; if(d) wxLoad(d[1],d[2],d[0]+" जिला"); };
+ $("wxGeo").onclick=()=>{
+  if(!navigator.geolocation){ $("wxOut").textContent="इस फोन में जगह की सुविधा नहीं है। नीचे से जिला चुनें।"; return; }
+  $("wxOut").textContent="आपकी जगह देखी जा रही है...";
+  navigator.geolocation.getCurrentPosition(p=>wxLoad(p.coords.latitude,p.coords.longitude,"आपकी जगह"), ()=>{ $("wxOut").textContent="जगह की अनुमति नहीं मिली। नीचे से जिला चुनें।"; }, {timeout:15000, maximumAge:600000});
+ };
+ if(S.wx && S.wx.label){ const i=DIST.findIndex(d=>d[0]+" जिला"===S.wx.label); if(i>=0) sel.value=String(i); }
+})();
+
+/* ---- फोन में लगाना और बिना इंटरनेट चलना (केवल GitHub Pages पर) ---- */
+(function(){
+ if(!/\.github\.io$/.test(location.hostname)) return;
+ if("serviceWorker" in navigator) window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+ let dp=null;
+ window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); dp=e; $("instBtn").hidden=false; });
+ $("instBtn").onclick=()=>{ if(dp){ dp.prompt(); dp=null; $("instBtn").hidden=true; } };
+ window.addEventListener("appinstalled",()=>{ $("instBtn").hidden=true; });
+})();
 
 drawPickers(); setTab(S.tab);
 </script>
