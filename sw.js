@@ -1,5 +1,5 @@
 // Offline support for रबी फसल सलाहकार. Page: fresh copy when online (3 s limit), saved copy otherwise.
-const CACHE = "rabi-v1";
+const CACHE = "rabi-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

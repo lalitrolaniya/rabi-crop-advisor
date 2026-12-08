@@ -12,9 +12,9 @@
 <style>
 /* Layout idea: one narrow phone column. Deep green header with a gold wheat ear, icon tabs, three numbered steps on top, live result cards below. */
 :root{--fs:1;--bg:#eef3e4;--surface:#ffffff;--ink:#0f2318;--muted:#4d5f52;--brand:#14532d;--brand-2:#1f7a43;--brand-ink:#ffffff;--leaf:#17603a;--tint:#dcebd6;--accent:#f2b705;--accent-soft:#fff0bf;--gold-a:#ffe696;--gold-b:#f6c531;--gold-ink:#2b2100;--line:#c4d3bd;--warn:#b3261e;--warn-soft:#fdeeeb;--chip:#e4eddc;--good:#1c6b3a;--amber:#8a5a00;--shadow:0 1px 2px rgba(15,35,24,.07),0 10px 20px -14px rgba(15,35,24,.45);
- --display:"Baloo 2","Mukta","Noto Sans Devanagari",sans-serif;--body:"Mukta","Noto Sans Devanagari","Nirmala UI",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);color-scheme:dark}
+ --display:"Baloo 2","Mukta","Noto Sans Devanagari",sans-serif;--body:"Mukta","Noto Sans Devanagari","Nirmala UI",sans-serif;--moist:#0b5a8f;--moist-soft:#e2f0fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);--moist:#9fd2f7;--moist-soft:#143247;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);--moist:#9fd2f7;--moist-soft:#143247;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(16px*var(--fs));line-height:1.5}
@@ -195,6 +195,16 @@ body.bigtext{--fs:1.2}
 .tag.l{color:var(--good);border-color:var(--good)}
 .tag.s{color:var(--amber);border-color:var(--amber)}
 .tag.r{color:var(--warn);border-color:var(--warn)}
+.flagbox{margin:10px 0;padding:9px 12px;border-left:6px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;line-height:1.4}
+.flagbox b{display:block}
+.flagbox svg,.xmore summary svg,.tag.x svg{width:1em;height:1em;vertical-align:-0.12em;margin-right:4px;fill:currentColor}
+.tag.x{color:var(--gold-ink);border-color:var(--accent);background:var(--accent-soft)}
+.tip.xfrom{background:var(--accent-soft);border-left:6px solid var(--accent);border-radius:0 8px 8px 0}
+.xmore{margin-top:16px;border:1.5px dashed var(--accent);border-radius:12px;padding:8px 10px}
+.xmore summary{cursor:pointer;font-weight:700;padding:6px 2px;min-height:40px}
+.tag.m{color:var(--moist);border-color:var(--moist);background:var(--moist-soft)}
+.tag.m svg,.tip.moist svg{width:1em;height:1em;vertical-align:-0.12em;margin-right:3px;fill:currentColor}
+.tip.moist{background:var(--moist-soft);color:var(--moist);font-weight:700;border-left:6px solid var(--moist);border-radius:0 8px 8px 0}
 .legend{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:calc(13.5px*var(--fs));line-height:1.45;display:grid;gap:3px;margin:6px 0 4px}
 .legend .tag{margin-left:0;margin-right:4px}
 .big{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:10px}
@@ -394,8 +404,8 @@ footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;borde
   <li><b>एल्यूमिनियम फॉस्फाइड:</b> केवल सरकारी या अनुमोदित विशेषज्ञ ही उपयोग कर सकते हैं।</li>
  </ol>
 </details>
-<div class="disc" id="discChem"><b>ध्यान दें:</b> दवा की सभी मात्राएँ बाजार में मिलने वाली दवा की हैं, सक्रिय तत्व की नहीं। शीशी या पैकेट पर लिखी शक्ति (जैसे 30% EC) यहाँ लिखी शक्ति से मिलाएँ। हर दवा के आगे लगा चिह्न बताता है कि मात्रा लेबल, राज्य की पुस्तिका या शोध से ली गई है। दवाओं का मिलान सरकारी प्रतिबंध सूची और CIB&RC की लेबल सूची (30.09.2025 तक) से 4 दिसंबर 2026 को किया गया। अंतिम निर्णय दवा के लेबल और कृषि अधिकारी की सलाह से लें।</div>
-<div class="disc" id="discFert" hidden><b>ध्यान दें:</b> खाद की मात्रा सामान्य सिफारिश है; मिट्टी जाँच रिपोर्ट हो तो उसी के अनुसार खाद दें। बोरी पर लिखा ग्रेड (जैसे यूरिया 46% नत्रजन, DAP 18:46:0) यहाँ माने गए ग्रेड से मिलाएँ; ग्रेड अलग हो तो मात्रा बदल जाएगी। <span class="tag s" style="margin-left:0">PAU</span> चिह्न वाली फसलों की मात्रा पंजाब कृषि विश्वविद्यालय की है, क्योंकि राजस्थान की पुस्तिका में उस फसल की खाद सिफारिश नहीं है। अंतिम निर्णय मिट्टी जाँच और कृषि अधिकारी की सलाह से लें।</div>
+<div class="disc" id="discChem"><b>ध्यान दें:</b> दवा की सभी मात्राएँ बाजार में मिलने वाली दवा की हैं, सक्रिय तत्व की नहीं। शीशी या पैकेट पर लिखी शक्ति (जैसे 30% EC) यहाँ लिखी शक्ति से मिलाएँ। हर दवा के आगे लगा चिह्न बताता है कि मात्रा लेबल, राज्य की सिफारिश या शोध से ली गई है। दवाओं का मिलान सरकारी प्रतिबंध सूची और CIB&RC की लेबल सूची (30.09.2025 तक) से 4 दिसंबर 2026 को किया गया। अंतिम निर्णय दवा के लेबल और कृषि अधिकारी की सलाह से लें।</div>
+<div class="disc" id="discFert" hidden><b>ध्यान दें:</b> खाद की मात्रा सामान्य सिफारिश है; मिट्टी जाँच रिपोर्ट हो तो उसी के अनुसार खाद दें। बोरी पर लिखा ग्रेड (जैसे यूरिया 46% नत्रजन, DAP 18:46:0) यहाँ माने गए ग्रेड से मिलाएँ; ग्रेड अलग हो तो मात्रा बदल जाएगी। <span class="tag s" style="margin-left:0">PAU</span> चिह्न वाली फसलों की मात्रा पंजाब कृषि विश्वविद्यालय की है, क्योंकि राजस्थान में उस फसल की खाद सिफारिश नहीं मिली। अंतिम निर्णय मिट्टी जाँच और कृषि अधिकारी की सलाह से लें।</div>
 <div class="disc" id="discSow" hidden><b>ध्यान दें:</b> बुवाई का समय और बीज की मात्रा सामान्य सिफारिश है; किस्म और खेत की नमी के अनुसार बदल सकती है। कैलेंडर की तारीखें बुवाई की तारीख से गिनकर निकाली गई हैं, इसलिए अनुमान हैं। सिंचाई, खाद और छिड़काव फसल की अवस्था और मौसम देखकर करें। <span class="tag s" style="margin-left:0">PAU</span> चिह्न वाली फसलों की जानकारी पंजाब कृषि विश्वविद्यालय की है।</div>
 <div class="disc" id="discDef" hidden><b>ध्यान दें:</b> लक्षण देखकर की गई पहचान केवल अनुमान है; पक्की पहचान मिट्टी या पौधे की जाँच से होती है। छिड़काव की मात्रा 15 लीटर टंकी के लिए है; घोल इससे तेज न बनाएँ। अंतिम निर्णय कृषि अधिकारी या कृषि विज्ञान केंद्र की सलाह से लें।</div>
 <details>
@@ -453,6 +463,12 @@ function drawPickers(){
  TANKS.forEach(t=>{const b=el("button","chip", t+" लीटर"+(t===500?" (ट्रैक्टर)":"")); b.type="button"; b.setAttribute("aria-pressed", String(S.tank===t)); b.onclick=()=>{S.tank=t; drawPickers(); calc();}; tc.appendChild(b);});
 }
 
+const MOIST="छिड़काव के समय जमीन की ऊपरी सतह पर नमी होना जरूरी है।";
+const DROP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.6 4.6-6.5 8.2-6.5 11.6A6.5 6.5 0 0 0 12 20.6a6.5 6.5 0 0 0 6.5-6.5c0-3.4-2.9-7-6.5-11.6z"/></svg>';
+const FLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h2v19H5zM8 3.5h10.5l-2.6 4.25 2.6 4.25H8z"/></svg>';
+function flagBox(title,text){ const d=el("div","flagbox"); const b=el("b"); b.innerHTML=FLAG; b.appendChild(document.createTextNode(title)); d.appendChild(b); if(text) d.appendChild(document.createTextNode(text)); return d; }
+function fromFlag(){ const s=el("span","tag x"); s.innerHTML=FLAG; s.appendChild(document.createTextNode("दूसरे जिले की सिफारिश")); return s; }
+function moistFlag(){ const s=el("span","tag m"); s.innerHTML=DROP; s.appendChild(document.createTextNode("नमी जरूरी")); return s; }
 function calc(){
  const u = UNITS.find(x=>x.id===S.unit), c = CROPS[S.crop];
  const area = S.area>0 ? S.area : 0, m2 = area*u.m2, ha = m2/10000;
@@ -468,15 +484,23 @@ function calc(){
  if(c.rows.length){ R.appendChild(weedFilter(c)); R.appendChild(legendEl()); }
  const lines=[c.name+" | "+num(area)+" "+u.name+" | पानी "+num(water)+" लीटर ("+num(tanks)+" टंकी, "+S.tank+" लीटर)"];
  if(!c.rows.length){ R.appendChild(el("div","none","इस फसल में दवा की सिफारिश नहीं है। समय पर निराई-गुड़ाई ही करें।")); }
- let grp="", shown=0;
+ else if(c.ownHerb===0){ R.appendChild(flagBox((c.zfb ? "इस सिफारिश में" : "आपके जिले में")+" इस फसल के लिए कोई खरपतवारनाशी नहीं है।","वहाँ समय पर निराई-गुड़ाई की ही सिफारिश है। फिर भी दवा की जरूरत हो तो नीचे दूसरे जिलों की सिफारिश देखें। वह आपके जिले के लिए जाँची हुई नहीं है।")); }
+ let grp="", shown=0, host=R;
  c.rows.forEach((r,ri)=>{
-  if(r.group){ grp=r.group; let any=false; for(let xi=ri+1; xi<c.rows.length && !c.rows[xi].group; xi++){ if(weedShow(c.rows[xi],grp)){ any=true; break; } } if(any) R.appendChild(el("div","grp",r.group)); return; }
+  if(r.group){ grp=r.group; let any=false; for(let xi=ri+1; xi<c.rows.length && !c.rows[xi].group; xi++){ if(weedShow(c.rows[xi],grp)){ any=true; break; } } if(r.xflag){ if(any){ const dt=el("details","xmore"); dt.open = c.ownHerb===0; let n=0; for(let xi=ri+1; xi<c.rows.length; xi++){ if(weedShow(c.rows[xi],grp)) n++; }
+     const sm=el("summary"); sm.innerHTML=FLAG; sm.appendChild(document.createTextNode(c.ownHerb===0 ? "दूसरे जिलों की सिफारिश ("+n+" दवा)" : "आपके जिले में सिफारिश नहीं: दूसरे जिलों की "+n+" और दवाएँ देखें")); dt.appendChild(sm);
+     dt.appendChild(el("div","tip xfrom","नीचे की दवाएँ आपके जिले की सिफारिश में नहीं हैं। ये दूसरे जिलों की सिफारिश हैं; हर दवा पर लिखा है कि वह किन जिलों की सिफारिश है।"));
+     R.appendChild(dt); host=dt; } return; }
+   if(any) host.appendChild(el("div","grp",r.group)); return; }
   if(!weedShow(r,grp)) return;
   shown++;
   const card=el("div","card");
-  const h=el("h3",null,r.name+" "); if(r.tag){h.appendChild(tagEl(r.tag));} card.appendChild(h);
+  const preEm = weedTime(r)!=="post";
+  const h=el("h3",null,r.name+" "); if(r.tag){h.appendChild(tagEl(r.tag));} if(preEm) h.appendChild(moistFlag()); if(r.from) h.appendChild(fromFlag()); card.appendChild(h);
   card.appendChild(el("div","en",r.en));
+  if(r.from) card.appendChild(el("div","tip xfrom","यह सिफारिश आपके जिले की नहीं है। यह "+ZAREA[r.from]+" जिलों की सिफारिश है।"));
   card.appendChild(el("div","when","कब: "+r.when));
+  if(preEm){ const mt=el("div","tip moist"); mt.innerHTML=DROP; mt.appendChild(document.createTextNode(MOIST)); card.appendChild(mt); }
   const total=r.ha*ha, perTank=r.ha*S.tank/S.water, perL=r.ha/S.water;
   const big=el("div","big");
   const mk=(cls,lab,val)=>{const d=el("div",cls); d.appendChild(el("small",null,lab)); d.appendChild(el("b","num",val)); big.appendChild(d);};
@@ -495,10 +519,10 @@ function calc(){
   card.appendChild(costBox(r.name, r.u, total, area, u.name, r.en));
   const acts=el("div","acts");
   acts.appendChild(slipBtn("h:"+S.crop+":"+ri));
-  acts.appendChild(speakBtn(()=>r.name+"। "+r.when+"। पूरे खेत के लिए "+amt(total,r.u)+"। हर "+S.tank+" लीटर टंकी में "+amt(perTank,r.u)+"।"));
+  acts.appendChild(speakBtn(()=>r.name+"। "+(r.from?"यह सिफारिश आपके जिले की नहीं है, "+ZAREA[r.from]+" जिलों की है। ":"")+r.when+"। "+(preEm?MOIST+" ":"")+"पूरे खेत के लिए "+amt(total,r.u)+"। हर "+S.tank+" लीटर टंकी में "+amt(perTank,r.u)+"।"));
   card.appendChild(acts);
-  R.appendChild(card);
-  lines.push(r.name+": कुल "+amt(total,r.u)+", हर टंकी "+amt(perTank,r.u)+" ("+r.when+")");
+  host.appendChild(card);
+  if(!r.from || c.ownHerb===0) lines.push(r.name+": कुल "+amt(total,r.u)+", हर टंकी "+amt(perTank,r.u)+" ("+r.when+(preEm?"; जमीन की ऊपरी सतह पर नमी जरूरी":"")+")"+(r.from?" [आपके जिले की नहीं; "+ZAREA[r.from]+" जिलों की सिफारिश]":""));
  });
  if(c.rows.length && !shown) R.appendChild(el("div","none","इस चुनाव के लिए इस फसल में कोई दवा नहीं है। ऊपर 'सभी दवाएँ दिखाएँ' चुनें, या निराई-गुड़ाई करें।"));
  if(c.notes.length){ const ul=el("ul","notes"); c.notes.forEach(n=>ul.appendChild(el("li",null,n))); R.appendChild(ul); }
@@ -515,11 +539,11 @@ $("areaInput").step=stepNow();
 $("areaMinus").onclick=()=>{const st=stepNow(); S.area=Math.max(st, Math.round((S.area-st)*100)/100); $("areaInput").value=S.area; calc();};
 $("areaPlus").onclick=()=>{const st=stepNow(); S.area=Math.round((S.area+st)*100)/100; $("areaInput").value=S.area; calc();};
 $("waterSel").addEventListener("change",e=>{S.water=parseInt(e.target.value,10); calc();});
-SOURCES.concat(["प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
+SOURCES.concat(["प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
 
 /* ---------- Fertilizer advisor ---------- */
-const SRC_RAJ = "स्रोत: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27";
-const SRC_PAU = "स्रोत: PAU लुधियाना, Package of Practices Rabi 2025-26 (राजस्थान की पुस्तिका में इस फसल की खाद सिफारिश नहीं है)";
+const SRC_RAJ = "स्रोत: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27";
+const SRC_PAU = "स्रोत: PAU लुधियाना, Package of Practices Rabi 2025-26 (राजस्थान में इस फसल की खाद सिफारिश नहीं मिली)";
 const B = "बुवाई के समय";
 const FERT = {
  "गेहूँ": {src:SRC_RAJ, fym:"16-20 टन गोबर की खाद प्रति हेक्टेयर, बुवाई से 4-6 सप्ताह पहले", conds:[
@@ -782,7 +806,7 @@ GRADES.forEach(g=>{const tr=el("tr"); tr.appendChild(el("td",null,g[0])); [1,2,3
 // row kinds: {n,en,ha,u} spray dose per hectare | {n,en,pl,u} spray dose per litre | {n,en,dust} kg per ha, dusted | {n,en,irr,u} per ha with irrigation | {txt}
 // tag: L = CIB&RC label claim for this crop, ST = Rajasthan package recommendation, RS = research / other institute. phi = waiting period in days (label).
 const L="लेबल", ST="राज्य", RS="शोध";
-const P_RAJ = "स्रोत: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27; लेबल मात्रा: CIB&RC (30.09.2025 तक)";
+const P_RAJ = "स्रोत: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27; लेबल मात्रा: CIB&RC (30.09.2025 तक)";
 const P_PAU = "स्रोत: PAU लुधियाना, Package of Practices Rabi 2025-26; लेबल मात्रा: CIB&RC (30.09.2025 तक)";
 const E = {
  qdp:"Quinalphos 1.5% DP", q25:"Quinalphos 25% EC", dim:"Dimethoate 30% EC", odm:"Oxydemeton-methyl 25% EC", thx:"Thiamethoxam 25% WG",
@@ -824,7 +848,7 @@ const PEST = {
  ]},
  "जौ": {src:P_RAJ, list:[
   {t:"कीट", name:"दीमक (बीज उपचार)", rows:[
-    {txt:"क्लोरपायरीफॉस 20% EC 4-6 मिली प्रति किलो बीज (पुस्तिका: 100 किलो बीज के लिए 450 मिली, 5 लीटर पानी में घोलकर)। फिर छाया में सुखाकर बोएँ।", tag:L},
+    {txt:"क्लोरपायरीफॉस 20% EC 4-6 मिली प्रति किलो बीज (राज्य की सिफारिश: 100 किलो बीज के लिए 450 मिली, 5 लीटर पानी में घोलकर)। फिर छाया में सुखाकर बोएँ।", tag:L},
     {txt:"या इमिडाक्लोप्रिड 17.8% SL 300 मिली प्रति 100 किलो बीज, 5 लीटर पानी में घोलकर।", tag:ST}]},
   {t:"कीट", name:"खड़ी फसल में दीमक और जड़ चेपा", rows:[{n:"क्लोरपायरीफॉस 20% EC", en:E.cpf, irr:2400, u:"ml", tag:ST}], note:"दवा सिंचाई के पानी के साथ दें।"},
   {t:"कीट", name:"फ्ली बीटल और फील्ड क्रिकेट", rows:[qDust(24,ST)], note:"भुरकाव सुबह या शाम करें।"},
@@ -882,7 +906,7 @@ const PEST = {
     {n:"थायमिथोक्जाम 25% WG", en:E.thx, ha:100, u:"g", tag:L, phi:21},
     {n:"डाइमिथोएट 30% EC", en:E.dim, ha:660, u:"ml", tag:L},
     {n:"मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC", en:E.odm, ha:1000, u:"ml", tag:L},
-    qDust(24,ST)], note:"छिड़काव शाम को करें, ताकि मधुमक्खियों को नुकसान न हो। पुस्तिका में डाइमिथोएट 1200 मिली दी है; लेबल मात्रा 660 मिली है।"},
+    qDust(24,ST)], note:"छिड़काव शाम को करें, ताकि मधुमक्खियों को नुकसान न हो। राज्य की सिफारिश में डाइमिथोएट 1200 मिली दी है; लेबल मात्रा 660 मिली है।"},
   {t:"रोग", name:"सफेद रोली, झुलसा और तुलासिता", rows:[
     {txt:"सफेद रोली के लिए बीज उपचार: मेटालेक्सिल 35% WS 6 ग्राम प्रति किलो बीज।", tag:L},
     {n:"मेटालेक्सिल 8% + मैन्कोजेब 64% WP (रिडोमिल MZ)", en:E.mm, pl:2.5, u:"g", tag:L},
@@ -904,7 +928,7 @@ const PEST = {
   {t:"कीट", name:"मोयला (चेपा)", sym:"कोमल भागों से रस चूसता है, फूल आने के समय अधिक।", rows:[
     {n:"थायमिथोक्जाम 25% WG", en:E.thx, ha:100, u:"g", tag:ST},{n:"डाइमिथोएट 30% EC", en:E.dim, ha:1200, u:"ml", tag:ST}], note:"जरूरत हो तो 10-15 दिन बाद दोहराएँ।"},
   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों पर सफेद चूर्ण; जल्दी लगे तो बीज नहीं बनता।", rows:[
-    sDust(20,L), {n:"घुलनशील गंधक 80% WG", en:"Sulphur 80% WG", ha:2000, u:"g", tag:L}], note:"गंधक चूर्ण की लेबल मात्रा 15-20 किलो है (पुस्तिका में 24 किलो)। जरूरत हो तो 10-15 दिन बाद दोहराएँ।"},
+    sDust(20,L), {n:"घुलनशील गंधक 80% WG", en:"Sulphur 80% WG", ha:2000, u:"g", tag:L}], note:"गंधक चूर्ण की लेबल मात्रा 15-20 किलो है (राज्य की सिफारिश में 24 किलो)। जरूरत हो तो 10-15 दिन बाद दोहराएँ।"},
   {t:"रोग", name:"झुलसा (ब्लाइट)", sym:"फूल के समय बादल हों तो जरूर आता है। पत्तियों और तनों पर गहरे भूरे धब्बे, पौधे के सिरे झुक जाते हैं।", rows:[
     {n:"मैन्कोजेब 75% WP", en:E.mz, ha:1500, u:"g", tag:L},
     {n:"डाइफेनोकोनाजोल 25% EC", en:"Difenoconazole 25% EC", pl:0.5, u:"ml", tag:L, phi:15},
@@ -914,14 +938,14 @@ const PEST = {
   {t:"रोग", name:"उखटा", sym:"पौधे हरे के हरे मुरझा जाते हैं, छोटी अवस्था में अधिक।", rows:[{txt:"गर्मी में गहरी जुताई करें। बीज को 2 ग्राम कार्बेन्डाजिम प्रति किलो से उपचारित करें। रोग वाले खेत में 3 साल जीरा न बोएँ। बुवाई से पहले 4 किलो ट्राइकोडर्मा 400 किलो गोबर की खाद में मिलाकर प्रति हेक्टेयर डालें।", tag:ST}]},
   {t:"रोग", name:"छिड़काव कार्यक्रम", rows:[{txt:"पहला: बुवाई के 30-35 दिन बाद मैन्कोजेब। दूसरा: 40-45 दिन बाद मैन्कोजेब के साथ मोयला की दवा। तीसरा: इसके 10-15 दिन बाद।", tag:ST}]}
  ]},
- "धनिया": {src:"स्रोत: TNAU Agritech Portal और Vikaspedia (राजस्थान की पुस्तिका में धनिया नहीं है); लेबल मात्रा: CIB&RC (30.09.2025 तक)", list:[
+ "धनिया": {src:"स्रोत: TNAU Agritech Portal और Vikaspedia (राजस्थान की सिफारिश में धनिया नहीं है); लेबल मात्रा: CIB&RC (30.09.2025 तक)", list:[
   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और कलियों पर सफेद चूर्ण; रोगी पौधों में बीज नहीं बनता।", rows:[sDust(20,L), wsPL(2.5,RS)], note:"गंधक चूर्ण की लेबल मात्रा 15-20 किलो प्रति हेक्टेयर है। पकी फसल की कटाई में देर न करें।"},
   {t:"रोग", name:"उखटा", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बेन्डाजिम या थाइरम प्रति किलो बीज।", tag:RS}]},
   {t:"रोग", name:"तना पिटिका (स्टेम गॉल / लौंगिया)", rows:[{txt:"खेत में नमी संतुलित रखें। दवा के लिए कृषि अधिकारी से सलाह लें।", tag:RS}]}
  ]},
  "सौंफ": {src:P_RAJ, list:[
   {t:"कीट", name:"मोयला, थ्रिप्स और बरूथी", sym:"मोयला कोमल भागों का रस चूसता है। थ्रिप्स से पत्तियों पर धब्बे पड़कर पत्ते पीले होकर सूखते हैं।", rows:[dimPL(1,ST),{n:"मैलाथियान 50% EC", en:"Malathion 50% EC", pl:1, u:"ml", tag:ST}], note:"जरूरत हो तो 15-20 दिन बाद दोहराएँ।"},
-  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण।", rows:[sDust(22,ST)], note:"पुस्तिका की मात्रा 20-25 किलो प्रति हेक्टेयर है। जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण।", rows:[sDust(22,ST)], note:"राज्य की सिफारिश की मात्रा 20-25 किलो प्रति हेक्टेयर है। जरूरत हो तो 15 दिन बाद दोहराएँ।"},
   {t:"रोग", name:"जड़ और तना गलन", sym:"तना नीचे से मुलायम हो जाता है और जड़ गल जाती है।", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बेन्डाजिम प्रति किलो बीज।", tag:ST},{n:"कैप्टान 50% WP (भूमि उपचार)", en:"Captan 50% WP", pl:2, u:"g", tag:ST}]}
  ]},
  "मेथी": {src:P_RAJ, list:[
@@ -936,9 +960,9 @@ const PEST = {
   {t:"रोग", name:"तुलासिता (डाउनी मिल्ड्यू)", rows:[{n:"मेटालेक्सिल + मैन्कोजेब 72% WP (रिडोमिल MZ)", en:E.mm, pl:1.5, u:"g", tag:ST}], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"}
  ]},
  "सुवा": {src:P_RAJ, list:[
-  {t:"कीट", name:"माहू (मोयला)", sym:"फूल आने के बाद आक्रमण शुरू होता है और नर्म भागों का रस चूसता है।", rows:[{txt:"छिड़काव शाम को करें और फूल की अवस्था में सुरक्षित कीटनाशी ही लें। पुस्तिका में दी गई दवा (फॉस्फामिडान) अब प्रतिबंधित है, इसलिए दवा के लिए कृषि अधिकारी से सलाह लें।", tag:ST}]},
+  {t:"कीट", name:"माहू (मोयला)", sym:"फूल आने के बाद आक्रमण शुरू होता है और नर्म भागों का रस चूसता है।", rows:[{txt:"छिड़काव शाम को करें और फूल की अवस्था में सुरक्षित कीटनाशी ही लें। राज्य की सिफारिश में दी गई दवा (फॉस्फामिडान) अब प्रतिबंधित है, इसलिए दवा के लिए कृषि अधिकारी से सलाह लें।", tag:ST}]},
   {t:"कीट", name:"दीमक", rows:[{n:"क्लोरपायरीफॉस 20% EC", en:E.cpf, irr:4000, u:"ml", tag:ST}], note:"दवा सिंचाई के पानी के साथ दें।"},
-  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण; रोकथाम न हो तो पूरा पौधा रोगी हो जाता है।", rows:[sDust(22,ST)], note:"पुस्तिका की मात्रा 20-25 किलो प्रति हेक्टेयर है। जरूरत हो तो 15-20 दिन बाद दोहराएँ।"},
+  {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण; रोकथाम न हो तो पूरा पौधा रोगी हो जाता है।", rows:[sDust(22,ST)], note:"राज्य की सिफारिश की मात्रा 20-25 किलो प्रति हेक्टेयर है। जरूरत हो तो 15-20 दिन बाद दोहराएँ।"},
   {t:"रोग", name:"बीज जनित रोग", rows:[{txt:"बीज उपचार: 2 ग्राम कार्बेन्डाजिम, कैप्टान या थाइरम प्रति किलो बीज।", tag:ST}]}
  ]},
  "रिजका": {src:P_PAU, tag:"PAU", list:[
@@ -956,7 +980,7 @@ const PEST = {
   {t:"कीट", name:"पर्णजीवी (थ्रिप्स)", sym:"रस चूसने से पत्तियों पर सफेद चकत्ते पड़ते हैं। तापमान बढ़ने के साथ, मार्च में अधिक।", rows:[
     {n:"लैम्ब्डा साइहेलोथ्रिन 5% EC", en:"Lambda-cyhalothrin 5% EC", ha:300, u:"ml", tag:L, phi:5},
     {n:"फिप्रोनिल 80% WG", en:"Fipronil 80% WG", ha:75, u:"g", tag:L, phi:15},
-    {n:"मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC", en:E.odm, ha:1200, u:"ml", tag:L}], note:"जरूरत हो तो 15 दिन बाद दवा बदलकर दोहराएँ। पुस्तिका में मैलाथियान दी है, पर वह प्याज के लेबल पर दर्ज नहीं है।"},
+    {n:"मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC", en:E.odm, ha:1200, u:"ml", tag:L}], note:"जरूरत हो तो 15 दिन बाद दवा बदलकर दोहराएँ। राज्य की सिफारिश में मैलाथियान दी है, पर वह प्याज के लेबल पर दर्ज नहीं है।"},
   {t:"रोग", name:"तुलासिता / झुलसा", sym:"पत्तियों की निचली सतह पर सफेद रुई जैसी फफूँद।", rows:[
     {n:"जाइनेब 75% WP", en:E.zb, pl:2, u:"g", tag:L},{n:"मैन्कोजेब 75% WP", en:E.mz, pl:2, u:"g", tag:ST}], note:"घोल में तरल साबुन जरूर मिलाएँ।"},
   {t:"रोग", name:"अंगमारी (पर्पल ब्लॉच)", sym:"पत्तियों पर सफेद धब्बे, जो बाद में बीच से बैंगनी हो जाते हैं।", rows:[
@@ -975,7 +999,7 @@ const PEST = {
 function tagEl(t){ const c = t===L ? "tag l" : t===RS ? "tag r" : "tag s"; return el("span", c, t); }
 function legendEl(){
  const d=el("div","legend");
- [[L,"इस फसल के लिए दवा के लेबल (CIB&RC) पर दर्ज मात्रा।"],[ST,"कृषि विभाग राजस्थान की पुस्तिका की सिफारिश; इस फसल के लेबल पर पुष्टि नहीं मिली।"],[RS,"ICAR संस्थान, कृषि विश्वविद्यालय या दूसरे राज्य की सिफारिश; लेबल पर नहीं।"]]
+ [[L,"इस फसल के लिए दवा के लेबल (CIB&RC) पर दर्ज मात्रा।"],[ST,"कृषि विभाग राजस्थान की सिफारिश; इस फसल के लेबल पर पुष्टि नहीं मिली।"],[RS,"ICAR संस्थान, कृषि विश्वविद्यालय या दूसरे राज्य की सिफारिश; लेबल पर नहीं।"]]
   .forEach(x=>{const r=el("div"); r.appendChild(tagEl(x[0])); r.appendChild(document.createTextNode(" "+x[1])); d.appendChild(r);});
  return d;
 }
@@ -1025,8 +1049,8 @@ function pestRender(){
 }
 
 /* ================= बीज, बुवाई और कैलेंडर ================= */
-const SOW_RAJ = "स्रोत: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27";
-const SOW_PAU = "स्रोत: PAU लुधियाना, Package of Practices Rabi 2025-26 (राजस्थान की पुस्तिका में यह फसल नहीं है; समय पंजाब के अनुसार है)";
+const SOW_RAJ = "स्रोत: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27";
+const SOW_PAU = "स्रोत: PAU लुधियाना, Package of Practices Rabi 2025-26 (राजस्थान की सिफारिश में यह फसल नहीं है; समय पंजाब के अनुसार है)";
 // seed: [label, kg/ha from, kg/ha to]; irr: [day from, day to, text] (day null = stage only)
 const SOW = {
  "गेहूँ": {src:SOW_RAJ,
@@ -1192,10 +1216,10 @@ function shortChem(n){ return n.replace(/\s*\(.*?\)/g,"").replace(/\s*\d[\d.]*%/
 function calEvents(crop, ha){
  const sw=SOW[crop.name], ev=[], und=[];
  const map={}; let grp="";
- crop.rows.forEach(r=>{ if(r.group){ grp=r.group; return; } if(/ओरोबैंकी/.test(grp)) return;
+ crop.rows.forEach(r=>{ if(r.group){ grp=r.group; return; } if(/ओरोबैंकी/.test(grp)) return; if(r.from) return;
   herbWindows(r.when).forEach(w=>{ const k=w[0]+"-"+w[1]; if(!map[k]) map[k]={a:w[0],b:w[1],n:[]}; const s=shortChem(r.name); if(map[k].n.indexOf(s)<0) map[k].n.push(s); }); });
  Object.keys(map).forEach(k=>{ const x=map[k];
-  ev.push({a:x.a,b:x.b,type:"herb",t: x.b<=3 ? "खरपतवार की दवा ("+(sw.tr?"रोपाई":"बुवाई")+" के तुरंत बाद वाली)" : "खरपतवार की दवा (खड़ी फसल वाली)", d:"इनमें से कोई एक: "+x.n.join(", ")+"। मात्रा खरपतवार टैब में देखें।"}); });
+  ev.push({a:x.a,b:x.b,type:"herb",t: x.b<=3 ? "खरपतवार की दवा ("+(sw.tr?"रोपाई":"बुवाई")+" के तुरंत बाद वाली)" : "खरपतवार की दवा (खड़ी फसल वाली)", d:"इनमें से कोई एक: "+x.n.join(", ")+"। मात्रा खरपतवार टैब में देखें।"+(x.b<=3 ? " छिड़काव के समय जमीन की ऊपरी सतह पर नमी होना जरूरी है।" : "")}); });
  const f=FERT[crop.name], c=f.conds[S.cond>=f.conds.length?0:S.cond], dry=/असिंचित/.test(c.label);
  if(!dry) sw.irr.forEach(x=>{ if(x[0]==null) und.push(x[2]); else ev.push({a:x[0],b:x[1],type:"irr",t:x[2]}); });
  fertPlan(c,S.combo).plan.forEach(sp=>{ if(!sp.items.length) return;
@@ -1207,6 +1231,47 @@ function calEvents(crop, ha){
  ev.sort((p,q)=> p.a-q.a || p.b-q.b || rank[p.type]-rank[q.type]);
  return {ev:ev, und:und, cond:c.label, dry:dry};
 }
+
+/* ---- बुवाई की तारीख की सीमा: राज्य की सिफारिश के बुवाई समय से 15 दिन पहले और 15 दिन बाद तक ---- */
+const MON_IX={"जनवरी":0,"फरवरी":1,"मार्च":2,"अप्रैल":3,"मई":4,"जून":5,"जुलाई":6,"अगस्त":7,"सितंबर":8,"सितम्बर":8,"अक्टूबर":9,"नवंबर":10,"नवम्बर":10,"दिसंबर":11,"दिसम्बर":11};
+const MON_RE="जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर";
+const ORD_RE="पहले|पहला|प्रथम|दूसरे|दूसरा|द्वितीय|तीसरे|तीसरा|चौथे|चौथा|आखिरी|अंतिम|अन्तिम";
+function ordNo(o){ return /^(पहल|प्रथम)/.test(o) ? 1 : /^(दूसर|द्वितीय)/.test(o) ? 2 : /^तीसर/.test(o) ? 3 : 4; }
+function weekRange(n){ return n===1 ? [1,7] : n===2 ? [8,14] : n===3 ? [15,21] : [22,31]; }
+function rowRanges(txt){
+ // returns list of [monthIndex, dayFrom, dayTo] found in one line of sowing-time text
+ const out=[]; let cur=null, curQ=true;
+ const flush=()=>{ if(cur!=null && !curQ) out.push([cur,1,31]); };
+ const re=new RegExp("(\\d{1,2})(?:\\s*से\\s*(\\d{1,2}))?\\s*("+MON_RE+")|मध्य\\s+("+MON_RE+")|("+MON_RE+")|("+ORD_RE+")\\s+से\\s+("+ORD_RE+")\\s+सप्ताह|("+ORD_RE+")\\s*(सप्ताह|पखवाड़)|(मध्य)|(के\\s+(?:अंत|अन्त))","g");
+ let m;
+ while((m=re.exec(txt))){
+  if(m[3]){ flush(); cur=MON_IX[m[3]]; curQ=true; out.push([cur,+m[1],m[2]?+m[2]:+m[1]]); }
+  else if(m[4]){ flush(); cur=MON_IX[m[4]]; curQ=true; out.push([cur,15,15]); }
+  else if(m[5]){ flush(); cur=MON_IX[m[5]]; curQ=false; }
+  else if(cur==null) continue;
+  else if(m[6]){ out.push([cur,weekRange(ordNo(m[6]))[0],weekRange(ordNo(m[7]))[1]]); curQ=true; }
+  else if(m[8]){ const n=ordNo(m[8]); out.push(m[9]==="सप्ताह" ? [cur].concat(weekRange(n)) : (n===1 ? [cur,1,15] : [cur,16,31])); curQ=true; }
+  else if(m[10]){ out.push([cur,15,15]); curQ=true; }
+  else if(m[11]){ out.push([cur,31,31]); curQ=true; }
+ }
+ flush(); return out;
+}
+function seasonYear(){ const n=new Date(); return n.getMonth()>=3 ? n.getFullYear() : n.getFullYear()-1; }
+function mkDate(mi,day){ const y=seasonYear()+(mi>=6?0:1); const last=new Date(y,mi+1,0).getDate(); return new Date(y,mi,Math.min(day,last)); }
+function sowWindow(sw){
+ // earliest and latest recommended sowing dates over all rows, then 15 days of margin on both sides
+ let rows=sw.time||[];
+ if(sw.tr){ const r=rows.filter(x=>/रोपाई|रोपण/.test(x[0])); if(r.length) rows=r; }
+ else { const r=rows.filter(x=>!/पौधशाला|पौध शैया|रोपण विधि|में पौध/.test(x[0]+" "+x[1])); if(r.length) rows=r; }
+ let a=null,b=null;
+ rows.forEach(x=>{ const rr=rowRanges(x[1]); if(!rr.length) return;
+  let ra=null,rb=null; rr.forEach(q=>{ const d1=mkDate(q[0],q[1]), d2=mkDate(q[0],q[2]); if(!ra||d1<ra) ra=d1; if(!rb||d2>rb) rb=d2; });
+  if(rr.length===1 && /तक|से पहले/.test(x[1]) && !/\sसे\s.*तक/.test(x[1].replace(/से पहले/g,""))) ra=addDays(rb,-15);
+  if(!a||ra<a) a=ra; if(!b||rb>b) b=rb; });
+ if(!a) return null;
+ return {a:a, b:b, min:addDays(a,-15), max:addDays(b,15)};
+}
+function isoDay(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function sowRender(){
  const R=$("sowResult"); R.textContent="";
  const u=UNITS.find(x=>x.id===S.unit), crop=CROPS[S.crop], sw=SOW[crop.name];
@@ -1244,9 +1309,19 @@ function sowRender(){
  const cal=calEvents(crop, ha);
  c=card(W+" की तारीख से कैलेंडर"); c.classList.add("cal");
  const row=el("div","drow"); const lab=el("label",null,W+" की तारीख"); lab.htmlFor="sowDate";
+ let win=sowWindow(sw);
+ // गेहूँ और जौ: सभी जिलों में 1 अक्टूबर से 31 दिसंबर तक की तारीख चुनी जा सकती है
+ if(/^(गेहूँ|जौ)$/.test(crop.name)) win={a:win?win.a:null, b:win?win.b:null, min:mkDate(9,1), max:mkDate(11,31), fixed:true};
+ if(win && S.sd[crop.name]){ const dd=parseDay(S.sd[crop.name]); if(!dd || dd<win.min || dd>win.max){ delete S.sd[crop.name]; save(); } }
  const inp=el("input"); inp.type="date"; inp.id="sowDate"; inp.value=S.sd[crop.name]||"";
- inp.onchange=()=>{ if(inp.value) S.sd[crop.name]=inp.value; else delete S.sd[crop.name]; save(); sowRender(); };
+ if(win){ inp.min=isoDay(win.min); inp.max=isoDay(win.max); }
+ const lim=el("div","tip plain"); lim.id="sowLim";
+ if(win) lim.textContent=(win.a ? "इस फसल की "+W+" का समय "+(win.a.getTime()===win.b.getTime() ? dayTxt(win.a)+" के आसपास" : dayTxt(win.a)+" से "+dayTxt(win.b))+" है। " : "")+"तारीख "+dayTxt(win.min)+" से "+dayTxt(win.max)+" के बीच ही चुनी जा सकती है"+(win.fixed ? "।" : " (समय से 15 दिन पहले और 15 दिन बाद तक)।");
+ inp.onchange=()=>{ const dd=parseDay(inp.value);
+  if(inp.value && win && (!dd || dd<win.min || dd>win.max)){ inp.value=S.sd[crop.name]||""; lim.className="tip"; lim.textContent="यह तारीख "+W+" के समय से बाहर है। "+dayTxt(win.min)+" से "+dayTxt(win.max)+" के बीच की तारीख चुनें।"; return; }
+  if(inp.value) S.sd[crop.name]=inp.value; else delete S.sd[crop.name]; save(); sowRender(); };
  row.appendChild(lab); row.appendChild(inp); c.appendChild(row);
+ if(win) c.appendChild(lim);
  const d0=parseDay(S.sd[crop.name]);
  let since=null;
  if(d0){ const now=new Date(); const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()); since=Math.round((t0-d0)/86400000);
@@ -1323,7 +1398,7 @@ function fertTotals(crop,ha){
 function slipItems(){
  const u=UNITS.find(x=>x.id===S.unit), crop=CROPS[S.crop], ha=(S.area>0?S.area:0)*u.m2/10000, out=[];
  S.slip.forEach(k=>{ const p=k.split(":"); if(+p[1]!==S.crop) return;
-  if(p[0]==="h"){ const r=crop.rows[+p[2]]; if(r && !r.group) out.push({k:k,n:r.name,q:amt(r.ha*ha,r.u)}); }
+  if(p[0]==="h"){ const r=crop.rows[+p[2]]; if(r && !r.group) out.push({k:k,n:r.name+(r.from?" (दूसरे जिले की सिफारिश)":""),q:amt(r.ha*ha,r.u)}); }
   else if(p[0]==="p"){ const pr=PEST[crop.name].list[+p[2]], r=pr && pr.rows[+p[3]]; if(r && !r.txt) out.push({k:k,n:r.n,q:pestQty(r,ha)}); }
   else if(p[0]==="f"){ fertTotals(crop,ha).forEach(x=>out.push({k:k,n:x.n,q:kg(x.q)+bags(x.q,x.bag)})); }
   else if(p[0]==="s"){ const s=SOW[crop.name].seed[+p[2]]; if(s) out.push({k:k,n:crop.name+" का बीज"+(s[0]?" ("+s[0]+")":""),q:seedRange(s[1],s[2],ha)}); }
@@ -1385,6 +1460,7 @@ function fertCostCard(crop, ha, area, uname){
 
 /* ---- खरपतवार का प्रकार ---- */
 function weedKind(r, grp){
+ if(r.k) return r.k;
  const s=(grp||"")+" "+r.name;
  if(/ओरोबैंकी/.test(s)) return "x";
  const br=/चौड़ी/.test(s), gr=/संकरी|घास/.test(s);
@@ -1472,6 +1548,1606 @@ function wxLoad(lat,lon,label){
  window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); dp=e; $("instBtn").hidden=false; });
  $("instBtn").onclick=()=>{ if(dp){ dp.prompt(); dp=null; $("instBtn").hidden=true; } };
  window.addEventListener("appinstalled",()=>{ $("instBtn").hidden=true; });
+})();
+
+/* ================= कृषि खण्ड (जोन) ================= */
+// Base data in the app is the Bikaner booklet (zone 1-C). Other zones override crop by crop.
+const ZONES=[
+ {id:"1C", n:"बीकानेर खण्ड", z:"जोन 1-सी", d:"बीकानेर और जैसलमेर जिले, तथा चूरू की सुजानगढ़, रतनगढ़, सरदारशहर, बीदासर तहसील"},
+ {id:"1A", n:"जोधपुर खण्ड", z:"जोन 1-ए", d:"बाड़मेर जिला और पश्चिमी जोधपुर (जोधपुर, ओसियां, शेरगढ़, फलौदी, लूनी तहसील)"},
+ {id:"1B", n:"श्रीगंगानगर खण्ड", z:"जोन 1-बी", d:"श्रीगंगानगर और हनुमानगढ़ जिले"},
+ {id:"3A", n:"जयपुर खण्ड", z:"जोन 3-ए", d:"जयपुर, अजमेर, टोंक और दौसा जिले"},
+ {id:"4B", n:"उदयपुर खण्ड", z:"जोन 4-बी", d:"बांसवाड़ा, डूंगरपुर और प्रतापगढ़ जिले, तथा उदयपुर और चित्तौड़गढ़ का दक्षिण-पूर्वी भाग"}
+];
+const DISTS=[
+ {n:"बीकानेर",z:"1C"},{n:"जैसलमेर",z:"1C"},{n:"चूरू",z:"1C",p:"सुजानगढ़, रतनगढ़, सरदारशहर, बीदासर तहसील",s:"4 तहसील"},
+ {n:"बाड़मेर",z:"1A"},{n:"बालोतरा",z:"1A"},{n:"जोधपुर",z:"1A",p:"पश्चिमी भाग"},{n:"फलौदी",z:"1A"},
+ {n:"श्रीगंगानगर",z:"1B"},{n:"हनुमानगढ़",z:"1B"},
+ {n:"जयपुर",z:"3A"},{n:"अजमेर",z:"3A"},{n:"टोंक",z:"3A"},{n:"दौसा",z:"3A"},{n:"ब्यावर",z:"3A"},{n:"कोटपूतली-बहरोड़",z:"3A"},
+ {n:"बांसवाड़ा",z:"4B"},{n:"डूंगरपुर",z:"4B"},{n:"प्रतापगढ़",z:"4B"},{n:"सलूम्बर",z:"4B"},{n:"उदयपुर",z:"4B",p:"दक्षिण-पूर्वी भाग"},{n:"चित्तौड़गढ़",z:"4B",p:"दक्षिण-पूर्वी भाग"}
+].sort((a,b)=>a.n.localeCompare(b.n,"hi"));
+const DIST_OTHER="अन्य";
+// पास के क्षेत्र, सबसे नजदीक पहले: जिस जिले की सिफारिश में फसल या दवा नहीं है, उसे इसी क्रम में दूसरे जिलों से लिया जाता है
+const ZNEAR={"1C":["1A","1B","3A","4B"],"1A":["1C","3A","4B","1B"],"1B":["1C","1A","3A","4B"],"3A":["1A","4B","1C","1B"],"4B":["3A","1A","1C","1B"]};
+const ZAREA={"1C":"बीकानेर, जैसलमेर और चूरू","1A":"बाड़मेर और जोधपुर","1B":"श्रीगंगानगर और हनुमानगढ़","3A":"जयपुर, अजमेर, टोंक और दौसा","4B":"उदयपुर, बांसवाड़ा, डूंगरपुर और प्रतापगढ़"};
+const Z1A_SRC="स्रोत: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, जोधपुर खण्ड (जोन 1-ए), रबी 2023-24";
+const Z1A_PSRC=Z1A_SRC+"; लेबल मात्रा: CIB&RC (30.09.2025 तक)";
+const Z1A_W1="बौनी किस्मों में बुवाई के 30-35 दिन बाद; अन्य किस्मों में 40-50 दिन बाद";
+const Z1A_SP=[[B,0.5],["पहली सिंचाई पर",0.25],["दूसरी सिंचाई पर",0.25]];
+const ZD={ "1A": {
+ "गेहूँ": {
+  herb:{intro:"जोधपुर खण्ड की सिफारिश। पहली सिंचाई के 10-12 दिन के भीतर कम से कम एक निराई-गुड़ाई जरूर करें और बाद में भी खरपतवार निकालते रहें।",
+   rows:[
+    {group:"चौड़ी पत्ती वाले खरपतवार और प्याजी"},
+    {name:"मेटसल्फ्यूरॉन मिथाइल 20% WP",en:"Metsulfuron methyl 20% WP",when:Z1A_W1,ha:20,u:"g",tag:"लेबल"},
+    {name:"2,4-D एथिल एस्टर 38% EC",en:"2,4-D Ethyl Ester 38% EC",when:Z1A_W1,ha:1300,u:"ml",tag:"लेबल"},
+    {name:"2,4-D अमाइन साल्ट 58% SL",en:"2,4-D Amine Salt 58% SL",when:Z1A_W1,ha:1290,u:"ml",tag:"राज्य"},
+    {name:"कारफेन्ट्राजोन इथाइल 40% DF",en:"Carfentrazone ethyl 40% DF",when:"बुवाई के 25-30 दिन बाद",ha:50,u:"g",tag:"लेबल"},
+    {group:"संकरी व चौड़ी पत्ती दोनों एक साथ"},
+    {name:"क्लोडिनाफॉप 15% + मेटसल्फ्यूरॉन 1% WP",en:"Clodinafop 15% + Metsulfuron 1% WP",when:"बुवाई के 30-35 दिन बाद",ha:400,u:"g",tag:"लेबल"},
+    {group:"संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"},
+    {name:"आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)",en:"Isoproturon 75% WP",when:"बुवाई के 30-35 दिन बाद",ha:1000,u:"g",tag:"राज्य"},
+    {name:"आइसोप्रोट्यूरॉन 75% WP (भारी मिट्टी)",en:"Isoproturon 75% WP",when:"बुवाई के 30-35 दिन बाद",ha:1667,u:"g",tag:"राज्य"}],
+   notes:["राज्य की सिफारिश में दवा की मात्रा सक्रिय तत्व में दी गई है। यहाँ उसे बाजार में मिलने वाली दवा की मात्रा में बदला गया है।",
+    "क्लोडिनाफॉप + मेटसल्फ्यूरॉन की मात्रा लेबल के अनुसार 400 ग्राम प्रति हेक्टेयर रखी गई है; राज्य की सिफारिश में 55-60 ग्राम सक्रिय तत्व लिखा है।",
+    "दवा को 500 से 700 लीटर पानी प्रति हेक्टेयर में घोलकर एकसार छिड़कें। कहीं भी दोहरा छिड़काव न हो।",
+    "राज्य की सिफारिश में लिखी मेटाक्सिरॉन और मेथाबेंजथायजूरॉन की लेबल पुष्टि नहीं हो सकी, इसलिए वे यहाँ नहीं दिखाई गईं।"]},
+  fert:{src:Z1A_SRC, fym:"8-10 टन अच्छी सड़ी गोबर की खाद प्रति हेक्टेयर, बुवाई से एक माह पहले, कम से कम हर तीन साल में एक बार", conds:[
+    {label:"उपयुक्त आर्थिक स्तर", N:90,P:40,K:0, splits:Z1A_SP},
+    {label:"अधिकतम उपज स्तर (जोधपुर जिला)", N:120,P:40,K:0, splits:Z1A_SP},
+    {label:"अधिकतम उपज स्तर (बाड़मेर जिला)", N:120,P:40,K:35, splits:Z1A_SP},
+    {label:"कम खर्च का स्तर", N:60,P:30,K:0, splits:Z1A_SP}],
+   extras:[["जस्ते की कमी वाले खेत में बुवाई से पहले जिंक सल्फेट 21%",25,"kg"]],
+   notes:["आधी नत्रजन तथा पूरा फॉस्फोरस और पोटाश बुवाई के समय ऊरकर दें। बाकी नत्रजन दो बराबर भागों में पहली और दूसरी सिंचाई के साथ दें। यूरिया सिंचाई के तुरंत बाद देना अधिक लाभप्रद है।",
+    "लंबी किस्मों (जैसे खारचिया 65) में हर स्तर की आधी मात्रा ही दें।",
+    "असिंचित गेहूँ में तालिका की आधी मात्रा बुवाई से पहले ऊरकर दें।",
+    "खड़ी फसल में जस्ते की कमी दिखे तो 5 ग्राम जिंक सल्फेट और 2 ग्राम बुझा चूना प्रति लीटर पानी का छिड़काव करें; जरूरत हो तो 10 दिन बाद दोहराएँ।"]},
+  pest:{src:Z1A_PSRC, list:[
+   {t:"कीट", name:"दीमक", rows:[
+     {txt:"भूमि उपचार: क्यूनॉलफॉस 1.5% चूर्ण 25 किलो प्रति हेक्टेयर, बुवाई से पहले आखिरी जुताई के समय मिट्टी में मिलाएँ।", tag:ST},
+     {txt:"बीज उपचार: 100 किलो बीज पर इमिडाक्लोप्रिड 70% WS 500 ग्राम, या क्लोरपायरीफॉस 20% EC 400-450 मिली, जरूरत भर पानी में घोलकर छिड़कें और छाया में सुखाकर बोएँ।", tag:ST},
+     {n:"क्लोरपायरीफॉस 20% EC (खड़ी फसल में)", en:E.cpf, irr:4000, u:"ml", tag:ST}],
+    note:"खड़ी फसल में दवा सिंचाई के पानी के साथ दें, छिड़काव नहीं। दवा के लेबल पर मात्रा कम लिखी हो तो लेबल की मात्रा मानें।"},
+   {t:"कीट", name:"तना मक्खी (शूट फ्लाई)", rows:[{txt:"बचाव: बुवाई मध्य नवंबर से मध्य दिसंबर के बीच करें।", tag:ST}]},
+   {t:"कीट", name:"लाल मकड़ी, मोयला और तेला", sym:"मकड़ी का प्रकोप मध्य दिसंबर से शुरू होता है।", rows:[
+     {n:"मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC", en:E.odm, ha:1000, u:"ml", tag:ST},
+     {n:"डाइमिथोएट 30% EC", en:E.dim, ha:1000, u:"ml", tag:ST}], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+   {t:"कीट", name:"सैन्य कीट, चने वाली लट, पायरिला, फ्ली बीटल, फड़का", rows:[qDust(25,ST)], note:"भुरकाव सुबह या शाम के समय करें।"},
+   {t:"रोग", name:"झुलसा और पत्ती धब्बा", rows:[{n:"मैन्कोजेब 75% WP", en:E.mz, ha:2000, u:"g", tag:L}], note:"जनवरी के पहले सप्ताह से 15 दिन के अंतर पर छिड़काव करें।"},
+   {t:"रोग", name:"रोली (रतुआ)", rows:[
+     {txt:"सबसे अच्छा उपाय रोली रोधी किस्में बोना है।", tag:ST}, sDust(25,ST),
+     {n:"मैन्कोजेब 75% WP", en:E.mz, ha:2000, u:"g", tag:L}], note:"गंधक का भुरकाव 15 दिन के अंतर पर 2-3 बार, सुबह या शाम।"},
+   {t:"रोग", name:"अनावृत कण्डवा और पत्ती कण्डवा", rows:[{txt:"बीज उपचार: कार्बोक्सीन या कार्बेन्डाजिम 50% WP 2 ग्राम प्रति किलो बीज। रोगी बालियों वाले पौधे उखाड़कर जला दें। मई-जून में बीज का सौर उपचार भी कर सकते हैं।", tag:L}]},
+   {t:"रोग", name:"बीज जनित रोग", rows:[{txt:"बीज उपचार: थाइरम 2 ग्राम या मैन्कोजेब 2.5 ग्राम प्रति किलो बीज।", tag:ST}]},
+   {t:"रोग", name:"मोल्या (सूत्रकृमि)", sym:"पौधे छोटे और पीले रह जाते हैं, जड़ों में गाँठें बनती हैं।", rows:[{txt:"एक या दो साल उस खेत में गेहूँ न लें। जौ की मोल्या रोधी किस्म (राज किरण, RD 2052 या RD 2035) या चना, सरसों, प्याज, मेथी, आलू, गाजर बोएँ। मई-जून की गर्मी में एक पखवाड़े के अंतर पर दो गहरी जुताई करें।", tag:ST}]},
+   {t:"रोग", name:"ईयर कोकल और टुण्डु", rows:[{txt:"बीज रोगी खेत का हो तो उसे 20% नमक के घोल में डुबोएँ, नीचे बैठा स्वस्थ बीज अलग करके साफ पानी से धोएँ और सुखाकर बोएँ।", tag:ST}]}]},
+  sow:{src:Z1A_SRC,
+   time:[["समय पर बुवाई (सिंचित)","नवंबर का पहला पखवाड़ा"],["देर से बुवाई (सिंचित)","नवंबर के चौथे सप्ताह से दिसंबर के पहले सप्ताह तक"],["क्षारीय व लवणीय क्षेत्र","नवंबर के पहले सप्ताह से दिसंबर के पहले सप्ताह तक"],["असिंचित","अक्टूबर के अंतिम सप्ताह से नवंबर के पहले सप्ताह तक"]],
+   seed:[["समय पर, हल्की दोमट मिट्टी",100,120],["समय पर, भारी मिट्टी",100,100],["देर से बुवाई",125,150],["क्षारीय-लवणीय क्षेत्र और असिंचित",125,125]],
+   space:"कतार से कतार 20 से 25 सेमी। सिंचित क्षेत्र में बीज 5 सेमी से गहरा न बोएँ।",
+   irr:[[15,15,"पहली सिंचाई: शीर्ष जड़ जमने की शुरुआत"],[25,25,"दूसरी सिंचाई: शीर्ष जड़ जमने की अंतिम अवस्था"],[45,45,"तीसरी सिंचाई: फुटान की उत्तर अवस्था"],[55,55,"चौथी सिंचाई: गाँठ बनते समय"],[70,70,"पाँचवीं सिंचाई: बालियाँ आनी शुरू होने पर"],[85,85,"छठी सिंचाई: दाना बनने की शुरुआत"],[95,95,"सातवीं सिंचाई: दाने की दूधिया अवस्था"],[110,110,"आठवीं सिंचाई: दाना सख्त होने की शुरुआत"]],
+   irrNote:"भारी मिट्टी में 4 से 6 और हल्की मिट्टी में 6 से 8 सिंचाई लगती हैं। पानी कम हो तो चार सिंचाई जरूर दें: शीर्ष जड़ बनते समय, गाँठ बनते समय, दाना बनते समय और दाना पकते समय। फव्वारे से मध्यम भूमि में बुवाई के 20, 40, 60, 75, 90, 105 और 115 दिन बाद सिंचाई करें।",
+   ev:[[25,27,"पहली सिंचाई के 10-12 दिन के भीतर निराई-गुड़ाई"]]}
+ }
+}};
+
+/* ---------- जोधपुर खण्ड (जोन 1-ए): बाकी फसलें ---------- */
+const zs=(t,tag)=>({txt:t,tag:tag||ST});
+const zr=(n,en,ha,u,tag,phi)=>{ const o={n:n,en:en,ha:ha,u:u,tag:tag||ST}; if(phi) o.phi=phi; return o; };
+const zpl=(n,en,pl,u,tag)=>({n:n,en:en,pl:pl,u:u,tag:tag||ST});
+const zh=(name,en,when,ha,u,tag)=>({name:name,en:en,when:when,ha:ha,u:u,tag:tag||"राज्य"});
+const Z_AI="राज्य की सिफारिश में दवा की मात्रा सक्रिय तत्व में दी गई है। यहाँ उसे बाजार में मिलने वाली दवा की मात्रा में बदला गया है।";
+const Z_CPF4={n:"क्लोरपायरीफॉस 20% EC (खड़ी फसल में)", en:E.cpf, irr:4000, u:"ml", tag:ST};
+const Z_CPFN="खड़ी फसल में दवा सिंचाई के पानी के साथ दें, छिड़काव नहीं। दवा के लेबल पर मात्रा कम लिखी हो तो लेबल की मात्रा मानें।";
+const Z_RAT={t:"कीट", name:"चूहे", sym:"फसल उगते और पकते समय अधिक नुकसान करते हैं।", rows:[zs("1 भाग जिंक फॉस्फाइड, 47 भाग आटा और 2 भाग तिल या मूँगफली का तेल मिलाकर चुग्गा बनाएँ। पहले 2-3 दिन शाम को बिना जहर का चुग्गा रखें, फिर जहर वाला चुग्गा हर आबाद बिल के पास लगभग 6 ग्राम रखें। अगले दिन मरे चूहे जमीन में गाड़ दें। अभियान सामूहिक रूप से चलाएँ।")]};
+const Z_MITE={t:"कीट", name:"मकड़ी, मोयला और तेला", rows:[zr("मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC",E.odm,1000,"ml"), zr("डाइमिथोएट 30% EC",E.dim,1000,"ml")], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"};
+
+ZD["1A"]["जौ"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश। पहली सिंचाई के 10-12 दिन के भीतर कम से कम एक निराई-गुड़ाई जरूर करें और बाद में भी खरपतवार निकालते रहें।",
+  rows:[
+   {group:"चौड़ी पत्ती वाले खरपतवार"},
+   zh("2,4-D एथिल एस्टर 38% EC","2,4-D Ethyl Ester 38% EC",Z1A_W1,1300,"ml"),
+   zh("2,4-D अमाइन साल्ट 58% SL","2,4-D Amine Salt 58% SL",Z1A_W1,1290,"ml"),
+   {group:"संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"},
+   zh("आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1000,"g"),
+   zh("आइसोप्रोट्यूरॉन 75% WP (भारी मिट्टी)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1667,"g")],
+  notes:[Z_AI,"छिड़काव एकसार करें; कहीं भी दोहरा छिड़काव न हो।","राज्य की सिफारिश में लिखी मेटाक्सिरॉन और मेथाबेंजथायजूरॉन की लेबल पुष्टि नहीं हो सकी, इसलिए वे यहाँ नहीं दिखाई गईं।"]},
+ fert:{src:Z1A_SRC, fym:"", conds:[
+   {label:"सिंचित, उपयुक्त आर्थिक स्तर", N:60,P:20,K:0, splits:[[B,0.5],["पहली सिंचाई के बाद",0.25],["दूसरी सिंचाई के बाद",0.25]]},
+   {label:"सिंचित, अधिकतम उपज स्तर", N:80,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के बाद",0.25],["दूसरी सिंचाई के बाद",0.25]]},
+   {label:"असिंचित व लवणीय क्षेत्र", N:25,P:15,K:0, splits:[[B,1]]}],
+  extras:[],
+  notes:["फॉस्फोरस की पूरी और नत्रजन की आधी मात्रा बुवाई के समय ऊरकर दें। बाकी नत्रजन दो बराबर भागों में पहली और दूसरी सिंचाई के बाद दें।","असिंचित क्षेत्र में सभी उर्वरक बुवाई के समय ही ऊरकर दें।","RD 57 किस्म में मात्रा कम रखें: आर्थिक स्तर पर 40 किलो नत्रजन और 20 किलो फॉस्फोरस प्रति हेक्टेयर।"]},
+ pest:{src:Z1A_PSRC, list:[
+   {t:"कीट", name:"दीमक", rows:[zs("बीज उपचार: 100 किलो बीज पर 400 मिली क्लोरपायरीफॉस 20% EC को 5 लीटर पानी में घोलकर छिड़कें और छाया में सुखाकर बोएँ।"), Z_CPF4], note:Z_CPFN},
+   Z_MITE,
+   {t:"कीट", name:"फ्ली बीटल और फील्ड क्रिकेट", rows:[qDust(25,ST)], note:"भुरकाव सुबह या शाम के समय करें।"},
+   Z_RAT,
+   {t:"रोग", name:"आवृत कण्डवा और पत्तीधारी रोग", rows:[zs("बीज उपचार: मैन्कोजेब 2.5 ग्राम या थाइरम 3 ग्राम प्रति किलो बीज।")]},
+   {t:"रोग", name:"अनावृत कण्डवा", rows:[zs("बीज उपचार: कार्बोक्सीन 2 ग्राम प्रति किलो बीज। इसके बाद दूसरे फफूँदनाशी की जरूरत नहीं। रोगी पौधे उखाड़कर नष्ट करें।")]},
+   {t:"रोग", name:"रोली (रतुआ)", rows:[sDust(25,ST)], note:"लक्षण दिखते ही भुरकाव करें; 15 दिन के अंतर पर 2-3 बार, सुबह या शाम।"},
+   {t:"रोग", name:"मोल्या (सूत्रकृमि)", sym:"पौधे छोटे और पीले रह जाते हैं, जड़ों में गाँठें बनती हैं।", rows:[zs("एक या दो साल उस खेत में गेहूँ या जौ न लें। जौ की मोल्या रोधी किस्म RD 2035 या RD 2052 बोएँ, या चना, सरसों, प्याज, मेथी, आलू, गाजर लें। मई-जून की गर्मी में एक पखवाड़े के अंतर पर दो गहरी जुताई करें।")]}]},
+ sow:{src:Z1A_SRC,
+  time:[["समय पर बुवाई (सिंचित)","मध्य अक्टूबर से नवंबर तक"],["देर से बुवाई (सिंचित)","मध्य दिसंबर तक"],["असिंचित","मध्य अक्टूबर से नवंबर के पहले सप्ताह तक"],["लवणीय क्षेत्र","मध्य अक्टूबर से मध्य नवंबर तक"]],
+  seed:[["समय पर बुवाई (सिंचित)",100,100],["देर से, असिंचित, लवणीय या मोल्या ग्रसित खेत",125,125]],
+  space:"कतार से कतार: हल्की व दोमट मिट्टी में 22.5 सेमी, भारी मिट्टी में 25 सेमी, असिंचित और पानी भराव वाले क्षेत्र में 30 सेमी।",
+  irr:[[25,30,"पहली सिंचाई"]],
+  irrNote:"हल्की व दोमट मिट्टी में 4-5 और भारी मिट्टी में 2-3 सिंचाई लगती हैं। फूल आने और दाने की दूधिया अवस्था में पानी की कमी न होने दें।",
+  ev:[[35,42,"पहली सिंचाई के 10-12 दिन के भीतर निराई-गुड़ाई"]],
+  evNote:"हरे चारे के लिए जौ मध्य अक्टूबर में 125-130 किलो बीज प्रति हेक्टेयर से बोएँ; पहली कटाई 75 दिन बाद और दूसरी उसके 45 दिन बाद।"}
+};
+
+ZD["1A"]["चना"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश। पहली निराई-गुड़ाई बुवाई के 25 से 35 दिन पर करें; जरूरत हो तो दूसरी उसके 20 दिन बाद।",
+  rows:[zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के बाद, बीज उगने से पहले",2000,"ml")],
+  notes:["राज्य की सिफारिश में पेंडीमेथालिन 600 ग्राम लिखा है; इसे सक्रिय तत्व मानकर 30% EC की 2 लीटर मात्रा में बदला गया है।","दवा 600 लीटर पानी प्रति हेक्टेयर में घोलकर एकसार छिड़कें।","पहली सिंचाई के बाद कसिये से एक गुड़ाई लाभदायक है।"]},
+ fert:{src:Z1A_SRC, fym:"", conds:[
+   {label:"असिंचित (बारानी)", N:10,P:25,K:0, splits:[[B,1]]},
+   {label:"सिंचित या अच्छी नमी", N:20,P:40,K:0, splits:[[B,1]]}],
+  extras:[],
+  notes:["पूरा उर्वरक आखिरी जुताई के समय 12-15 सेमी गहराई पर ऊरकर दें।","मिट्टी जाँच हुई हो तो उसी की सिफारिश मानें।"]},
+ pest:{src:Z1A_PSRC, list:[
+   {t:"कीट", name:"कटवर्म, दीमक और वायर वर्म", sym:"कटवर्म की लट रात में पौधे को जमीन की सतह से काट देती है।", rows:[
+     zs("भूमि उपचार: क्यूनॉलफॉस 1.5% चूर्ण 25 किलो प्रति हेक्टेयर, आखिरी जुताई के समय मिलाएँ।"),
+     zs("बीज उपचार: दीमक के लिए 100 किलो बीज में 400 मिली क्लोरपायरीफॉस 20% EC; कटवर्म वाले क्षेत्र में 10 मिली क्यूनॉलफॉस 25% EC प्रति किलो बीज।"),
+     qDust(25,ST), Z_CPF4], note:"खड़ी फसल में कटवर्म दिखे तो चूर्ण शाम के समय भुरकें। "+Z_CPFN},
+   {t:"कीट", name:"फली छेदक", sym:"लट पहले पत्तियाँ खाती है, फिर फली में छेद करके दाना खोखला कर देती है।", rows:[
+     zs("जनवरी-फरवरी से 5-6 फेरोमोन ट्रैप प्रति हेक्टेयर लगाएँ। लगातार 2-3 दिन तितलियाँ आएँ तो 5 से 8 दिन के बीच पहला छिड़काव करें।"),
+     zr("इन्डोक्साकार्ब 14.5% SC","Indoxacarb 14.5% SC",400,"ml",L,19),
+     zr("इमामेक्टिन बेन्जोएट 5% SG","Emamectin benzoate 5% SG",220,"g",L,14),
+     zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml",L),
+     zr("फेनवेलरेट 20% EC","Fenvalerate 20% EC",400,"ml"),
+     zr("लैम्ब्डा साइहेलोथ्रिन 5% EC","Lambda-cyhalothrin 5% EC",400,"ml"),
+     zpl("एसीफेट 75% SP","Acephate 75% SP",2,"g"),
+     zpl("स्पाइनोसेड 45% SC","Spinosad 45% SC",0.33,"ml"),
+     zs("जैविक उपाय: फूल आने से पहले NPV 250 LE प्रति हेक्टेयर सुबह या शाम छिड़कें। एजेडिरेक्टिन 0.03% EC 5 मिली प्रति लीटर या नीम के बीज का 5% घोल फूल और फली की अवस्था में असरदार है।")],
+    note:"छिड़काव 10 से 15 दिन के अंतर पर दोहराएँ और वही दवा दोबारा न लें। छिड़काव शाम को करें। दवा के 15 दिन बाद तक फसल खाने के काम में न लें। इन्डोक्साकार्ब और इमामेक्टिन की मात्रा लेबल के अनुसार दी गई है।"},
+   {t:"रोग", name:"जड़ गलन, उकठा और झुलसा", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 50% WP 2 ग्राम या ट्राइकोडर्मा विरिडी 10 ग्राम प्रति किलो बीज।"),
+     zs("भूमि उपचार: 2.5 किलो ट्राइकोडर्मा विरिडी को 100 किलो गोबर की खाद में मिलाकर आखिरी जुताई के समय दें। बुवाई के समय नीम की खली 250 किलो प्रति हेक्टेयर।"),
+     zpl("पायराक्लोस्ट्रोबिन 133 g/L + इपोक्सीकोनाजोल 50 g/L SE","Pyraclostrobin 133 g/L + Epoxiconazole 50 g/L SE",1.5,"ml")]},
+   {t:"रोग", name:"पाला", rows:[zs("दिसंबर से फरवरी में पाले की संभावना हो तो 0.1% गंधक के तेजाब (1000 लीटर पानी में 1 लीटर) का छिड़काव करें; पाले की अवधि में 10 दिन के अंतर पर दोहराएँ।")]}]},
+ sow:{src:Z1A_SRC,
+  time:[["असिंचित (बारानी)","अक्टूबर के पहले सप्ताह तक"],["सिंचित","20 अक्टूबर तक"]],
+  seed:[["",55,75]],
+  seedNote:"बीज की मात्रा दाने के आकार और सिंचित या असिंचित स्थिति के अनुसार रखें।",
+  space:"कतार से कतार 30 सेमी। सिंचित खेत में बीज 5-7 सेमी गहरा; बारानी में नमी के अनुसार 7-10 सेमी तक।",
+  treat:["राइजोबियम और PSB कल्चर: एक हेक्टेयर के बीज के लिए तीन-तीन पैकेट। गुड़ का घोल ठंडा करके उसमें कल्चर मिलाएँ, बीज पर चढ़ाएँ और छाया में सुखाकर जल्दी बोएँ।"],
+  irr:[[40,50,"पहली सिंचाई"],[null,null,"दूसरी सिंचाई: फली आने पर"]],
+  irrNote:"एक ही सिंचाई मिल सके तो बुवाई के 60 दिन पर दें। सिंचाई हल्की करें और खेत में कहीं पानी न भरने दें।",
+  ev:[[25,35,"पहली निराई-गुड़ाई"]]}
+};
+
+const Z_750="राज्य की सिफारिश में दवा 750 लीटर पानी प्रति हेक्टेयर में घोलने को लिखा है।";
+const Z_PRE="बुवाई के 1-2 दिन में, खरपतवार उगने से पहले";
+const Z_SOIL={t:"कीट", name:"दीमक और भूमिगत कीट", rows:[qDust(25,ST)], note:"बुवाई से पहले अंतिम जुताई के समय खेत में बिखेरकर मिलाएँ।"};
+const Z_MAL=zpl("मैलाथियान 50% EC","Malathion 50% EC",1,"ml");
+const Z_BIO="जैविक उपाय: मित्र फफूँद लेकानीसिलियम लेकानी 5 ग्राम या 5 मिली प्रति लीटर पानी में छिड़कें। भूमि में नीम की खली 150 किलो प्रति हेक्टेयर मिलाएँ। खड़ी फसल में गोमूत्र 10% और निम्बोली 5% के मिश्रण का छिड़काव करें।";
+const Z_MP="राज्य की सिफारिश में भूमि उपचार के लिए मिथाइल पैराथियॉन 2% चूर्ण लिखा है। यह दवा अब प्रतिबंधित है, इसलिए यहाँ नहीं दी गई। चारे की फसल में कीटनाशी से बचें।";
+
+ZD["1A"]["सरसों / राई"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश। पौधे घने हों तो बुवाई के 20-25 दिन बाद निराई के साथ छँटाई करें। सिंचाई के बाद गुड़ाई करने से खरपतवार नष्ट होते हैं और बढ़वार अच्छी होती है।",
+  rows:[
+   zh("पेंडीमेथालिन 38.7% CS","Pendimethalin 38.7% CS",Z_PRE,875,"ml","लेबल"),
+   zh("ऑक्साडायर्जिल 6% EC","Oxadiargyl 6% EC",Z_PRE,1500,"ml","लेबल")],
+  notes:[Z_AI,Z_750,"प्याजी और जंगली पालक वाले खेत में राया-गेहूँ या राया-गेहूँ-राया फसल चक्र अपनाएँ।","ओरोबंकी (आग्या) के पौधे बीज बनने से पहले उखाड़कर नष्ट करें।"]},
+ fert:{src:Z1A_SRC, fym:"सिंचित फसल में 8-10 टन और असिंचित में 4-5 टन सड़ी देशी खाद प्रति हेक्टेयर, तीन साल में एक बार, बुवाई से 3-4 सप्ताह पहले", conds:[
+   {label:"सिंचित", N:60,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के साथ",0.5]]},
+   {label:"सिंचित, हल्की भूमि", N:80,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के साथ",0.5]]},
+   {label:"असिंचित (बारानी)", N:30,P:20,K:0, splits:[[B,1]]}],
+  extras:[["गंधक के लिए जिप्सम",250,"kg"]],
+  notes:["राज्य की सिफारिश में फॉस्फोरस 30 से 40 किलो लिखा है; यहाँ 40 किलो लिया गया है।","जिप्सम की जगह 40 किलो गंधक चूर्ण प्रति हेक्टेयर भी दे सकते हैं। असिंचित खेत में सभी उर्वरकों की आधी मात्रा ही बुवाई के समय दें (जिप्सम भी आधा)।","अधिक उपज के लिए बुवाई के समय गंधक 67% + जिंक 14% (दानेदार) 10 किलो प्रति हेक्टेयर मिट्टी में मिलाएँ और 25-30 दिन बाद गंधक 90% WG 7.5 किलो प्रति हेक्टेयर भुरककर सिंचाई करें।","बीज को आधा ग्राम थायोयूरिया प्रति लीटर पानी के घोल में 2-3 घंटे भिगोकर छाया में सुखाकर बोएँ, या 40 दिन की फसल पर 1 ग्राम थायोयूरिया प्रति लीटर पानी का छिड़काव करें।","एजोटोबैक्टर या एजोस्पिरिलम और PSB (500-500 ग्राम प्रति हेक्टेयर) से बीज उपचार करने पर 25% नत्रजन और फॉस्फोरस की बचत होती है।"]},
+ pest:{src:Z1A_PSRC, list:[
+   Z_SOIL,
+   {t:"कीट", name:"पेन्टेड बग और आरा मक्खी", sym:"अंकुरण के 7 से 10 दिन में सबसे अधिक नुकसान।", rows:[
+     zs("बीज उपचार: इमिडाक्लोप्रिड 70% WS 7 ग्राम प्रति किलो बीज (राज्य की सिफारिश में 7.5 ग्राम; लेबल मात्रा 7 ग्राम)।",L),
+     zr("एसीफेट 75% SP","Acephate 75% SP",500,"g")]},
+   {t:"कीट", name:"हीरक तितली (डायमंड बैक मॉथ)", rows:[zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml")]},
+   {t:"कीट", name:"मोयला (चेपा)", sym:"30% पौधे ग्रसित हों या केंद्रीय शाखा पर 50-60 मोयला दिखें तब दवा डालें।", rows:[
+     zr("थायमिथोक्जाम 25% WG",E.thx,100,"g",L,21),
+     zr("डाइमिथोएट 30% EC",E.dim,660,"ml",L),
+     zr("मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC",E.odm,1000,"ml",L),
+     qDust(25,ST),
+     zs("कम रसायन वाला तरीका: पहला छिड़काव एजेडिरेक्टिन 0.03% EC 2 लीटर प्रति हेक्टेयर, दूसरा मिथाइल डिमेटान या थायमिथोक्जाम से।"),
+     zs(Z_BIO)],
+    note:"छिड़काव शाम को करें, ताकि मधुमक्खियों को नुकसान न हो। राज्य की सिफारिश में डाइमिथोएट 875 मिली और मिथाइल डिमेटान 500 मिली लिखी है; यहाँ लेबल की मात्रा दी गई है। राज्य की सिफारिश में चूर्ण की मात्रा 20-25 किलो है। राज्य की सिफारिश में लिखी मैलाथियान यहाँ नहीं दी गई, क्योंकि सरसों में उसके उपयोग की लेबल पुष्टि नहीं हो सकी।"},
+   {t:"रोग", name:"सफेद रोली, झुलसा, तुलासिता और तना सड़न", rows:[
+     zs("बीज उपचार: मैन्कोजेब 75% WP 2.5 ग्राम प्रति किलो बीज। सफेद रोली के लिए मेटालेक्सिल 35% 6 ग्राम और तना सड़न के लिए कार्बेन्डाजिम 50% WP 2 ग्राम प्रति किलो बीज।"),
+     zr("मैन्कोजेब 75% WP",E.mz,2000,"g"),
+     zpl("मेटालेक्सिल 8% + मैन्कोजेब 64% WP (पहला छिड़काव)",E.mm,2,"g"),
+     zpl("ट्राइफ्लोक्सीस्ट्रोबिन 25% + टेबुकोनाजोल 50% WG (दूसरा छिड़काव)","Trifloxystrobin 25% + Tebuconazole 50% WG",0.5,"g")],
+    note:"रोग दिखते ही छिड़कें। राज्य की सिफारिश में मैन्कोजेब की मात्रा डेढ़ से दो किलो प्रति हेक्टेयर है।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(20,ST), zr("घुलनशील गंधक 80%",E.sw,2500,"g")]},
+   {t:"रोग", name:"ओरोबंकी (आग्या)", rows:[zs("पराश्रयी पौधों को बीज बनने से पहले उखाड़कर नष्ट करें। दुर्गामणि जैसी प्रतिरोधी किस्म बोएँ।")]}]},
+ sow:{src:Z1A_SRC,
+  time:[["बारानी","15 सितंबर से 15 अक्टूबर"],["सिंचित","अक्टूबर के अंत तक"]],
+  seed:[["",3,4]],
+  space:"कतार से कतार 30 सेमी, पौधे से पौधे 10 सेमी, बीज 5 सेमी गहरा। सिंचित खेत में बुवाई पलेवा देकर ही करें। असिंचित खेत में गहराई नमी के अनुसार रखें।",
+  irr:[[21,30,"पहली सिंचाई: शाखा फूटते समय"],[40,45,"दूसरी सिंचाई: फूल आना शुरू होने पर"],[70,80,"तीसरी सिंचाई: फली बनते समय"]],
+  irrNote:"मिट्टी बलुई हो और पानी पर्याप्त हो तो चौथी सिंचाई 95 दिन पर, दाना पकते समय दें। फव्वारे से तीन सिंचाई 30, 45 और 75 दिन पर, चार घंटे फव्वारा चलाकर। देर से बुवाई करने पर उपज घटती है और चेपा व सफेद रोली अधिक लगते हैं।",
+  ev:[[20,25,"निराई और छँटाई: पौधे से पौधे की दूरी 10-12 सेमी करें"]]}
+};
+
+ZD["1A"]["तारामीरा"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश में तारामीरा के लिए कोई खरपतवारनाशी नहीं दिया गया है। बुवाई के 20 से 25 दिन बाद निराई करें।", rows:[], notes:[]},
+ fert:{src:Z1A_SRC, fym:"", conds:[{label:"सामान्य", N:30,P:15,K:0, splits:[[B,1]]}],
+  extras:[["अंतिम जुताई के समय जिप्सम",250,"kg"]], notes:["सभी उर्वरक बुवाई के समय ही ऊरकर दें।"]},
+ pest:{src:Z1A_PSRC, list:[
+   Z_SOIL,
+   {t:"कीट", name:"मोयला (चेपा)", rows:[
+     zr("मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC",E.odm,1250,"ml"),
+     zr("डाइमिथोएट 30% EC",E.dim,875,"ml")],
+    note:"मोयला लगते ही छिड़कें। राज्य की सिफारिश में मैलाथियान भी लिखी है; सरसों की तरह यहाँ भी वह नहीं दी गई।"},
+   {t:"रोग", name:"सफेद रोली, झुलसा और तुलासिता", rows:[
+     zs("बीज उपचार: मैन्कोजेब 2.5 ग्राम प्रति किलो बीज।"),
+     {n:"मैन्कोजेब या जाइनेब 75% WP", en:"Mancozeb 75% WP / Zineb 75% WP", ha:1500, u:"g", tag:ST}],
+    note:"लक्षण दिखते ही छिड़कें। प्रकोप अधिक हो तो 20 दिन बाद दोहराएँ।"}]},
+ sow:{src:Z1A_SRC,
+  time:[["बारानी","15 सितंबर से 15 अक्टूबर (नमी के अनुसार)"]],
+  seed:[["",5,5]],
+  space:"कतार से कतार 40-45 सेमी। पौधे घने हों तो बुवाई के 20-25 दिन बाद छँटाई करके पौधे से पौधे की दूरी 8-10 सेमी रखें।",
+  irr:[[40,50,"पहली सिंचाई: फूल आने से पहले (जहाँ पानी उपलब्ध हो)"],[null,null,"दूसरी सिंचाई: दाना बनते समय, जरूरत हो तो"]],
+  ev:[[20,25,"निराई और छँटाई"]],
+  evNote:"पत्ते झड़ जाएँ और फलियाँ पीली पड़ने लगें तब कटाई करें; देर करने पर दाने खेत में झड़ जाते हैं।"}
+};
+
+ZD["1A"]["ईसबगोल"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश में ईसबगोल के लिए कोई खरपतवारनाशी नहीं दिया गया है। दो निराई करें: पहली बुवाई के करीब 20 दिन बाद और दूसरी 40-50 दिन बाद।", rows:[], notes:[]},
+ fert:{src:Z1A_SRC, fym:"8-10 टन गोबर की खाद प्रति हेक्टेयर", conds:[
+   {label:"सामान्य", N:30,P:25,K:0, splits:[[B,0.5],["बुवाई के 30 दिन बाद, सिंचाई के साथ",0.5]]}],
+  extras:[], notes:["फॉस्फोरस की पूरी और नत्रजन की आधी मात्रा बुवाई के समय 3 इंच गहरा ऊरकर दें।"]},
+ pest:{src:Z1A_PSRC, list:[
+   Z_SOIL,
+   {t:"कीट", name:"मोयला (चेपा)", rows:[
+     zr("इमिडाक्लोप्रिड 17.8% SL","Imidacloprid 17.8% SL",150,"ml"),
+     zr("एसीफेट 75% SP","Acephate 75% SP",500,"g"),
+     zpl("क्लोथियानिडिन 50% WDG","Clothianidin 50% WDG",0.2,"g"),
+     zs(Z_BIO)], note:"जरूरत हो तो 15 दिन बाद दोहराएँ। राज्य की सिफारिश में क्लोथियानिडिन की मात्रा 1 ग्राम प्रति 5 लीटर पानी है।"},
+   {t:"रोग", name:"तुलासिता (डाउनी मिल्ड्यू)", rows:[
+     zs("बीज उपचार: मेटालेक्सिल 35% WS 5 ग्राम प्रति किलो बीज।"),
+     zpl("मैन्कोजेब 75% WP",E.mz,2,"g"),
+     zpl("मेटालेक्सिल 8% + मैन्कोजेब 64% WP",E.mm,1,"g"),
+     zr("एजोक्सीस्ट्रोबिन 23% SC","Azoxystrobin 23% SC",500,"ml")],
+    note:"50-60 दिन की फसल में रोग दिखे तो छिड़कें; जरूरत हो तो 15 दिन बाद दोहराएँ। एजोक्सीस्ट्रोबिन की सांद्रता राज्य की सिफारिश में नहीं लिखी; 23% SC मानी गई है।"},
+   {t:"रोग", name:"उकठा, पत्ती धब्बा और अंगमारी", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 50% WP 2 ग्राम प्रति किलो बीज। तुलासिता और उकठा दोनों की संभावना हो तो दोनों दवाएँ मिलाकर बीज उपचार कर सकते हैं।"),
+     zs("भूमि उपचार: 2.5 किलो ट्राइकोडर्मा 100 किलो गोबर की खाद में मिलाकर बुवाई से पहले दें; साथ में नीम की खली 250 किलो प्रति हेक्टेयर।"),
+     zpl("मैन्कोजेब 75% WP",E.mz,2,"g")], note:"जरूरत हो तो 15 दिन बाद दूसरा छिड़काव करें।"}]},
+ sow:{src:Z1A_SRC,
+  time:[["बुवाई","नवंबर का पहला पखवाड़ा (गेहूँ से 10-15 दिन पहले)"]],
+  seed:[["छिटककर बुवाई",4,5]],
+  space:"बीज बहुत छोटा होता है; क्यारियों में छिटककर रैक चला दें। 30 सेमी दूर कतारों में बोने से निराई-गुड़ाई आसान रहती है।",
+  irr:[[0,0,"बुवाई के तुरंत बाद सिंचाई"],[8,8,"दूसरी सिंचाई"],[35,35,"तीसरी सिंचाई"],[65,65,"चौथी सिंचाई"]],
+  irrNote:"फव्वारे से छह सिंचाई: बुवाई के समय और 8, 20, 40, 55, 70 दिन बाद, तीन घंटे फव्वारा चलाकर।",
+  ev:[[20,20,"पहली निराई-गुड़ाई"],[40,50,"दूसरी निराई-गुड़ाई"]],
+  evNote:"फसल 115-130 दिन में पकती है। पूरी तरह पकने से 1-2 दिन पहले, सुबह के समय कटाई करें ताकि दाने न बिखरें।"}
+};
+
+ZD["1A"]["जीरा"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश। दो निराई-गुड़ाई जरूरी हैं: पहली 30-35 दिन और दूसरी 55-60 दिन बाद। जहाँ निराई का प्रबंध न हो सके, वहाँ नीचे की किसी एक दवा का प्रयोग करें।",
+  rows:[
+   {group:"बुवाई से पहले या बुवाई के तुरंत बाद"},
+   zh("पेंडीमेथालिन 38.7% CS (भूमि में मिलाने के लिए)","Pendimethalin 38.7% CS","बुवाई से ठीक पहले, छिड़ककर भूमि में मिलाएँ",1750,"ml"),
+   zh("पेंडीमेथालिन 38.7% CS","Pendimethalin 38.7% CS",Z_PRE,1240,"ml"),
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC",Z_PRE,3300,"ml"),
+   {group:"खड़ी फसल में"},
+   zh("ऑक्साडायर्जिल 6% EC","Oxadiargyl 6% EC","बुवाई के 20 दिन बाद",830,"ml"),
+   zh("ऑक्सीफ्लोरफेन 23.5% EC","Oxyfluorfen 23.5% EC","बुवाई के 20 दिन बाद",213,"ml"),
+   zh("ऑक्सीफ्लोरफेन 23.5% EC (प्याजी के लिए)","Oxyfluorfen 23.5% EC","बुवाई के 8 दिन बाद",200,"ml")],
+  notes:[Z_AI,Z_750,"प्याजी वाली ऑक्सीफ्लोरफेन के लिए राज्य की सिफारिश में 200 ग्राम प्रति हेक्टेयर लिखा है; इसे दवा की मात्रा (200 मिली) माना गया है।","दवा छिड़कने के बाद भी बुवाई के 35 दिन पर एक निराई-गुड़ाई करें।","जिस खेत में पेंडीमेथालिन छिड़की हो, उसमें बाजरा बोने से पहले मिट्टी पलटने वाले हल से गहरी जुताई करें, नहीं तो बाजरे का अंकुरण प्रभावित हो सकता है।","राज्य की सिफारिश में लिखी टर्ब्यूट्रिन की लेबल पुष्टि नहीं हो सकी, इसलिए वह यहाँ नहीं दिखाई गई।"]},
+ fert:{src:Z1A_SRC, fym:"10-15 टन गोबर की खाद प्रति हेक्टेयर, जुताई से पहले (पिछली खरीफ फसल में दी जा चुकी हो तो जरूरत नहीं)", conds:[
+   {label:"सामान्य", N:30,P:20,K:15, splits:[[B,0.5],["बुवाई के 30-35 दिन बाद, सिंचाई के साथ",0.5]]}],
+  extras:[["जरूरत हो तो जिंक सल्फेट",10,"kg"]],
+  notes:["फॉस्फोरस और पोटाश की पूरी तथा नत्रजन की आधी मात्रा आखिरी जुताई के समय भूमि में मिलाएँ।","अधिक उपज के लिए बुवाई के समय गंधक 67% + जिंक 14% (दानेदार) 10 किलो प्रति हेक्टेयर और 25-30 दिन बाद गंधक 90% WG 7.5 किलो प्रति हेक्टेयर दें।","जरूरत हो तो फूल आते समय 0.5% फेरस सल्फेट का छिड़काव करें।","उकठा की रोकथाम के लिए अप्रैल-मई में 5 टन राया का अवशेष प्रति हेक्टेयर सिंचाई देकर मिट्टी में दबाएँ।"]},
+ pest:{src:Z1A_PSRC, list:[
+   {t:"कीट", name:"मोयला (चेपा)", sym:"कोमल भागों से रस चूसता है; प्रकोप प्रायः फूल आने के समय शुरू होता है।", rows:[
+     zs("बीज उपचार: इमिडाक्लोप्रिड 70% WS 7.5 ग्राम प्रति किलो बीज।"),
+     zr("थायमिथोक्जाम 25% WG",E.thx,100,"g"),
+     dimPL(1,ST), Z_MAL,
+     zr("एसीफेट 75% SP","Acephate 75% SP",750,"g"),
+     zr("इमिडाक्लोप्रिड 17.8% SL","Imidacloprid 17.8% SL",140,"ml"),
+     zpl("फ्लोनिकामिड 50% WG","Flonicamid 50% WG",0.3,"g"),
+     zs("जैविक उपाय: 12 पीले चिपचिपे ट्रैप प्रति हेक्टेयर लगाएँ। नीम की खली 150 किलो प्रति हेक्टेयर मिट्टी में दें। लेकानीसिलियम लेकानी 5 ग्राम या 5 मिली प्रति लीटर पानी में छिड़कें।")],
+    note:"जरूरत हो तो 10 से 15 दिन बाद दोहराएँ। राज्य की सिफारिश में इमिडाक्लोप्रिड की मात्रा 25 ग्राम सक्रिय तत्व है, यानी 17.8% SL की 140 मिली।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों पर सफेद चूर्ण; जल्दी लगे तो बीज नहीं बनता।", rows:[
+     sDust(20,L), {n:"घुलनशील गंधक 80% WG", en:"Sulphur 80% WG", ha:2000, u:"g", tag:L}],
+    note:"राज्य की सिफारिश में गंधक चूर्ण 25 किलो और घुलनशील गंधक ढाई किलो लिखी है; यहाँ लेबल की मात्रा दी गई है। जरूरत हो तो 10-15 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"झुलसा (ब्लाइट)", sym:"फूल आने के बाद बादल छाए रहें तो जरूर आता है। पत्तियों और तनों पर गहरे भूरे धब्बे, पौधों के सिरे झुक जाते हैं।", rows:[
+     {n:"मैन्कोजेब 75% WP", en:E.mz, ha:1500, u:"g", tag:L},
+     {n:"डाइफेनोकोनाजोल 25% EC", en:"Difenoconazole 25% EC", pl:0.5, u:"ml", tag:L, phi:15},
+     zpl("थायोफेनेट मिथाइल 70% WP","Thiophanate-methyl 70% WP",2,"g")],
+    note:"बुवाई के 30-35 दिन बाद छिड़कें; जरूरत हो तो 10 से 15 दिन बाद दोहराएँ। राज्य की सिफारिश में मैन्कोजेब की मात्रा 2 ग्राम प्रति लीटर है।"},
+   {t:"रोग", name:"छाछ्या और झुलसा एक साथ", rows:[
+     zpl("जाइनेब 68% + हेक्साकोनाजोल 4% WP","Zineb 68% + Hexaconazole 4% WP",2,"g"),
+     zpl("मेटिराम 55% + पायराक्लोस्ट्रोबिन 5% WG","Metiram 55% + Pyraclostrobin 5% WG",3.5,"g"),
+     zpl("पायराक्लोस्ट्रोबिन 133 g/L + इपोक्सीकोनाजोल 50 g/L SE","Pyraclostrobin 133 g/L + Epoxiconazole 50 g/L SE",1.5,"ml"),
+     zpl("क्रेसोक्सिम मिथाइल 15% + क्लोरोथेलोनिल 56% WG","Kresoxim-methyl 15% + Chlorothalonil 56% WG",2.5,"g"),
+     zpl("टेबुकोनाजोल 50% + ट्राइफ्लोक्सीस्ट्रोबिन 25% WG","Tebuconazole 50% + Trifloxystrobin 25% WG",0.5,"g")],
+    note:"रोग की शुरुआत में छिड़कें; जरूरत हो तो 15 दिन के अंतर पर दोहराएँ।"},
+   {t:"रोग", name:"उकठा (विल्ट)", sym:"पौधे हरे के हरे मुरझा जाते हैं; छोटी अवस्था में अधिक।", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 50% WP 2 ग्राम, या ट्राइकोडर्मा विरिडी 10 ग्राम, या एजोक्सीस्ट्रोबिन 23% SC 1 मिली प्रति किलो बीज।"),
+     zs("भूमि उपचार: 2.5 किलो ट्राइकोडर्मा विरिडी 100 किलो गोबर की खाद के साथ प्रति हेक्टेयर दें।"),
+     zpl("एजोक्सीस्ट्रोबिन 23% SC (रोग वाली जगह ड्रेंचिंग)","Azoxystrobin 23% SC",1,"ml"),
+     zs("गर्मी में गहरी जुताई करें। रोग रहित फसल का बीज बोएँ। रोग वाले खेत में जीरा न बोएँ और कम से कम तीन साल का फसल चक्र अपनाएँ (ग्वार-जीरा-ग्वार-गेहूँ या सरसों)।")]},
+   {t:"रोग", name:"छिड़काव का क्रम (चेपा और रोग साथ)", rows:[
+     zs("पहला छिड़काव: अंकुरण के 30-35 दिन बाद मैन्कोजेब 75% WP 2 ग्राम प्रति लीटर।"),
+     zs("दूसरा छिड़काव: अंकुरण के 45-50 दिन बाद 'छाछ्या और झुलसा एक साथ' वाली कोई एक दवा, साथ में डाइमिथोएट 30% EC 1 मिली प्रति लीटर।"),
+     zs("तीसरा छिड़काव: दूसरे के 10-15 दिन बाद वही दवाएँ। जरूरत हो तो इसके 10-15 दिन बाद गंधक चूर्ण का भुरकाव करें।")]}]},
+ sow:{src:Z1A_SRC,
+  time:[["बुवाई","मध्य नवंबर के आसपास"]],
+  seed:[["",12,15]],
+  space:"क्यारियों में एकसार छिटककर दंताली फिराएँ, या 30 सेमी दूर कतारों में बोएँ (निराई में आसानी रहती है)। बीज पर मिट्टी की परत 1 सेमी से मोटी न हो। जोखिम कम करने के लिए जीरा + ईसबगोल 4:4 कतारों में बो सकते हैं।",
+  irr:[[0,0,"बुवाई के तुरंत बाद हल्की सिंचाई"],[7,7,"दूसरी सिंचाई: बीज फूलने पर"]],
+  irrNote:"अंकुरण पूरा न हुआ हो या पपड़ी जम गई हो तो एक हल्की सिंचाई और दें। इसके बाद मिट्टी और मौसम के अनुसार 15 से 25 दिन के अंतर पर 5 सिंचाई काफी हैं। दाने बनते समय आखिरी सिंचाई गहरी करें; पकती फसल में सिंचाई न करें। फव्वारे से पाँच सिंचाई: बुवाई के समय और 10, 20, 55, 80 दिन पर, तीन घंटे फव्वारा चलाकर।",
+  ev:[[30,35,"पहली निराई-गुड़ाई और छँटाई (पौधे से पौधे 5 सेमी)"],[55,60,"दूसरी निराई-गुड़ाई"]],
+  evNote:"फसल 120-125 दिन में पककर तैयार होती है।"}
+};
+
+ZD["1A"]["सौंफ"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश। पौधे 8-10 सेमी के हों तब गुड़ाई करके खरपतवार निकालें और पौधे से पौधे की दूरी 20 सेमी कर दें। फूल आते समय पौधों पर हल्की मिट्टी चढ़ाएँ।",
+  rows:[zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के 1-2 दिन में",3300,"ml")],
+  notes:["राज्य की सिफारिश में 1 किलो पेंडीमेथालिन सक्रिय तत्व लिखा है; इसे 30% EC की 3.3 लीटर मात्रा में बदला गया है।",Z_750]},
+ fert:{src:Z1A_SRC, fym:"10-15 टन सड़ी गोबर की खाद प्रति हेक्टेयर, खेत की तैयारी से पहले", conds:[
+   {label:"सामान्य", N:90,P:40,K:0, splits:[[B,1/3],["बुवाई के 45 दिन बाद",1/3],["फूल आने के समय, सिंचाई के साथ",1/3]]}],
+  extras:[], notes:["30 किलो नत्रजन और पूरा फॉस्फोरस अंतिम जुताई के साथ ऊरकर दें।","अच्छी बढ़वार के लिए बुवाई के 60, 75 और 90 दिन पर 0.4% जिंक सल्फेट और 0.4% फेरस सल्फेट का छिड़काव करें।"]},
+ pest:{src:Z1A_PSRC, list:[
+   {t:"कीट", name:"मोयला, थ्रिप्स और मकड़ी", sym:"मोयला कोमल भागों का रस चूसता है। थ्रिप्स से पत्तियों पर धब्बे पड़ते हैं और पत्ते पीले होकर सूखते हैं। मकड़ी से पौधा पीला पड़ता है।", rows:[
+     dimPL(1,ST), Z_MAL, zr("एसिटामिप्रिड 20% SP","Acetamiprid 20% SP",100,"g")], note:"जरूरत हो तो 15-20 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण, जो पूरे पौधे पर फैल जाता है।", rows:[sDust(25,ST)], note:"राज्य की सिफारिश की मात्रा 20-25 किलो प्रति हेक्टेयर है। जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"जड़ और तना गलन", sym:"तना नीचे से मुलायम हो जाता है और जड़ गल जाती है।", rows:[zs("बीज उपचार: कार्बेन्डाजिम 50% WP या कैप्टान 2 ग्राम प्रति किलो बीज।")]}]},
+ sow:{src:Z1A_SRC,
+  time:[["सीधी बुवाई","मध्य सितंबर से मध्य अक्टूबर (सबसे उपयुक्त मध्य सितंबर)"],["रोपण विधि","जुलाई-अगस्त में पौध, सितंबर में रोपण"]],
+  seed:[["सीधी बुवाई",8,10],["रोपण विधि (पौध के लिए)",3,4]],
+  space:"कतार से कतार 40-50 सेमी, बीज 2-3 सेमी गहरा। गुड़ाई के समय पौधे से पौधे की दूरी 20 सेमी कर दें। रोपण दोपहर बाद करें और तुरंत सिंचाई दें।",
+  irr:[[3,4,"हल्की सिंचाई (बुवाई के समय नमी कम हो तो)"],[12,15,"दूसरी सिंचाई: अंकुरण पूरा करने के लिए"]],
+  irrNote:"इसके बाद सर्दियों में 15-20 दिन के अंतर पर सिंचाई करें। फूल आने के बाद पानी की कमी न होने दें। पानी का बहाव तेज न रखें, नहीं तो बीज बहकर किनारों पर इकट्ठे हो जाते हैं।"}
+};
+
+ZD["1A"]["मेथी"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश। बुवाई के 30 दिन बाद निराई-गुड़ाई और छँटाई करें; जरूरत हो तो 50 दिन बाद दूसरी निराई-गुड़ाई।",
+  rows:[zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के 1-2 दिन में (दूसरे दिन), छिड़ककर नमी वाली भूमि में मिलाएँ",2500,"ml")],
+  notes:["राज्य की सिफारिश में पौन किलो पेंडीमेथालिन सक्रिय तत्व लिखा है; इसे 30% EC की 2.5 लीटर मात्रा में बदला गया है।",Z_750]},
+ fert:{src:Z1A_SRC, fym:"10-15 टन सड़ी गोबर की खाद प्रति हेक्टेयर", conds:[
+   {label:"सामान्य मेथी", N:40,P:40,K:0, splits:[[B,1]]},
+   {label:"नागौरी मेथी", N:30,P:0,K:0, splits:[[B,1]]}],
+  extras:[], notes:["उर्वरक बुवाई के समय खेत में ऊरकर दें।"]},
+ pest:{src:Z1A_PSRC, list:[
+   {t:"कीट", name:"भूमिगत कीट", rows:[qDust(25,ST)], note:"जुताई के समय भूमि में मिलाएँ।"},
+   {t:"कीट", name:"मोयला (चेपा)", rows:[
+     zs("बीज उपचार: इमिडाक्लोप्रिड 600 FS (48%) 5 मिली प्रति किलो बीज।"),
+     zpl("थायमिथोक्जाम 25% WG",E.thx,0.3,"g"),
+     zpl("इमिडाक्लोप्रिड 17.8% SL","Imidacloprid 17.8% SL",0.5,"ml"),
+     dimPL(1,ST), Z_MAL],
+    note:"जरूरत हो तो 10-15 दिन बाद दोहराएँ। मेथी सब्जी (हरी पत्ती) के लिए ली जाए तो डाइमिथोएट और मैलाथियान न छिड़कें। राज्य की सिफारिश में एसिटामिप्रिड 20% SP 1 ग्राम प्रति लीटर भी लिखी है, जो सामान्य मात्रा से कई गुना है; जाँच होने तक वह यहाँ नहीं दी गई।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों पर सफेद चूर्ण, जो पूरे पौधे पर फैल जाता है।", rows:[sDust(25,ST)], note:"राज्य की सिफारिश की मात्रा 20-25 किलो प्रति हेक्टेयर है। जरूरत हो तो 10-15 दिन बाद फिर भुरकें।"},
+   {t:"रोग", name:"तुलासिता (डाउनी मिल्ड्यू)", sym:"पत्तियों की ऊपरी सतह पर पीले धब्बे और नीचे फफूँद; अधिक प्रकोप में पत्तियाँ झड़ जाती हैं।", rows:[zpl("मैन्कोजेब 75% WP",E.mz,2,"g")], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"जड़ गलन और अन्य रोग (समन्वित नियंत्रण)", rows:[
+     zs("बीज उपचार: कार्बोक्सिन 37.5% + थाइरम 37.5% 2 ग्राम प्रति किलो बीज।"),
+     zs("भूमि उपचार: ट्राइकोडर्मा विरिडी 2 किलो प्रति हेक्टेयर मिट्टी में दें।"),
+     zpl("कैप्टान 70% + हेक्साकोनाजोल 5% WP","Captan 70% + Hexaconazole 5% WP",1,"g")]}]},
+ sow:{src:Z1A_SRC,
+  time:[["बुवाई","अक्टूबर के आखिरी सप्ताह से नवंबर के पहले सप्ताह तक"]],
+  seed:[["सामान्य मेथी",20,25],["नागौरी मेथी",75,75]],
+  space:"कतार से कतार 30 सेमी, बीज 5 सेमी गहरा।",
+  irr:[[0,0,"बुवाई के बाद हल्की सिंचाई"]],
+  irrNote:"इसके बाद जरूरत के अनुसार 15 से 20 दिन के अंतर पर सिंचाई करें।",
+  ev:[[30,30,"निराई-गुड़ाई और पौधों की छँटाई"],[50,50,"दूसरी निराई-गुड़ाई (जरूरत हो तो)"]]}
+};
+
+ZD["1A"]["लहसुन"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश। निराई-गुड़ाई जरूरी है, पर गुड़ाई गहरी न करें। दवा के बाद 25-30 दिन की फसल में एक गुड़ाई करें।",
+  rows:[
+   zh("ऑक्सीफ्लोरफेन 23.5% EC","Oxyfluorfen 23.5% EC","बुवाई के बाद, अंकुरण से पहले",638,"ml"),
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के बाद, अंकुरण से पहले",3300,"ml")],
+  notes:["राज्य की सिफारिश में 150 ग्राम ऑक्सीफ्लोरफेन या 1 किलो पेंडीमेथालिन लिखा है; इन्हें सक्रिय तत्व मानकर दवा की मात्रा में बदला गया है।","दोनों में से कोई एक दवा ही लें।"]},
+ fert:{src:Z1A_SRC, fym:"200-250 क्विंटल गोबर की खाद प्रति हेक्टेयर, खेत की तैयारी के समय", conds:[
+   {label:"सामान्य", N:100,P:60,K:100, splits:[[B,0.5],["बुवाई के एक माह बाद",0.5]]}],
+  extras:[], notes:["50 किलो नत्रजन, पूरा फॉस्फोरस और पूरा पोटाश कलियाँ लगाने से पहले दें; बाकी 50 किलो नत्रजन एक माह बाद।"]},
+ pest:{src:Z1A_PSRC, list:[
+   {t:"कीट", name:"पर्णजीवी (थ्रिप्स)", sym:"पत्तियों पर चमकीले सफेद चकत्ते; अधिक प्रकोप में पत्तियों के सिरे मुड़कर सूखते हैं। मार्च में अधिक।", rows:[dimPL(1,ST), odmPL(1,ST)], note:"प्रकोप दिखते ही छिड़कें; जरूरत हो तो 2-3 सप्ताह बाद कोई एक दवा दोहराएँ।"},
+   {t:"रोग", name:"तुलासिता और अंगमारी", sym:"तुलासिता में पत्तियों पर सफेद फफूँद; अंगमारी में सफेद धब्बे जो बीच से बैंगनी हो जाते हैं।", rows:[{n:"जाइनेब या मैन्कोजेब 75% WP", en:"Zineb 75% WP / Mancozeb 75% WP", pl:2, u:"g", tag:ST}]}]},
+ sow:{src:Z1A_SRC,
+  time:[["कलियों की बुवाई","अक्टूबर से नवंबर"]],
+  seed:[["कलियाँ",500,500]],
+  seedNote:"यानी 5 क्विंटल कलियाँ प्रति हेक्टेयर।",
+  space:"कतार से कतार 15 सेमी, पौधे से पौधे 7-8 सेमी।",
+  irr:[[0,0,"बुवाई के बाद हल्की सिंचाई"]],
+  irrNote:"इसके बाद जरूरत के अनुसार 8 से 12 दिन के अंतर पर सिंचाई करें। पकने पर पत्तियाँ सूखने लगें तो सिंचाई बंद कर दें।",
+  ev:[[25,30,"एक गुड़ाई (गहरी नहीं)"]],
+  evNote:"फसल 4-5 माह में तैयार होती है। पत्तियाँ पीली पड़ने लगें तब खुदाई करें।"}
+};
+
+ZD["1A"]["जई (चारा)"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश में जई के लिए कोई खरपतवारनाशी नहीं दिया गया है। पहली सिंचाई के 4-5 दिन बाद खुरपी से निराई-गुड़ाई करें।", rows:[], notes:[]},
+ fert:{src:Z1A_SRC, fym:"10-15 टन कम्पोस्ट प्रति हेक्टेयर, खेत की तैयारी के समय", conds:[
+   {label:"सामान्य", N:40,P:40,K:0, splits:[[B,1]]}],
+  extras:[["पहली सिंचाई के बाद और हर कटाई के बाद यूरिया (25 किलो नत्रजन)",54,"kg"]], notes:[]},
+ pest:{src:Z1A_PSRC, list:[
+   {t:"रोग", name:"बीज जनित रोग", rows:[zs("बीज उपचार: कार्बेन्डाजिम 50% WP 2 ग्राम या थाइरम 3 ग्राम प्रति किलो बीज।")]},
+   {t:"कीट", name:"भूमिगत कीट", rows:[zs(Z_MP)]}]},
+ sow:{src:Z1A_SRC,
+  time:[["बुवाई","अक्टूबर के दूसरे पखवाड़े से दिसंबर के पहले सप्ताह तक (चारे के लिए अक्टूबर का दूसरा पखवाड़ा सबसे अच्छा)"]],
+  seed:[["",90,100]],
+  space:"कतार से कतार 22.5 सेमी। OL-9 की बुवाई मध्य अक्टूबर में; केन्ट, जावी-8 और DFO-57 की नवंबर के पहले सप्ताह में।",
+  irr:[[22,25,"पहली सिंचाई"]],
+  irrNote:"बाद की सिंचाई जरूरत के अनुसार। हर कटाई के बाद सिंचाई जरूर करें।",
+  ev:[[60,60,"पहली कटाई"],[105,105,"दूसरी कटाई (पहली के 45 दिन बाद)"]],
+  evNote:"फसल को जमीन से 4-5 सेमी ऊँचाई से काटें। देर से बोई फसल में 90 दिन बाद एक ही कटाई लें।"}
+};
+
+ZD["1A"]["रिजका"]={
+ herb:{intro:"जोधपुर खण्ड की सिफारिश। पहली सिंचाई के 4-5 दिन बाद खुरपी से निराई-गुड़ाई करें। जिस खेत में अमरबेल का प्रकोप हो, उसमें रिजका न बोएँ।", rows:[],
+  notes:["बोने से पहले बीज को 2% नमक के घोल में डुबोकर कचरा और थोथे बीज अलग कर लें।","अमरबेल अधिक हो तो पूरे रिजके को अमरबेल के गुच्छों सहित एक साथ काटकर इकट्ठा करें; टुकड़े इधर-उधर न बिखरें। राज्य की सिफारिश के अनुसार इसके बाद पैराक्वेट 1 मिली प्रति लीटर पानी का एकसार छिड़काव करें और तीसरे दिन सिंचाई कर दें। छिड़काव दोहराएँ नहीं।","पैराक्वेट बहुत जहरीली स्पर्श दवा है और जिस हरे पौधे पर गिरती है उसे सुखा देती है। यह रिजका के लेबल पर दर्ज नहीं है। पास की फसल को हवा के बहाव से बचाएँ।"]},
+ fert:{src:Z1A_SRC, fym:"10-15 टन कम्पोस्ट प्रति हेक्टेयर, खेत की तैयारी के समय", conds:[
+   {label:"सामान्य", N:15,P:100,K:30, splits:[[B,1]]}],
+  extras:[["पहली सिंचाई के बाद और हर कटाई के बाद यूरिया (15 किलो नत्रजन)",33,"kg"]],
+  notes:["बीज को राइजोबियम कल्चर से उपचारित करें: एक हेक्टेयर के बीज के लिए 600 ग्राम कल्चर, 250 ग्राम गुड़ के घोल में मिलाकर।"]},
+ pest:{src:Z1A_PSRC, list:[
+   {t:"रोग", name:"मृदुरोमिल आसिता (डाउनी मिल्ड्यू)", sym:"सर्दी में अधिक नमी होने पर लगता है; पत्तियाँ खराब हो जाती हैं।", rows:[zpl("मैन्कोजेब 75% WP",E.mz,2,"g")], note:"10-15 दिन के अंतर पर 2-3 छिड़काव करें। छिड़काव की गई फसल 20 दिन तक पशुओं को न चराएँ।"},
+   {t:"कीट", name:"भूमिगत कीट", rows:[zs(Z_MP)]}]},
+ sow:{src:Z1A_SRC,
+  time:[["बुवाई","अक्टूबर के दूसरे पखवाड़े से दिसंबर के पहले सप्ताह तक (अक्टूबर का दूसरा पखवाड़ा सबसे अच्छा)"]],
+  seed:[["",20,25]],
+  space:"कतार से कतार 20-25 सेमी। एक बार बोने पर 2-3 साल चारा मिलता है।",
+  irr:[[null,null,"अंकुरण के बाद हल्की सिंचाई; अगली दो सिंचाई 5-7 दिन के अंतर पर"]],
+  irrNote:"बाद की सिंचाई जरूरत के अनुसार। हर कटाई के बाद सिंचाई जरूर करें।",
+  ev:[[60,60,"पहली कटाई"],[90,95,"दूसरी कटाई (पहली के 30-35 दिन बाद)"]],
+  evNote:"फसल को जमीन से 4-5 सेमी ऊँचाई से काटें। 7-8 कटाई से 700-800 क्विंटल हरा चारा प्रति हेक्टेयर मिल सकता है।"}
+};
+
+(function(){
+ const nm="प्याज (रबी)", base=CROPS.find(c=>c.name===nm), bp=PEST[nm];
+ const lab=base.rows.filter(r=>!r.group && r.tag==="लेबल");
+ const thr=bp.list.find(x=>/थ्रिप्स/.test(x.name));
+ ZD["1A"][nm]={
+  herb:{intro:"जोधपुर खण्ड की सिफारिश में प्याज के लिए खुरपी से निराई-गुड़ाई ही लिखी है, कोई दवा नहीं।", rows:[], notes:[]},
+  fert:{src:Z1A_SRC, fym:"", conds:[
+    {label:"सामान्य", N:100,P:50,K:100, splits:[[B,0.5],["पहली सिंचाई के समय",0.5]]}],
+   extras:[["गंधक की कमी हो तो जिप्सम",250,"kg"]], notes:["50 किलो नत्रजन, पूरा फॉस्फोरस और पूरा पोटाश शुरू में दें; बाकी 50 किलो नत्रजन पहली सिंचाई के समय छिटककर दें।","भूमि लवणीय या क्षारीय नहीं होनी चाहिए।"]},
+  pest:{src:Z1A_PSRC, list:[
+    {t:"कीट", name:thr.name, sym:thr.sym, rows:thr.rows, note:"जरूरत हो तो 2 से 3 सप्ताह बाद दवा बदलकर दोहराएँ। राज्य की सिफारिश में केवल मैलाथियान लिखी है, जो प्याज के लेबल पर दर्ज नहीं है; इसलिए यहाँ लेबल पर दर्ज दवाएँ दी गई हैं।"},
+    {t:"रोग", name:"तुलासिता और अंगमारी", sym:"तुलासिता में पत्तियों पर सफेद फफूँद; अंगमारी में सफेद धब्बे जो बीच से बैंगनी हो जाते हैं।", rows:[
+      {n:"जाइनेब 75% WP", en:E.zb, pl:2, u:"g", tag:L}, zpl("मैन्कोजेब 75% WP",E.mz,2,"g")]},
+    {t:"रोग", name:"गुलाबी जड़ सड़न", sym:"जड़ें गुलाबी होकर गलने लगती हैं।", rows:[
+      zs("बीज उपचार: कार्बेन्डाजिम 50% WP 4-5 ग्राम प्रति किलो बीज।"),
+      zs("रोपाई के समय पौध को 2 ग्राम कार्बेन्डाजिम 50% WP प्रति लीटर पानी के घोल में डुबोकर लगाएँ।")]}]},
+  sow:{src:Z1A_SRC, tr:true, fw:false,
+   time:[["पौधशाला में बीज बुवाई","मध्य अक्टूबर से मध्य नवंबर"],["रोपाई","15 दिसंबर से 15 जनवरी"]],
+   seed:[["पौध के लिए बीज",10,10]],
+   seedNote:"पौध 3 x 1 मीटर की क्यारियों में तैयार करें। बोने के बाद बीज को बारीक खाद और भुरभुरी मिट्टी से ढककर झारे से पानी दें। पौध 7-8 सप्ताह में रोपाई योग्य होती है।",
+   space:"कतार से कतार 15 सेमी, पौधे से पौधे 10 सेमी।",
+   irr:[[0,0,"रोपाई के साथ हल्की सिंचाई"],[3,4,"दूसरी हल्की सिंचाई"]],
+   irrNote:"इसके बाद जरूरत के अनुसार 10-12 दिन के अंतर पर सिंचाई करें।",
+   evNote:"फसल 3-4 माह में तैयार होती है। पत्तियाँ पीली पड़ने लगें तब खुदाई करें।"}
+ };
+})();
+
+/* ---------- श्रीगंगानगर खण्ड (जोन 1-बी) ---------- */
+const Z1B_SRC="स्रोत: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, श्रीगंगानगर खण्ड (जोन 1-बी), रबी 2023-24";
+const Z1B_PSRC=Z1B_SRC+"; लेबल मात्रा: CIB&RC (30.09.2025 तक)";
+const Z_BG="राज्य की सिफारिश में मात्रा प्रति बीघा दी गई है; यहाँ 1 बीघा = 0.25 हेक्टेयर मानकर प्रति हेक्टेयर में बदली गई है।";
+const Z1B_W1="समय पर बोई फसल में बुवाई के 30-35 दिन बाद; पछेती फसल में 45-55 दिन बाद";
+const zirr=(n,en,v,u,tag)=>({n:n,en:en,irr:v,u:u,tag:tag||ST});
+ZD["1B"]={};
+
+ZD["1B"]["गेहूँ"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश। नवंबर में बोई फसल में बुवाई के 30-35 दिन बाद और पछेती (दिसंबर) फसल में 45-55 दिन बाद छिड़कें। इससे पहले या बाद में छिड़कने पर फसल को नुकसान होता है, जो बाद में टेढ़ी बालियों के रूप में दिखता है।",
+  rows:[
+   {group:"चौड़ी पत्ती वाले खरपतवार"},
+   zh("2,4-D एथिल एस्टर 38% EC","2,4-D Ethyl Ester 38% EC",Z1B_W1,652,"ml"),
+   {group:"संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"},
+   zh("आइसोप्रोट्यूरॉन 75% WP","Isoproturon 75% WP",Z1B_W1,667,"g"),
+   zh("क्लोडिनाफॉप प्रोपार्जिल 15% WP","Clodinafop-propargyl 15% WP",Z1B_W1,400,"g","लेबल"),
+   {group:"संकरी व चौड़ी पत्ती दोनों एक साथ"},
+   zh("सल्फोसल्फ्यूरॉन 75% + मेटसल्फ्यूरॉन 5% WG (भारी मिट्टी)","Sulfosulfuron 75% + Metsulfuron methyl 5% WG",Z1B_W1,40,"g","लेबल"),
+   zh("सल्फोसल्फ्यूरॉन 75% + मेटसल्फ्यूरॉन 5% WG (रेतीली मिट्टी)","Sulfosulfuron 75% + Metsulfuron methyl 5% WG",Z1B_W1,30,"g"),
+   zh("क्लोडिनाफॉप 15% + मेटसल्फ्यूरॉन 1% WP (भारी मिट्टी)","Clodinafop 15% + Metsulfuron 1% WP",Z1B_W1,400,"g","लेबल"),
+   zh("क्लोडिनाफॉप 15% + मेटसल्फ्यूरॉन 1% WP (रेतीली मिट्टी)","Clodinafop 15% + Metsulfuron 1% WP",Z1B_W1,300,"g")],
+  notes:["पानी 500 से 700 लीटर प्रति हेक्टेयर लें और फ्लैट फैन नोजल लगाएँ। छिड़काव एकसार हो; कहीं दोहरा न हो।","राज्य की सिफारिश में 2,4-D और आइसोप्रोट्यूरॉन को साथ मिलाकर छिड़कने को लिखा है, ताकि चौड़ी और संकरी दोनों तरह के खरपतवार मरें।","गेहूँ के साथ चना, सरसों या दूसरी चौड़ी पत्ती वाली फसल उगी हो तो 2,4-D कभी न छिड़कें।","पहली सिंचाई के बाद कसिये या हैंड हो से एक गुड़ाई करें; जरूरत हो तो दूसरी सिंचाई के बाद भी।"]},
+ fert:{src:Z1B_SRC, fym:"फसल चक्र में गोबर की सड़ी खाद दें। लगातार चार साल 35 क्विंटल प्रति बीघा देने पर आगे इसी खाद के साथ उर्वरकों की आधी मात्रा काफी रहती है।", conds:[
+   {label:"भारी व मध्यम मिट्टी", N:120,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के समय",0.5]]},
+   {label:"हल्की मिट्टी", N:120,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के समय",0.25],["दूसरी सिंचाई के समय",0.25]]},
+   {label:"मोटे कण वाली रेतीली भूमि", N:120,P:40,K:0, splits:[[B,1/3],["पहली सिंचाई के बाद",1/3],["दूसरी सिंचाई के बाद",1/3]]},
+   {label:"देर से बोई फसल", N:120,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के समय",0.5]]}],
+  extras:[["जिंक कम हो तो बुवाई से पहले जिंक सल्फेट 21%",24,"kg"]],
+  notes:["नत्रजन की बुवाई वाली मात्रा और पूरा फॉस्फोरस आखिरी जुताई के समय पोरे से ड्रिल करें; बाकी नत्रजन टॉप ड्रेसिंग से दें।","नीम लेपित यूरिया लें तो 80 किलो नत्रजन प्रति हेक्टेयर से काम चल सकता है।","जिंक मध्यम स्तर पर हो तो जिंक सल्फेट 21% की आधी मात्रा (12 किलो प्रति हेक्टेयर) दें। जिंक सल्फेट 33% की मात्रा 14 किलो (कम स्तर) या 7 किलो (मध्यम स्तर) प्रति हेक्टेयर है।","खड़ी फसल में जिंक की कमी दिखे तो 1.5 किलो जिंक सल्फेट और 750 ग्राम बुझा चूना 100-125 लीटर पानी में घोलकर प्रति बीघा छिड़कें।",Z_BG]},
+ pest:{src:Z1B_PSRC, list:[
+   {t:"कीट", name:"दीमक", rows:[
+     zs("बीज उपचार: 100 किलो बीज के लिए क्लोरपायरीफॉस 20% EC 400 मिली, या इमिडाक्लोप्रिड 17.8% SL 200 मिली, या इमिडाक्लोप्रिड 600 FS 250 मिली को 5 लीटर पानी में घोलकर बीज पर छिड़कें। बीज रात भर पतली परत में सुखाएँ और सुबह बोएँ।"),
+     qDust(24,ST),
+     zirr("क्लोरपायरीफॉस 20% EC (खड़ी फसल में)",E.cpf,4000,"ml"),
+     zirr("इमिडाक्लोप्रिड 17.8% SL (खड़ी फसल में)","Imidacloprid 17.8% SL",500,"ml")],
+    note:"चूर्ण अधिक प्रकोप वाले खेत में अंतिम जुताई के समय मिलाएँ। खड़ी फसल में दवा सिंचाई के पानी के साथ दें। प्रकोप सामान्य हो (खासकर मार्च में) तो आधी मात्रा काफी है। "+Z_BG},
+   {t:"कीट", name:"चेपा (मोयला)", rows:[
+     zr("थायमिथोक्जाम 25% WG",E.thx,50,"g",L),
+     zr("मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC",E.odm,1000,"ml")],
+    note:"राज्य की सिफारिश में थायमिथोक्जाम 50 ग्राम प्रति बीघा लिखी है; लेबल मात्रा 50 ग्राम प्रति हेक्टेयर है, इसलिए यहाँ लेबल की मात्रा दी गई है।"},
+   {t:"रोग", name:"पीली रोली", sym:"पत्तियों पर पीले (हल्दिया) रंग का चूर्ण धारियों में दिखता है।", rows:[
+     zpl("प्रोपीकोनाजोल 25% EC",E.prop,1,"ml",L),
+     zpl("टेबुकोनाजोल 25.9% EC","Tebuconazole 25.9% EC",1,"ml")],
+    note:"लक्षण दिखते ही छिड़कें; जरूरत हो तो 15 दिन बाद दूसरा छिड़काव करें।"},
+   {t:"रोग", name:"स्मट (काग्या) और अनावृत कण्ड", rows:[
+     zs("बीज उपचार: कार्बोक्सिन या कार्बेन्डाजिम 50% WP 2 ग्राम प्रति किलो बीज; न मिले तो मैन्कोजेब 75% WP 2 ग्राम। अनावृत कण्ड के लिए टेबुकोनाजोल 2% DS 1 ग्राम प्रति किलो बीज।"),
+     zs("खड़ी फसल में रोगी बालियों को झिल्ली फूटने से पहले तोड़कर थैले में इकट्ठा करें और खेत से बाहर नष्ट करें।")]},
+   {t:"रोग", name:"करनाल बंट", rows:[
+     zs("बीज उपचार: कार्बोक्सिन 37.5% + थाइरम 37.5% 2 ग्राम प्रति किलो बीज।"),
+     zpl("प्रोपीकोनाजोल 25% EC (फूल की शुरुआत पर)",E.prop,1,"ml")],
+    note:"छिड़काव बुवाई के 70-75 दिन बाद, फूल आने की शुरुआत पर करें। राज्य की सिफारिश में यहाँ प्रोपीकोनाजोल '10 ई.सी.' छपा है; बाजार में 25% EC मिलती है।"},
+   {t:"रोग", name:"जड़ गलन या पद गलन", rows:[
+     zs("बीज उपचार: कार्बोक्सिन 37.5% + थाइरम 37.5% 2 ग्राम प्रति किलो बीज।"),
+     zirr("कार्बेन्डाजिम 25% + मैन्कोजेब 50% WS (पहली सिंचाई के साथ)","Carbendazim 25% + Mancozeb 50% WS",1000,"g")],
+    note:"दवा पहली सिंचाई के पानी के साथ दें। "+Z_BG},
+   {t:"रोग", name:"मोल्या (सूत्रकृमि)", sym:"पौधे बौने और पीले रह जाते हैं, फुटान कम होता है; जड़ें गुच्छेदार हो जाती हैं।", rows:[
+     zs("यह रोग गेहूँ और जौ में ही लगता है। फसल चक्र में इनकी जगह गाजर, मेथी, सरसों, चना या सब्जी लें। मई-जून में 10-15 दिन के अंतर पर 2-3 गहरी जुताई करें।")]},
+   {t:"रोग", name:"ईयर कोकल और टुण्डू", rows:[zs("बीज रोगी खेत का हो तो उसे 20% नमक के घोल में डुबोएँ, नीचे बैठा स्वस्थ बीज अलग करके साफ पानी से धोएँ और सुखाकर बोएँ। रोग वाले खेत में कुछ साल गेहूँ न बोएँ।")]}]},
+ sow:{src:Z1B_SRC,
+  time:[["समय पर बुवाई","5 से 25 नवंबर (सबसे अच्छा 10 से 20 नवंबर)"],["पछेती बुवाई","25 नवंबर से 15 दिसंबर (सबसे अच्छा 25 नवंबर से 7 दिसंबर)"]],
+  seed:[["समय पर बुवाई",100,100],["पछेती बुवाई",140,140]],
+  seedNote:"यानी समय पर बुवाई में 25 किलो और पछेती में 35 किलो प्रमाणित बीज प्रति बीघा।",
+  space:"समय पर बुवाई: कतार से कतार 20-23 सेमी, गहराई 5 सेमी से अधिक नहीं। पछेती: 18-20 सेमी, गहराई 3-4 सेमी। दिसंबर के आखिर या जनवरी में बोना पड़े तो कतारें 15 सेमी पर रखें। रोणी (पलेवा) 10 सेमी गहरी करें।",
+  treat:["एजोटोबैक्टर और PSB कल्चर के तीन-तीन पैकेट (600 ग्राम) से एक हेक्टेयर का बीज बुवाई से एक घंटे पहले उपचारित करें।"],
+  irr:[[25,30,"पहली सिंचाई: जड़ जमने पर"],[50,60,"दूसरी सिंचाई: फुटान के समय"],[75,90,"तीसरी सिंचाई: गाँठ बनने पर"],[90,110,"चौथी सिंचाई: बाली आने पर"],[105,130,"पाँचवीं सिंचाई: दूधिया अवस्था पर"],[120,150,"छठी सिंचाई: दाना सख्त होते समय"]],
+  irrNote:"मिट्टी के अनुसार 5-6 सिंचाई लगती हैं; दिन पिछली सिंचाई से गिनकर निकाले गए हैं। चार से कम सिंचाई का पानी हो तो बौने गेहूँ की जगह सरसों लें। सेम वाले क्षेत्र में (भूजल एक मीटर तक) दो सिंचाई काफी हैं: जड़ जमने पर और दूधिया अवस्था में।",
+  ev:[[30,37,"पहली सिंचाई के बाद एक गुड़ाई"]]}
+};
+
+const Z1B_TERM=[
+ zs("बीज उपचार: 100 किलो बीज के लिए क्लोरपायरीफॉस 20% EC 400 मिली, या इमिडाक्लोप्रिड 17.8% SL 200 मिली, या इमिडाक्लोप्रिड 600 FS 250 मिली को 5 लीटर पानी में घोलकर बीज पर छिड़कें। बीज रात भर पतली परत में सुखाएँ और अगले दिन बोएँ।"),
+ zirr("क्लोरपायरीफॉस 20% EC (खड़ी फसल में)",E.cpf,4000,"ml"),
+ zirr("इमिडाक्लोप्रिड 17.8% SL (खड़ी फसल में)","Imidacloprid 17.8% SL",500,"ml")];
+const Z1B_TN="खड़ी फसल में दवा सिंचाई के पानी के साथ दें या ड्रेंचिंग करें। "+Z_BG;
+
+ZD["1B"]["जौ"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश। पहली सिंचाई के बाद कम से कम एक निराई-गुड़ाई जरूर करें। दवा बुवाई के 30 से 35 दिन बाद ही छिड़कें; पहले या बाद में छिड़कने से बालियाँ टेढ़ी निकल सकती हैं।",
+  rows:[
+   {group:"चौड़ी पत्ती वाले खरपतवार"},
+   zh("2,4-D एथिल एस्टर 38% EC","2,4-D Ethyl Ester 38% EC","बुवाई के 30-35 दिन बाद",1300,"ml"),
+   zh("2,4-D अमाइन साल्ट 58% SL","2,4-D Amine Salt 58% SL","बुवाई के 30-35 दिन बाद",1290,"ml"),
+   {group:"संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"},
+   zh("आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1000,"g"),
+   zh("आइसोप्रोट्यूरॉन 75% WP (भारी मिट्टी)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1667,"g"),
+   {group:"संकरी व चौड़ी पत्ती दोनों: आइसोप्रोट्यूरॉन के साथ नीचे की एक दवा मिलाएँ"},
+   zh("आइसोप्रोट्यूरॉन 75% WP (मिलाकर छिड़कने के लिए)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",667,"g"),
+   zh("2,4-D अमाइन साल्ट 58% SL (आइसोप्रोट्यूरॉन के साथ)","2,4-D Amine Salt 58% SL","बुवाई के 30-35 दिन बाद",431,"ml"),
+   zh("मेटसल्फ्यूरॉन मिथाइल 20% WP (आइसोप्रोट्यूरॉन के साथ)","Metsulfuron methyl 20% WP","बुवाई के 30-35 दिन बाद",20,"g")],
+  notes:["पानी 500 से 700 लीटर प्रति हेक्टेयर लें और फ्लैट फैन नोजल लगाएँ।","2,4-D की मात्रा राज्य की सिफारिश में सक्रिय तत्व में दी गई है (एस्टर 500 ग्राम, अमाइन 750 ग्राम); यहाँ उसे दवा की मात्रा में बदला गया है।","राज्य की सिफारिश की सारणी में लिखी मेटाक्सिरॉन, मेथाबेंजथायजूरॉन और कारफेन्ट्राजोन वाले मिश्रण की लेबल पुष्टि नहीं हो सकी, इसलिए वे यहाँ नहीं दिखाए गए।"]},
+ fert:{src:Z1B_SRC, fym:"8 से 10 टन सड़ी खाद प्रति हेक्टेयर, कम से कम तीन साल में एक बार, बुवाई से एक माह पहले (खरीफ में दी जा चुकी हो तो जरूरत नहीं)", conds:[
+   {label:"सिंचित", N:80,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के बाद",0.25],["दूसरी सिंचाई के बाद",0.25]]},
+   {label:"सिंचित, रेतीली भूमि", N:100,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के बाद",0.25],["दूसरी सिंचाई के बाद",0.25]]},
+   {label:"असिंचित", N:40,P:20,K:0, splits:[[B,1]]}],
+  extras:[["जिंक कम हो तो बुवाई से पहले जिंक सल्फेट 21%",12,"kg"]],
+  notes:["फॉस्फोरस की पूरी और नत्रजन की आधी मात्रा अंतिम जुताई के समय ऊरकर दें; बाकी नत्रजन पहली और दूसरी सिंचाई के बाद कतारों में छिटककर दें।","असिंचित खेत में सभी उर्वरकों की आधी मात्रा बुवाई के समय ही दें।","खड़ी फसल में जिंक की कमी हो तो 1.5 किलो जिंक सल्फेट और 750 ग्राम बुझा चूना 100-125 लीटर पानी में घोलकर प्रति बीघा, दो बार छिड़कें।"]},
+ pest:{src:Z1B_PSRC, list:[
+   {t:"कीट", name:"दीमक और भूमि के कीट", rows:[qDust(25,ST)].concat(Z1B_TERM), note:"चूर्ण बुवाई से पहले अंतिम जुताई के समय मिलाएँ। "+Z1B_TN},
+   {t:"कीट", name:"ब्लू बीटल और फील्ड क्रिकेट", rows:[qDust(24,ST)], note:"भुरकाव सुबह या शाम करें। राज्य की सिफारिश में चूर्ण का नाम नहीं लिखा है (6 किलो प्रति बीघा); यहाँ क्यूनॉलफॉस 1.5% चूर्ण माना गया है।"},
+   {t:"कीट", name:"माइट्स और मोयला", rows:[
+     zr("मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC",E.odm,1000,"ml"), zr("डाइमिथोएट 30% EC",E.dim,1000,"ml")],
+    note:"जरूरत हो तो 15 दिन बाद दोहराएँ। राज्य की सिफारिश में लिखी फार्मोथियान अब नहीं मिलती, इसलिए नहीं दी गई।"},
+   {t:"रोग", name:"आवृत कण्डवा और धारी पत्ती रोग", rows:[zs("बीज उपचार: मैन्कोजेब 75% WP 2.5 ग्राम या थाइरम 3 ग्राम प्रति किलो बीज। बीज को उपचारित किए बिना न बोएँ।")]},
+   {t:"रोग", name:"अनावृत कण्डवा (काग्या)", rows:[zs("बीज उपचार: कार्बोक्सिन 2 ग्राम प्रति किलो बीज; इसके बाद दूसरे फफूँदनाशी की जरूरत नहीं। रोगी पौधे दिखते ही उखाड़कर नष्ट करें।")]},
+   {t:"रोग", name:"रोली (रतुआ)", rows:[sDust(25,ST)], note:"लक्षण दिखते ही सुबह या शाम भुरकें; 15 दिन के अंतर से 3-4 बार।"},
+   {t:"रोग", name:"मोल्या (सूत्रकृमि)", sym:"पौधे छोटे और पीले रह जाते हैं, जड़ों में गाँठें बनती हैं।", rows:[zs("1 या 2 साल उस खेत में गेहूँ या जौ न लें। जौ की रोग रोधी किस्म RD 2052 या RD 2035 बोएँ, या चना, सरसों, प्याज, मेथी, आलू, गाजर लें। मई-जून में एक पखवाड़े के अंतर से दो गहरी जुताई करें।")]}]},
+ sow:{src:Z1B_SRC,
+  time:[["सिंचित, सामान्य बुवाई","मध्य अक्टूबर से नवंबर तक"]],
+  seed:[["समय पर बुवाई",100,100]],
+  space:"कतार से कतार 22.5 सेमी; मोल्या ग्रस्त भूमि में 25 सेमी। समय पर बुवाई 5 सेमी से और पछेती 3-4 सेमी से अधिक गहरी न करें।",
+  treat:["एजोटोबैक्टर और PSB कल्चर के तीन-तीन पैकेट (600 ग्राम) से एक हेक्टेयर का बीज बुवाई से एक घंटे पहले उपचारित करें।"],
+  irr:[[30,35,"पहली सिंचाई (नहरी क्षेत्र)"],[60,70,"दूसरी सिंचाई"],[100,110,"तीसरी सिंचाई"]],
+  irrNote:"भारी मिट्टी में 2-3 और हल्की व दोमट मिट्टी में 4-5 सिंचाई लगती हैं; वहाँ पहली सिंचाई 25-30 दिन पर दें। फूल आने और दूधिया अवस्था में पानी की कमी न होने दें।",
+  ev:[[36,42,"पहली सिंचाई के बाद निराई-गुड़ाई"]]}
+};
+
+ZD["1B"]["चना"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश। सिंचित चने में सिंचाई के बाद बत्तर आने पर एक निराई-गुड़ाई करें; बारानी में बुवाई के 5-6 सप्ताह बाद तक निराई-गुड़ाई जरूर करें।",
+  rows:[
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के तुरंत बाद या बीज उगने से पहले",2500,"ml"),
+   zh("पेंडीमेथालिन 38.7% CS","Pendimethalin 38.7% CS","बुवाई के तुरंत बाद या बीज उगने से पहले",1940,"ml")],
+  notes:["दोनों में से कोई एक दवा लें। राज्य की सिफारिश की मात्रा 625 मिली (30% EC) या 485 मिली (38.7% CS) प्रति बीघा है।","पानी 125-150 लीटर प्रति बीघा (500-600 लीटर प्रति हेक्टेयर) लें और फ्लैट फैन नोजल लगाएँ।","दवा के बाद भी बुवाई के 30-35 दिन पर कसिये से एक निराई-गुड़ाई जरूर करें।",Z_BG]},
+ fert:{src:Z1B_SRC, fym:"", conds:[
+   {label:"सिंचित", N:20,P:40,K:0, splits:[[B,1]]},
+   {label:"बारानी", N:10,P:20,K:0, splits:[[B,1]]}],
+  extras:[["फॉस्फोरस DAP से दें तो गंधक के लिए जिप्सम",220,"kg"],["जिंक कम हो तो बुवाई से पहले जिंक सल्फेट 21%",24,"kg"]],
+  notes:["उर्वरक बीज बोने से पहले ड्रिल करें। चने में फॉस्फोरस सिंगल सुपर फॉस्फेट से देना लाभदायक है।","आधे उर्वरक के साथ 5 क्विंटल वर्मीकम्पोस्ट प्रति बीघा देने से उपज घटे बिना आधा उर्वरक बचता है।","बारानी चने में फूल आने पर NPK 19:19:19 के 1% घोल का छिड़काव करें।","जिंक मध्यम स्तर पर हो तो जिंक सल्फेट की आधी मात्रा दें।",Z_BG]},
+ pest:{src:Z1B_PSRC, list:[
+   {t:"कीट", name:"दीमक और कटवर्म", rows:[qDust(24,ST)].concat(Z1B_TERM), note:"चूर्ण अंतिम जुताई के समय खेत में मिलाएँ। "+Z1B_TN},
+   {t:"कीट", name:"फली छेदक", rows:[
+     zs("जनवरी-फरवरी से एक फेरोमोन ट्रैप प्रति बीघा लगाएँ। लगातार 2-3 दिन पतंगे आएँ तो 5 से 8 दिन के बीच पहला छिड़काव करें और 15 दिन बाद दोहराएँ।"),
+     zr("इन्डोक्साकार्ब 14.5% SC (50% फूल पर)","Indoxacarb 14.5% SC",400,"ml",L,19),
+     zr("क्लोरएन्ट्रानिलिप्रोल 18.5% SC (दाने बनते समय)","Chlorantraniliprole 18.5% SC",125,"ml",L,11),
+     zr("इमामेक्टिन बेन्जोएट 5% SG","Emamectin benzoate 5% SG",220,"g",L,14),
+     zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml",L),
+     zr("फेनवेलरेट 20% EC","Fenvalerate 20% EC",400,"ml"),
+     zr("साइपरमेथ्रिन 25% EC","Cypermethrin 25% EC",200,"ml"),
+     zr("डेल्टामेथ्रिन 2.8% EC","Deltamethrin 2.8% EC",400,"ml"),
+     zpl("स्पाइनोसेड 45% SC","Spinosad 45% SC",0.33,"ml"),
+     qDust(24,ST),
+     zs("जैविक क्रम: पूरे फूल आने पर नीम आधारित कीटनाशी (1000 ppm) 3 मिली प्रति लीटर या बी.टी. 300 ग्राम प्रति बीघा; सात दिन बाद NPV 112 LE प्रति बीघा।")],
+    note:"छिड़काव 10 से 15 दिन के अंतर पर दोहराएँ, वही दवा दोबारा न लें और शाम को छिड़कें। इन्डोक्साकार्ब, क्लोरएन्ट्रानिलिप्रोल और इमामेक्टिन की मात्रा लेबल के अनुसार है (राज्य की सिफारिश में 1 मिली, 0.28 मिली और 0.5 ग्राम प्रति लीटर)। राज्य की सिफारिश में लिखी मोनोक्रोटोफॉस की बिक्री बंद है, इसलिए नहीं दी गई। "+Z_BG},
+   {t:"रोग", name:"झुलसा (एस्कोकाइटा)", sym:"तने, पत्तों और फलियों पर भूरे धब्बे; प्रकोप बढ़ने पर तने टूटकर झुक जाते हैं।", rows:[zpl("क्लोरोथेलोनिल 75% WP","Chlorothalonil 75% WP",1,"g")], note:"शुरुआती लक्षण दिखते ही छिड़कें। नमी और रुक-रुककर वर्षा हो तो 10-10 दिन पर तीन बार तक दोहराएँ।"},
+   {t:"रोग", name:"जड़ गलन, उखटा और तना गलन", rows:[
+     zs("बीज उपचार: ट्राइकोडर्मा हरजियानम 10 ग्राम, या कार्बेन्डाजिम 50% WP 1.5 ग्राम, या कार्बोक्सिन 37.5% + थाइरम 37.5% 2 ग्राम प्रति किलो बीज।"),
+     zs("भूमि उपचार: रोग वाले खेत में 2.5 किलो ट्राइकोडर्मा हरजियानम को 50 किलो नम गोबर की खाद में मिलाकर 10-15 दिन छाया में रखें और पलेवा के समय प्रति बीघा मिट्टी में मिलाएँ।"),
+     zs("उखटा अधिक लगता हो तो बुवाई गहरी और देर से करें।")]}]},
+ sow:{src:Z1B_SRC,
+  time:[["सिंचित","20 अक्टूबर से 15 नवंबर (सबसे अच्छा 25 अक्टूबर से 5 नवंबर)"],["बारानी","अक्टूबर का पहला पखवाड़ा, नमी के अनुसार"],["पछेती","25 नवंबर तक, कतारें 22.5 सेमी पर"]],
+  seed:[["देशी चना",60,60],["मोटा दाना (GNG 469) ",72,72],["पछेती बुवाई",80,80],["मोटा काबुली चना",100,100]],
+  seedNote:"यानी प्रति बीघा क्रमशः 15, 18, 20 और 25 किलो प्रमाणित बीज।",
+  space:"कतार से कतार 30 सेमी। सिंचित खेत में बीज 7-8 सेमी गहरा रखें।",
+  treat:["राइजोबियम और PSB कल्चर के तीन-तीन पैकेट (600 ग्राम) प्रति हेक्टेयर; बीज को बुवाई से एक घंटे पहले उपचारित करें।"],
+  irr:[[50,55,"पहली सिंचाई: शाखा बनने के समय"],[100,100,"दूसरी सिंचाई (जरूरत हो तो)"]],
+  irrNote:"एक ही सिंचाई देनी हो तो बुवाई के 60-65 दिन बाद दें। फव्वारे से दो सिंचाई 60 और 110 दिन पर।",
+  ev:[[30,35,"कसिये से निराई-गुड़ाई"]]}
+};
+
+const Z_PRE0="बुवाई के तुरंत बाद, बीज उगने से पहले";
+const Z_MM=zpl("मेटालेक्सिल 8% + मैन्कोजेब 64% WP",E.mm,2,"g");
+const Z_NOSPRAY="राज्य की सिफारिश में इस चारा फसल के लिए कोई दवा नहीं दी गई है। चारे की फसल पर कीटनाशी न छिड़कें।";
+
+ZD["1B"]["सरसों / राई"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश। सिंचाई से पहले या बाद में जरूरत के अनुसार एक या दो निराई-गुड़ाई करें। फसल घनी हो तो पहली सिंचाई से पहले छँटाई करके पौधों की दूरी 15 सेमी रखें।",
+  rows:[
+   zh("पेंडीमेथालिन 38.7% CS","Pendimethalin 38.7% CS",Z_PRE0,875,"ml","लेबल"),
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC",Z_PRE0,2500,"ml")],
+  notes:["दोनों में से कोई एक दवा लें। यही मात्रा बुवाई से पहले, पलेवा के बाद अंतिम जुताई से पहले भी छिड़की जा सकती है।","राज्य की सिफारिश में 38.7% CS की मात्रा 485 मिली प्रति बीघा (1.94 लीटर प्रति हेक्टेयर) लिखी है; यहाँ सरसों के लेबल की मात्रा 875 मिली प्रति हेक्टेयर दी गई है। 30% EC की मात्रा राज्य की सिफारिश की है (625 मिली प्रति बीघा)।","पानी 150 लीटर प्रति बीघा लें और फ्लैट फैन नोजल लगाएँ।","ओरोबंकी वाले खेत में सरसों न बोकर चना, जौ जैसी फसल लें। राज्य की सिफारिश में ग्लाइफोसेट का सुरक्षा हुड लगाकर छिड़काव भी लिखा है, पर ग्लाइफोसेट का उपयोग अब केवल कीट नियंत्रण संचालक (PCO) के जरिये ही मान्य है।"]},
+ fert:{src:Z1B_SRC, fym:"", conds:[
+   {label:"समय पर बुवाई", N:75,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के समय",0.5]]},
+   {label:"पछेती बुवाई", N:90,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के समय",0.5]]},
+   {label:"मोटे कण वाली रेतीली भूमि", N:120,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के समय",0.5]]}],
+  extras:[["बुवाई से पहले जिप्सम",300,"kg"]],
+  notes:["आधी नत्रजन और पूरा फॉस्फोरस बुवाई से पहले ड्रिल करें; बाकी नत्रजन पहली सिंचाई के समय दें। पोटाश मिट्टी जाँच के आधार पर दें।","राज्य की सिफारिश के अनुसार प्रति बीघा: बुवाई से पहले सिंगल सुपर फॉस्फेट 62.5 किलो और यूरिया 20.5 किलो (पछेती में 25 किलो); पहली सिंचाई पर उतना ही यूरिया।","पकाव के समय सूखे से बचाने के लिए फूल और फली की अवस्था पर 1 किलो पोटैशियम नाइट्रेट 100 लीटर पानी में घोलकर एक-एक छिड़काव करें।",Z_BG]},
+ pest:{src:Z1B_PSRC, list:[
+   {t:"कीट", name:"पेन्टेड बग और पत्ते काटने वाले कीट (तीन पत्ती की अवस्था)", rows:[
+     zs("बीज उपचार: इमिडाक्लोप्रिड 70% WS 5 ग्राम प्रति किलो बीज (लेबल पर 7 ग्राम तक दर्ज है)।"),
+     qDust(10,ST)], note:"अधिक प्रकोप हो तो चूर्ण 20 किलो प्रति हेक्टेयर (5 किलो प्रति बीघा) भुरकें। "+Z_BG},
+   {t:"कीट", name:"चेपा, पेन्टेड बग और लीफ माइनर (बढ़वार, फूल और फली की अवस्था)", sym:"10-15% पौधों पर, ऊपरी 10 सेमी शाखा में 26-28 चेपा दिखें तब दवा डालें।", rows:[
+     zr("थायमिथोक्जाम 25% WG",E.thx,100,"g",L,21),
+     zr("डाइमिथोएट 30% EC",E.dim,660,"ml",L),
+     zr("मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC",E.odm,1000,"ml",L),
+     zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml"),
+     zs("समन्वित तरीका: वर्टीसिलियम लेकानी 250 ग्राम प्रति बीघा छिड़कें और 7 दिन बाद मिथाइल डिमेटान या डाइमिथोएट की आधी मात्रा। जैविक उपाय: 2% नीम का तेल (20 मिली प्रति लीटर) में 1 मिली तरल साबुन मिलाकर छिड़कें।")],
+    note:"जरूरत हो तो 2 सप्ताह बाद दोहराएँ; फूल की अवस्था में छिड़काव शाम को ही करें। राज्य की सिफारिश में थायमिथोक्जाम 50 ग्राम और डाइमिथोएट 250 मिली प्रति बीघा लिखी है; यहाँ लेबल की मात्रा (100 ग्राम और 660 मिली प्रति हेक्टेयर) दी गई है। मोनोक्रोटोफॉस की बिक्री बंद है और मैलाथियान की सरसों में लेबल पुष्टि नहीं हो सकी, इसलिए वे नहीं दी गईं।"},
+   {t:"रोग", name:"सफेद रोली, झुलसा और तना गलन (समन्वित)", rows:[
+     zs("बीज उपचार: मेटालेक्सिल 35% 6 ग्राम प्रति किलो बीज।"),
+     zpl("मैन्कोजेब 75% WP (60 दिन की फसल पर)",E.mz,2,"g"),
+     zpl("प्रोपीकोनाजोल 25% EC (15 दिन बाद दूसरा छिड़काव)",E.prop,0.5,"ml")]},
+   {t:"रोग", name:"सफेद रोली (व्हाइट रस्ट)", rows:[
+     zs("20 अक्टूबर से पहले बोई सरसों में यह रोग कम लगता है।"),
+     Z_MM,
+     zpl("मेटालेक्सिल-एम 4% + मैन्कोजेब 64% WP (15 दिन बाद)","Metalaxyl-M 4% + Mancozeb 64% WP",2,"g")],
+    note:"पहला छिड़काव बुवाई के 50-60 दिन बाद या पहले लक्षण दिखते ही करें।"},
+   {t:"रोग", name:"झुलसा", rows:[{n:"मैन्कोजेब या जाइनेब 75% WP", en:"Mancozeb 75% WP / Zineb 75% WP", pl:2, u:"g", tag:ST}], note:"जरूरत हो तो 10 से 12 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(20,ST), wsPL(2,ST)], note:"राज्य की सिफारिश में लिखी डाइनोकेप प्रतिबंधित है, इसलिए नहीं दी गई।"},
+   {t:"रोग", name:"तना सड़न (स्क्लेरोटीनिया)", sym:"तने पर लंबे पनीले धब्बे और रुई जैसी फफूँद; पौधा मुरझाकर सूखता है, अंत में तना फट जाता है।", rows:[
+     zs("बीज उपचार: ट्राइकोडर्मा विरिडी 10 ग्राम प्रति किलो बीज। बुवाई के 50 दिन पर इसी का 2 ग्राम प्रति लीटर पानी में छिड़काव करें।")]},
+   {t:"रोग", name:"पाला", rows:[zs("न्यूनतम तापमान 4 डिग्री तक आए, उत्तर की ठंडी हवा चले और आसमान साफ हो तो दोपहर में, सूखी पत्तियों पर, गंधक का तेजाब 1 मिली प्रति लीटर पानी (100-125 लीटर घोल प्रति बीघा) छिड़कें; पाले की अवधि में 10 दिन के अंतर पर दोहराएँ। खेत में सिंचाई करना भी बचाव है।")]}]},
+ sow:{src:Z1B_SRC,
+  time:[["बुवाई","पूरे अक्टूबर तक; सबसे अच्छा समय 5 से 20 अक्टूबर"]],
+  seed:[["",2.4,2.8]],
+  seedNote:"यानी 600 से 700 ग्राम प्रमाणित बीज प्रति बीघा। 10 नवंबर के बाद बोई वरुणा और पूसा बोल्ड लाभदायक नहीं रहती।",
+  space:"समय पर बुवाई में कतार से कतार 30 सेमी, पछेती में 20 सेमी। बीज 2 से 2.5 सेमी से गहरा न गिरे।",
+  treat:["एजोटोबैक्टर और PSB कल्चर, प्रत्येक 100 ग्राम, से एक हेक्टेयर का बीज उपचारित करें।"],
+  irr:[[35,40,"पहली सिंचाई: बढ़वार के समय"],[70,80,"दूसरी सिंचाई: फूल आने के समय"],[100,115,"तीसरी सिंचाई: फलियाँ बनने की शुरुआत पर"]],
+  irrNote:"दो ही सिंचाई मिलें तो पहली 40-45 दिन और दूसरी 90-100 दिन बाद दें। फव्वारे से दो सिंचाई 40 और 90 दिन पर।",
+  ev:[[25,34,"छँटाई: पहली सिंचाई से पहले पौधों की दूरी 15 सेमी करें"]]}
+};
+
+ZD["1B"]["तारामीरा"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश में तारामीरा के लिए कोई खरपतवारनाशी नहीं दिया गया है। बुवाई के 20 से 25 दिन बाद निराई-गुड़ाई करें।", rows:[], notes:[]},
+ fert:{src:Z1B_SRC, fym:"", conds:[{label:"सामान्य", N:20,P:20,K:0, splits:[[B,1]]}],
+  extras:[["जिप्सम",100,"kg"]], notes:["जिप्सम से तेल की मात्रा भी बढ़ती है।",Z_BG]},
+ pest:{src:Z1B_PSRC, list:[
+   {t:"कीट", name:"दीमक और जमीन के कीट", rows:[qDust(24,ST)], note:"बुवाई से पहले जुताई के समय खेत में बिखेरकर मिलाएँ।"},
+   {t:"कीट", name:"मोयला (चेपा)", rows:[zs("राज्य की सिफारिश में केवल मैलाथियान 5% चूर्ण (6 किलो प्रति बीघा) लिखा है। सरसों की तरह यहाँ भी मैलाथियान नहीं दी गई; दवा के लिए कृषि पर्यवेक्षक से पूछें।")]},
+   {t:"रोग", name:"झुलसा", rows:[
+     zs("बीज उपचार: मैन्कोजेब 75% WP 2.5 ग्राम प्रति किलो बीज।"),
+     {n:"जाइनेब या मैन्कोजेब 75% WP", en:"Zineb 75% WP / Mancozeb 75% WP", pl:2, u:"g", tag:ST}], note:"प्रकोप अधिक हो तो 20 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"तुलासिता और सफेद रोली", rows:[Z_MM], note:"बुवाई के 50-60 दिन बाद या पहले लक्षण दिखते ही छिड़कें; जरूरत हो तो 15 दिन बाद दोहराएँ। राज्य की सिफारिश में 'मेटालेक्सिल 0.2%' लिखा है; बाजार में यह मैन्कोजेब के साथ मिश्रण में मिलती है।"}]},
+ sow:{src:Z1B_SRC,
+  time:[["बारानी","15 सितंबर से 15 अक्टूबर (नमी के अनुसार)"]],
+  seed:[["",5,5]],
+  seedNote:"यानी 1.25 किलो बीज प्रति बीघा।",
+  space:"कतार से कतार 45 सेमी। पौधे घने हों तो बुवाई के 8-10 दिन बाद निकालकर पौधे से पौधे की दूरी 8-10 सेमी रखें।",
+  irr:[[40,50,"पहली सिंचाई: फूल आने से पहले (जहाँ पानी उपलब्ध हो)"],[null,null,"दूसरी सिंचाई: फली में बीज भरते समय, जरूरत हो तो"]],
+  ev:[[20,25,"निराई-गुड़ाई"]]}
+};
+
+ZD["1B"]["धनिया"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश। धनिया शुरू में बहुत धीरे बढ़ता है, इसलिए निराई जरूरी है: असिंचित फसल में 30-35 दिन और सिंचित में 40-45 दिन बाद; जरूरत हो तो 60 दिन बाद दूसरी।",
+  rows:[zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के बाद, अंकुरण से पहले",3330,"ml")],
+  notes:["राज्य की सिफारिश की मात्रा 1 किलो सक्रिय तत्व (3.33 लीटर) प्रति हेक्टेयर है, 750 लीटर पानी में (4.5 मिली प्रति लीटर)।","छिड़काव के समय भूमि में पर्याप्त नमी होनी चाहिए।"]},
+ fert:{src:Z1B_SRC, fym:"150 से 200 क्विंटल सड़ी गोबर की खाद प्रति हेक्टेयर, खेत तैयार करते समय", conds:[
+   {label:"सिंचित", N:40,P:30,K:20, splits:[[B,0.5],["पहली सिंचाई के समय",0.5]]},
+   {label:"असिंचित", N:20,P:30,K:20, splits:[[B,1]]}],
+  extras:[], notes:["सिंचित खेत में आधी नत्रजन और पूरा फॉस्फोरस व पोटाश खेत की तैयारी के समय दें; बाकी नत्रजन पहली सिंचाई पर टॉप ड्रेसिंग से।"]},
+ pest:{src:Z1B_PSRC, list:[
+   {t:"कीट", name:"मोयला और बरूथी", sym:"फूल आते समय या उसके बाद कोमल भागों से रस चूसते हैं।", rows:[dimPL(1,ST), Z_MAL], note:"जहाँ बरूथी अधिक लगती हो, वहाँ बुवाई अक्टूबर के आखिरी सप्ताह से नवंबर के पहले सप्ताह में करें। राज्य की सिफारिश में लिखी मोनोक्रोटोफॉस की बिक्री बंद है।"},
+   {t:"कीट", name:"कटवर्म और वायर वर्म", sym:"सूंडी शाम को पौधे को जमीन के पास से काट देती है; फसल की शुरुआती अवस्था में।", rows:[
+     qDust(25,ST), zr("क्लोरपायरीफॉस 20% EC (भूमि पर छिड़काव)",E.cpf,4000,"ml")], note:"चूर्ण (20-25 किलो प्रति हेक्टेयर) जुताई के समय भूमि में मिलाएँ; क्लोरपायरीफॉस आखिरी जुताई से पहले भूमि पर छिड़कें।"},
+   {t:"रोग", name:"उखटा (विल्ट) और तना पिटिका (स्टेम गॉल)", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 1.5 ग्राम + थाइरम 1.5 ग्राम प्रति किलो बीज।"),
+     zs("गर्मी में गहरी जुताई करें। रोग रहित फसल का बीज लें। रोग वाले खेत में 2-3 साल धनिया न बोएँ।")]},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण; बीज नहीं बनते या छोटे रह जाते हैं।", rows:[sDust(25,ST), wsPL(2,ST)], note:"राज्य की सिफारिश में चूर्ण की मात्रा 20-25 किलो है। जरूरत हो तो 15 दिन बाद दोहराएँ। राज्य की सिफारिश में लिखी डाइनोकेप प्रतिबंधित है।"},
+   {t:"रोग", name:"झुलसा (ब्लाइट)", sym:"तने और पत्तियों पर गहरे भूरे धब्बे; पत्तियाँ झुलसी दिखती हैं।", rows:[
+     zpl("मैन्कोजेब 75% WP",E.mz,2,"g"),
+     zpl("ट्राइडिमेफॉन 25% WP","Triadimefon 25% WP",1,"g"),
+     zpl("माइक्लोब्यूटानिल 10% WP","Myclobutanil 10% WP",0.4,"g")]}]},
+ sow:{src:Z1B_SRC,
+  time:[["दाने की फसल","15 अक्टूबर से 15 नवंबर"]],
+  seed:[["",15,20]],
+  seedNote:"बोने से पहले बीज को पक्के फर्श पर हल्का रगड़कर दो भागों में बाँट लें; अंकुर वाला भाग न टूटे। बीज को थाइरम 3 ग्राम प्रति किलो से उपचारित करें।",
+  space:"कतार से कतार 30 सेमी, हल के पीछे कूँड़ में। जल्दी बोने पर गर्मी से अंकुरण घटता है; देर से बोने पर बढ़वार कम और रोग अधिक।",
+  irr:[[30,35,"पहली सिंचाई: बढ़वार की अवस्था"],[60,70,"दूसरी सिंचाई: फूल खिलते समय"],[90,100,"तीसरी सिंचाई: बीज बनते समय"],[110,120,"चौथी सिंचाई: बीज के विकास के समय"]],
+  irrNote:"तीन ही सिंचाई मिलें तो 50, 90 और 120 दिन पर दें। फूल के समय पाला सबसे अधिक नुकसान करता है।",
+  ev:[[40,45,"पहली निराई-गुड़ाई और छँटाई (पौधों में 5-10 सेमी)"],[60,60,"दूसरी निराई (जरूरत हो तो)"]]}
+};
+
+ZD["1B"]["मेथी"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश। बुवाई के 30 दिन बाद निराई-गुड़ाई और छँटाई करें; जरूरत हो तो 50 दिन बाद दूसरी।",
+  rows:[zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के 1-2 दिन में (दूसरे दिन), छिड़ककर भूमि में मिलाएँ",2500,"ml")],
+  notes:["राज्य की सिफारिश की मात्रा 0.75 किलो सक्रिय तत्व (2.5 लीटर) प्रति हेक्टेयर है, लगभग 750 लीटर पानी में (33 मिली प्रति 10 लीटर)।"]},
+ fert:{src:Z1B_SRC, fym:"10-15 टन सड़ी गोबर की खाद प्रति हेक्टेयर, बुवाई से एक माह पहले", conds:[
+   {label:"सामान्य", N:40,P:40,K:0, splits:[[B,1]]}], extras:[], notes:["राइजोबियम कल्चर (आर. मेलीलोटी) 250 ग्राम से एक हेक्टेयर का बीज उपचारित करें।"]},
+ pest:{src:Z1B_PSRC, list:[
+   {t:"कीट", name:"मोयला (चेपा)", rows:[dimPL(1,ST), Z_MAL], note:"हरी पत्ती के लिए काटी जाने वाली मेथी पर ये दवाएँ न छिड़कें। राज्य की सिफारिश में लिखी मोनोक्रोटोफॉस की बिक्री बंद है।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों पर सफेद चूर्ण, जो पूरे पौधे पर फैल जाता है।", rows:[sDust(25,ST)], note:"राज्य की सिफारिश की मात्रा 20-25 किलो प्रति हेक्टेयर है। डाइनोकेप प्रतिबंधित है, इसलिए नहीं दी गई।"},
+   {t:"रोग", name:"तुलासिता (डाउनी मिल्ड्यू)", sym:"पत्तियों की ऊपरी सतह पर पीले धब्बे और नीचे फफूँद।", rows:[zpl("मैन्कोजेब 75% WP",E.mz,2,"g")]}]},
+ sow:{src:Z1B_SRC,
+  time:[["बुवाई","अक्टूबर के आखिरी सप्ताह से नवंबर के पहले सप्ताह तक"]],
+  seed:[["",20,25]],
+  space:"कतार से कतार 30 सेमी, बीज 5 सेमी गहरा। पछेती बुवाई में कतारें 22.5 सेमी पर रखें।",
+  irr:[[0,0,"बुवाई के बाद हल्की सिंचाई"]],
+  irrNote:"इसके बाद जरूरत के अनुसार 15 से 20 दिन के अंतर पर सिंचाई करें।",
+  ev:[[30,30,"निराई-गुड़ाई और पौधों की छँटाई"],[50,50,"दूसरी निराई-गुड़ाई (जरूरत हो तो)"]]}
+};
+
+ZD["1B"]["सौंफ"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश। पौधे 8-10 सेमी के हों तब गुड़ाई करके खरपतवार निकालें और पौधे से पौधे की दूरी 20 सेमी कर दें।",
+  rows:[zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के 1-2 दिन में",3330,"ml")],
+  notes:["राज्य की सिफारिश की मात्रा 1 किलो सक्रिय तत्व (3.33 लीटर) प्रति हेक्टेयर है, 750 लीटर पानी में (4.5 मिली प्रति लीटर)।"]},
+ fert:{src:Z1B_SRC, fym:"10 से 15 टन सड़ी गोबर की खाद प्रति हेक्टेयर, खेत की तैयारी से पहले", conds:[
+   {label:"सामान्य", N:60,P:30,K:0, splits:[[B,1/3],["बुवाई के 50 दिन बाद",1/3],["फूल आने के समय, सिंचाई के साथ",1/3]]}],
+  extras:[], notes:["20 किलो नत्रजन और पूरा फॉस्फोरस अंतिम जुताई के साथ ऊरकर दें।"]},
+ pest:{src:Z1B_PSRC, list:[
+   {t:"कीट", name:"मोयला, थ्रिप्स और बरूथी", rows:[dimPL(1,ST), Z_MAL]},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", sym:"पत्तियों और टहनियों पर सफेद चूर्ण।", rows:[sDust(25,ST)], note:"राज्य की सिफारिश की मात्रा 20-25 किलो प्रति हेक्टेयर है। डाइनोकेप प्रतिबंधित है, इसलिए नहीं दी गई।"},
+   {t:"रोग", name:"जड़ और तना गलन", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 50% WP 2 ग्राम प्रति किलो बीज।"),
+     zpl("कैप्टान 50% WP (भूमि उपचार)","Captan 50% WP",2,"g")]}]},
+ sow:{src:Z1B_SRC,
+  time:[["बुवाई","मध्य सितंबर से अक्टूबर; सबसे अच्छा अक्टूबर का पहला पखवाड़ा"]],
+  seed:[["",8,10]],
+  space:"कतार से कतार 40-50 सेमी, हल के पीछे कूँड़ में 2-3 सेमी गहरा। छिटककर या रोपण विधि से भी बोई जाती है।",
+  irr:[[20,20,"पहली सिंचाई"],[50,60,"दूसरी सिंचाई"],[100,100,"तीसरी सिंचाई"],[140,140,"चौथी सिंचाई"],[160,160,"पाँचवीं सिंचाई"],[178,178,"छठी सिंचाई"]],
+  irrNote:"सौंफ को अधिक सिंचाई चाहिए।"}
+};
+
+ZD["1B"]["जई (चारा)"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश में जई के लिए कोई खरपतवारनाशी नहीं दिया गया है। जरूरत हो तो बुवाई के 20-25 दिन बाद एक निराई-गुड़ाई करें।", rows:[], notes:[]},
+ fert:{src:Z1B_SRC, fym:"8-10 गाड़ी गोबर की खाद प्रति बीघा, बुवाई से पहले", conds:[
+   {label:"हरे चारे के लिए", N:80,P:32,K:0, splits:[[B,0.5],["बुवाई के 30-35 दिन बाद",0.25],["पहली कटाई के बाद",0.25]]}],
+  extras:[], notes:["राज्य की सिफारिश की मात्रा 20 किलो नत्रजन और 8 किलो फॉस्फोरस प्रति बीघा है।",Z_BG]},
+ pest:{src:Z1B_PSRC, list:[{t:"कीट", name:"कीट और रोग", rows:[zs(Z_NOSPRAY)]}]},
+ sow:{src:Z1B_SRC,
+  time:[["बुवाई","अक्टूबर से मध्य नवंबर"]],
+  seed:[["चारे की फसल",100,120]],
+  seedNote:"यानी 25 से 30 किलो बीज प्रति बीघा।",
+  space:"कतार से कतार 20 सेमी, पोरा या सीड ड्रिल से।",
+  irr:[[30,35,"पहली सिंचाई"]],
+  irrNote:"कुल 4-5 सिंचाई लगती हैं; बाकी 20-25 दिन के अंतर पर दें। फव्वारे से तीन सिंचाई बुवाई के 25, 50 और 80 दिन बाद।",
+  ev:[[60,60,"पहली कटाई"]],
+  evNote:"दो कटाई लेना लाभदायक है; दूसरी कटाई बाली आने की अवस्था पर करें।"}
+};
+
+ZD["1B"]["बरसीम"]={
+ herb:{intro:"श्रीगंगानगर खण्ड की सिफारिश में बरसीम के लिए कोई खरपतवारनाशी नहीं दिया गया है। खेत समतल और खरपतवार रहित रखें।", rows:[], notes:[]},
+ fert:{src:Z1B_SRC, fym:"8 से 10 गाड़ी गोबर की खाद प्रति बीघा, बुवाई से एक माह पहले", conds:[
+   {label:"सामान्य", N:20,P:32,K:0, splits:[["बुवाई से पहले",1]]}],
+  extras:[["हर कटाई के बाद यूरिया (16 किलो नत्रजन)",35,"kg"]],
+  notes:["राज्य की सिफारिश की मात्रा 5 किलो नत्रजन और 8 किलो फॉस्फोरस प्रति बीघा है; हर कटाई के बाद 4 किलो नत्रजन प्रति बीघा।",Z_BG]},
+ pest:{src:Z1B_PSRC, list:[{t:"कीट", name:"कीट और रोग", rows:[zs(Z_NOSPRAY)]}]},
+ sow:{src:Z1B_SRC,
+  time:[["बुवाई","अक्टूबर"]],
+  seed:[["",24,28]],
+  seedNote:"यानी 6-7 किलो शुद्ध बीज प्रति बीघा। जल्दी चारा लेने के लिए 500 ग्राम सरसों प्रति बीघा साथ मिलाकर बोएँ।",
+  space:"तैयार क्यारियों में खड़े पानी में छिटककर बोएँ। नई जमीन में बीज को कल्चर से उपचारित करें: एक बीघा के बीज के लिए एक पैकेट, 125 ग्राम गुड़ के ठंडे घोल में। कल्चर न मिले तो पुराने बरसीम वाले खेत की 2-3 क्विंटल मिट्टी प्रति बीघा छिड़कें।",
+  irr:[[0,0,"बुवाई के तुरंत बाद पानी"]],
+  irrNote:"कुल 8-10 सिंचाई लगती हैं: सर्दियों में 15-20 दिन और गर्मियों में 8-10 दिन के अंतर पर।"}
+};
+
+/* ---------- जयपुर खण्ड (जोन 3-ए) ---------- */
+const Z3A_SRC="स्रोत: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, जयपुर खण्ड (जोन 3-ए), रबी 2023-24";
+const Z3A_PSRC=Z3A_SRC+"; लेबल मात्रा: CIB&RC (30.09.2025 तक)";
+const Z3A_HS=[[B,0.5],["पहली सिंचाई के बाद",0.5]];
+ZD["3A"]={};
+
+ZD["3A"]["गेहूँ"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश। पहली सिंचाई के 10 से 12 दिन के भीतर कम से कम एक निराई-गुड़ाई जरूर करें और बाद में भी खरपतवार निकालते रहें।",
+  rows:[
+   {group:"बुवाई के बाद, उगने से पहले"},
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के बाद, बीज उगने से पहले",2500,"ml"),
+   {group:"चौड़ी पत्ती वाले खरपतवार"},
+   zh("2,4-D एथिल एस्टर 38% EC","2,4-D Ethyl Ester 38% EC",Z1A_W1,1300,"ml","लेबल"),
+   zh("2,4-D अमाइन साल्ट 58% SL","2,4-D Amine Salt 58% SL",Z1A_W1,1290,"ml"),
+   zh("मेटसल्फ्यूरॉन मिथाइल 20% WP","Metsulfuron methyl 20% WP",Z1A_W1,20,"g","लेबल"),
+   zh("कारफेन्ट्राजोन इथाइल 40% DF","Carfentrazone ethyl 40% DF",Z1A_W1,50,"g","लेबल"),
+   zh("हेलॉक्सीफेन मिथाइल + फ्लोरासुलम 40.85% WG","Halauxifen-methyl + Florasulam 40.85% WG","बुवाई के 30-35 दिन बाद",31.25,"g"),
+   zh("मेट्रिब्यूजिन 70% WP (गाजर घास वाले खेत में)","Metribuzin 70% WP","बुवाई के 15-20 दिन बाद",214,"g"),
+   {group:"संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"},
+   zh("आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1000,"g"),
+   zh("आइसोप्रोट्यूरॉन 75% WP (भारी मिट्टी)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1667,"g")],
+  notes:[Z_AI,"पानी 500 से 700 लीटर प्रति हेक्टेयर लें।","जंगली पालक भी हो तो बुवाई के 30-35 दिन बाद आइसोप्रोट्यूरॉन 75% WP 1 किलो के साथ 2,4-D (400 ग्राम सक्रिय तत्व) मिलाकर छिड़कें।","राज्य की सिफारिश में लिखी मेथाबेंजथायजूरॉन की लेबल पुष्टि नहीं हो सकी, इसलिए वह यहाँ नहीं दिखाई गई।"]},
+ fert:{src:Z3A_SRC, fym:"", conds:[
+   {label:"जयपुर, दौसा: आर्थिक स्तर", N:90,P:20,K:0, splits:Z3A_HS},
+   {label:"जयपुर, दौसा: अधिकतम उपज", N:125,P:25,K:37, splits:Z3A_HS},
+   {label:"अजमेर: आर्थिक स्तर", N:90,P:35,K:0, splits:Z3A_HS},
+   {label:"अजमेर: अधिकतम उपज", N:120,P:35,K:0, splits:Z3A_HS},
+   {label:"टोंक: आर्थिक स्तर", N:90,P:35,K:0, splits:Z3A_HS},
+   {label:"टोंक: अधिकतम उपज", N:120,P:40,K:30, splits:Z3A_HS},
+   {label:"असिंचित (भारी मिट्टी) और पेटा काश्त", N:30,P:15,K:0, splits:[[B,1]]}],
+  extras:[["गंधक की कमी हो तो बुवाई के समय जिप्सम",200,"kg"],["मैंगनीज की कमी हो तो मैंगनीज सल्फेट",20,"kg"]],
+  notes:["नत्रजन की आधी और फॉस्फोरस व पोटाश की पूरी मात्रा बुवाई के समय ऊरकर दें। बाकी नत्रजन पहली सिंचाई के तुरंत बाद, निराई-गुड़ाई से पहले दें। हल्की भूमि में बाकी नत्रजन पहली और दूसरी सिंचाई के साथ दो बराबर भागों में दें।","सिंचित क्षेत्र की लंबी किस्मों में हर स्तर पर उर्वरक आधा ही दें।","पोटाश की कमी वाले क्षेत्र में 40 किलो पोटाश प्रति हेक्टेयर बुवाई के समय देने से उपज बढ़ती है।","जिंक सल्फेट की मात्रा मिट्टी जाँच के अनुसार दें।","नत्रजन की 75% मात्रा के साथ नैनो यूरिया (2.5 मिली प्रति लीटर) के दो छिड़काव, बुवाई के 40-45 और 60-65 दिन बाद, किए जा सकते हैं।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"दीमक", rows:[
+     zs("बीज उपचार: फिप्रोनिल 5% SC 6 मिली, या क्लोथियानिडिन 50% WDG 1.5 ग्राम, या इमिडाक्लोप्रिड 600 FS 1.5 मिली प्रति किलो बीज; जरूरत भर पानी में घोलकर बीज पर छिड़कें, छाया में सुखाएँ और 2 घंटे के भीतर बोएँ। राज्य की सिफारिश में एक जगह इमिडाक्लोप्रिड 600 FS 4 मिली प्रति किलो भी लिखा है।"),
+     Z_CPF4,
+     zirr("इमिडाक्लोप्रिड 17.8% SL (खड़ी फसल में)","Imidacloprid 17.8% SL",400,"ml"),
+     zirr("फिप्रोनिल 5% SC (खड़ी फसल में)","Fipronil 5% SC",3000,"ml")], note:"इमिडाक्लोप्रिड या फिप्रोनिल को मिट्टी के साथ मिलाकर पहली सिंचाई के साथ दें। "+Z_CPFN},
+   {t:"कीट", name:"तना मक्खी (शूट फ्लाई)", rows:[zs("बचाव: बुवाई मध्य नवंबर से मध्य दिसंबर के बीच करें। राज्य की सिफारिश में लिखी मोनोक्रोटोफॉस और फोसालोन अब बिक्री में नहीं हैं, इसलिए नहीं दी गईं।")]},
+   {t:"कीट", name:"लाल मकड़ी, मोयला और तेला", sym:"मकड़ी का प्रकोप मध्य दिसंबर से शुरू होता है।", rows:[
+     zr("मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC",E.odm,1000,"ml"), zr("डाइमिथोएट 30% EC",E.dim,1000,"ml")], note:"जरूरत हो तो 15 दिन बाद किसी एक दवा को दोहराएँ।"},
+   {t:"कीट", name:"सैन्य कीट, लट, पायरिला, फ्ली बीटल, फड़का और फील्ड क्रिकेट", rows:[zr("क्यूनॉलफॉस 25% EC",E.q25,1500,"ml")], note:"650 लीटर पानी में घोलकर सुबह या शाम छिड़कें।"},
+   Z_RAT,
+   {t:"रोग", name:"झुलसा और पत्ती धब्बा", rows:[
+     {n:"मैन्कोजेब 75% WP", en:E.mz, ha:2000, u:"g", tag:L},
+     zr("जाइनेब 75% WP",E.zb,2500,"g"),
+     zr("कॉपर ऑक्सीक्लोराइड 50% WP","Copper oxychloride 50% WP",3000,"g")], note:"जनवरी के पहले सप्ताह से 15 दिन के अंतर पर 3-4 छिड़काव करें।"},
+   {t:"रोग", name:"रोली (रतुआ)", rows:[
+     zs("सबसे अच्छा उपाय रोली रोधी किस्में बोना है।"),
+     sDust(25,ST),
+     {n:"मैन्कोजेब 75% WP", en:E.mz, ha:2000, u:"g", tag:L},
+     zpl("टेबुकोनाजोल 50% + ट्राइफ्लोक्सीस्ट्रोबिन 25% WG (पीली रोली)","Tebuconazole 50% + Trifloxystrobin 25% WG",0.6,"g")],
+    note:"गंधक का भुरकाव 15 दिन के अंतर पर 2-3 बार, सुबह या शाम। पीली रोली में मिश्रित दवा के दो छिड़काव करें: पहला रोग दिखते ही, दूसरा 15 दिन बाद।"},
+   {t:"रोग", name:"अनावृत कण्डवा और पत्ती कण्डवा", rows:[zs("बीज उपचार: कार्बोक्सिन या कार्बेन्डाजिम 2 ग्राम, या टेबुकोनाजोल 1.25 ग्राम प्रति किलो बीज। रोगी बालियों वाले पौधे उखाड़कर जला दें।",L)]},
+   {t:"रोग", name:"बीज जनित रोग", rows:[zs("बीज उपचार: थाइरम 2 ग्राम या मैन्कोजेब 2.5 ग्राम प्रति किलो बीज।")]},
+   {t:"रोग", name:"मोल्या (सूत्रकृमि)", rows:[zs("मोल्या रोधी किस्म राज मोल्या रोधक-1 बोएँ और फसल चक्र अपनाएँ।")]},
+   {t:"रोग", name:"ईयर कोकल और टुण्डू", rows:[zs("रोगी बीज को 20% नमक के घोल में डुबोएँ, नीचे बैठा स्वस्थ बीज अलग करके साफ पानी से धोएँ और सुखाकर बोएँ। रोग वाले खेत में कुछ साल गेहूँ न बोएँ।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["सामान्य बुवाई (सिंचित)","नवंबर के पहले से तीसरे सप्ताह तक"],["देर से बुवाई (सिंचित)","नवंबर के चौथे सप्ताह से दिसंबर के दूसरे सप्ताह तक"],["पानी भराव वाले क्षेत्र (असिंचित) और पेटा काश्त","नवंबर के मध्य से दिसंबर के मध्य तक"],["क्षारीय व लवणीय क्षेत्र","अक्टूबर के अंत से 15 नवंबर तक"]],
+  seed:[["हल्की व दोमट मिट्टी, सामान्य बुवाई",100,100],["भारी मिट्टी, देर से बुवाई, असिंचित या लवणीय क्षेत्र",125,125]],
+  space:"सामान्य बुवाई में कतार से कतार 20 सेमी, देर से बुवाई में 18 सेमी, असिंचित और पेटा काश्त में 20-23 सेमी। सिंचित खेत में बीज 5 सेमी से गहरा न बोएँ।",
+  treat:["लवणीय मिट्टी या खारे पानी वाले क्षेत्र में बीज को 3% सोडियम सल्फेट के घोल में 8 घंटे भिगोएँ, फिर सादे पानी से धोकर सुखाएँ।","अंत में एजोटोबैक्टर कल्चर के तीन पैकेट से एक हेक्टेयर का बीज उपचारित करें।"],
+  irr:[[20,25,"पहली सिंचाई: शीर्ष जड़ जमते समय"],[45,50,"दूसरी सिंचाई: फुटान के समय"],[65,70,"तीसरी सिंचाई: गाँठ बनते समय"],[85,90,"चौथी सिंचाई: बालियाँ आते समय"],[100,110,"पाँचवीं सिंचाई: दूधिया अवस्था पर"],[115,120,"छठी सिंचाई: दाना पकते समय"]],
+  irrNote:"भारी मिट्टी में 4-6 और हल्की मिट्टी में 6-8 सिंचाई लगती हैं। पानी कम हो तो: चार सिंचाई शीर्ष जड़, फुटान के बाद, बाली और दूधिया अवस्था पर; दो ही हों तो शीर्ष जड़ और दूधिया अवस्था पर; एक ही हो तो शीर्ष जड़ जमते समय।",
+  ev:[[30,37,"पहली सिंचाई के 10-12 दिन के भीतर निराई-गुड़ाई"]]}
+};
+
+ZD["3A"]["जौ"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश। पहली सिंचाई के 10-12 दिन के भीतर कम से कम एक निराई-गुड़ाई जरूर करें। उर्वरक निराई-गुड़ाई के बाद दें।",
+  rows:[
+   {group:"चौड़ी पत्ती वाले खरपतवार"},
+   zh("2,4-D एथिल एस्टर 38% EC","2,4-D Ethyl Ester 38% EC",Z1A_W1,1300,"ml"),
+   zh("2,4-D अमाइन साल्ट 58% SL","2,4-D Amine Salt 58% SL",Z1A_W1,1290,"ml"),
+   zh("हेलॉक्सीफेन मिथाइल + फ्लोरासुलम 40.85% WG","Halauxifen-methyl + Florasulam 40.85% WG","बुवाई के 30-35 दिन बाद",31.25,"g"),
+   {group:"संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"},
+   zh("आइसोप्रोट्यूरॉन 75% WP (हल्की मिट्टी)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1000,"g"),
+   zh("आइसोप्रोट्यूरॉन 75% WP (भारी मिट्टी)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1667,"g"),
+   {group:"संकरी व चौड़ी पत्ती दोनों: दोनों दवाएँ मिलाकर छिड़कें"},
+   zh("आइसोप्रोट्यूरॉन 75% WP (मिलाकर छिड़कने के लिए)","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1000,"g"),
+   zh("मेटसल्फ्यूरॉन मिथाइल 20% WP (आइसोप्रोट्यूरॉन के साथ)","Metsulfuron methyl 20% WP","बुवाई के 30-35 दिन बाद",20,"g")],
+  notes:[Z_AI,"पानी 500 से 700 लीटर प्रति हेक्टेयर लें। छिड़काव एकसार हो; कहीं दोहरा न हो।","राज्य की सिफारिश में लिखी मेथाबेंजथायजूरॉन की लेबल पुष्टि नहीं हो सकी, इसलिए वह यहाँ नहीं दिखाई गई।"]},
+ fert:{src:Z3A_SRC, fym:"8-10 टन सड़ी खाद प्रति हेक्टेयर, कम से कम तीन साल में एक बार, बुवाई से एक माह पहले (खरीफ में दी जा चुकी हो तो जरूरत नहीं)", conds:[
+   {label:"सिंचित, उपयुक्त आर्थिक स्तर", N:60,P:20,K:0, splits:[[B,0.5],["पहली सिंचाई के बाद",0.25],["दूसरी सिंचाई के बाद",0.25]]},
+   {label:"सिंचित, अधिकतम उपज स्तर", N:80,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के बाद",0.25],["दूसरी सिंचाई के बाद",0.25]]},
+   {label:"पेटा काश्त", N:40,P:20,K:0, splits:[[B,1]]},
+   {label:"असिंचित, पानी भराव या लवणीय क्षेत्र", N:25,P:15,K:0, splits:[[B,1]]}],
+  extras:[["गंधक की कमी हो तो बुवाई से पहले जिप्सम",250,"kg"],["मैंगनीज की कमी हो तो मैंगनीज सल्फेट",20,"kg"]],
+  notes:["फॉस्फोरस की पूरी और नत्रजन की बुवाई वाली मात्रा ऊरकर दें; बाकी नत्रजन पहली और दूसरी सिंचाई के बाद कतारों में छिटककर दें।","असिंचित खेत में सभी उर्वरक बुवाई के समय ही दें।","पोटाश की कमी वाले क्षेत्र में 40 किलो पोटाश प्रति हेक्टेयर बुवाई के समय दें। जिंक सल्फेट मिट्टी जाँच के अनुसार दें।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"भूमिगत कीट और दीमक", rows:[qDust(25,ST), zr("क्लोरपायरीफॉस 20% EC (खड़ी फसल में, मिट्टी में मिलाकर)",E.cpf,4000,"ml")],
+    note:"चूर्ण आखिरी जुताई से पहले मिट्टी में मिलाएँ। खड़ी फसल में क्लोरपायरीफॉस को 80-100 किलो मिट्टी में मिलाकर खेत में एकसार बिखेरें और हल्की सिंचाई कर दें।"},
+   Z_MITE,
+   {t:"रोग", name:"आवृत कण्डवा और पत्तीधारी रोग", rows:[zs("बीज उपचार: मैन्कोजेब 2.5 ग्राम या थाइरम 3 ग्राम प्रति किलो बीज। बीज को उपचारित किए बिना न बोएँ।")]},
+   {t:"रोग", name:"अनावृत कण्डवा", rows:[zs("बीज उपचार: कार्बोक्सिन 2 ग्राम, या कार्बोक्सिन + थाइरम (1 ग्राम + 1 ग्राम) प्रति किलो बीज।")]},
+   {t:"रोग", name:"पीली रोली", rows:[
+     zpl("टेबुकोनाजोल 25.9% EC","Tebuconazole 25.9% EC",1,"ml"),
+     zpl("टेबुकोनाजोल 50% + ट्राइफ्लोक्सीस्ट्रोबिन 25% WG","Tebuconazole 50% + Trifloxystrobin 25% WG",0.6,"g"),
+     zpl("पिकॉक्सीस्ट्रोबिन 7.05% + प्रोपीकोनाजोल 11.7% SC","Picoxystrobin 7.05% + Propiconazole 11.7% SC",1,"ml")],
+    note:"लक्षण दिखते ही पहला छिड़काव करें और 15 दिन बाद दूसरा।"},
+   {t:"रोग", name:"मोल्या (सूत्रकृमि)", sym:"पौधे कमजोर, छोटे और पीले; जड़ें गुच्छेदार। जनवरी-फरवरी में जड़ों पर यूरिया के दाने जैसी सफेद गाँठें दिखती हैं।", rows:[
+     zs("मोल्या रोधी किस्म RD 2052 या RD 2035 बोएँ। बीज को नीम के तेल से 10 मिली प्रति किलो उपचारित करें और बुवाई से पहले 10 क्विंटल केंचुआ खाद या 5 क्विंटल पिसी नीम की खली प्रति हेक्टेयर डालें।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["सामान्य बुवाई (सिंचित)","मध्य अक्टूबर से नवंबर तक"],["देर से बुवाई (सिंचित)","दिसंबर के तीसरे सप्ताह तक"],["असिंचित","मध्य अक्टूबर से नवंबर के पहले सप्ताह तक"],["लवणीय व क्षारीय क्षेत्र","मध्य अक्टूबर से मध्य नवंबर तक"]],
+  seed:[["सामान्य बुवाई (सिंचित) और लवणीय क्षेत्र",100,100],["देर से, असिंचित, पानी भराव या मोल्या ग्रस्त खेत",125,125]],
+  space:"कतार से कतार: हल्की व दोमट मिट्टी में 22.5 सेमी, भारी मिट्टी और असिंचित खेत में 25 सेमी।",
+  irr:[[25,30,"पहली सिंचाई"]],
+  irrNote:"हल्की व दोमट मिट्टी में 4-5 और भारी मिट्टी में 2-3 सिंचाई लगती हैं। फूल आने और दूधिया अवस्था में पानी की कमी न होने दें।",
+  ev:[[35,42,"पहली सिंचाई के 10-12 दिन के भीतर निराई-गुड़ाई"]]}
+};
+
+ZD["3A"]["चना"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश। पहली निराई-गुड़ाई बुवाई के 25 से 35 दिन पर और दूसरी उसके 20 दिन बाद करें।",
+  rows:[
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के बाद, बीज उगने से पहले",2500,"ml"),
+   zh("पेंडीमेथालिन 38.7% CS","Pendimethalin 38.7% CS","बुवाई के बाद, बीज उगने से पहले",1940,"ml"),
+   zh("पेंडीमेथालिन 30% + इमेजेथापायर 2% EC (प्याजी के लिए)","Pendimethalin 30% + Imazethapyr 2% EC","बुवाई के तुरंत बाद",625,"ml")],
+  notes:[Z_AI,"पहली दो दवाएँ सिंचित फसल के लिए हैं; 600 लीटर पानी प्रति हेक्टेयर में घोलें। राज्य की सिफारिश में दोनों की मात्रा 750 ग्राम सक्रिय तत्व है।","प्याजी वाली मिश्रित दवा के लिए राज्य की सिफारिश में 200 ग्राम सक्रिय तत्व (625 ग्राम उत्पाद) प्रति हेक्टेयर, 500 लीटर पानी में लिखा है।"]},
+ fert:{src:Z3A_SRC, fym:"", conds:[
+   {label:"सिंचित या अच्छी नमी", N:20,P:40,K:0, splits:[[B,1]]},
+   {label:"असिंचित", N:10,P:25,K:0, splits:[[B,1]]}],
+  extras:[["जस्ते की कमी हो तो जिंक सल्फेट",25,"kg"],["मैंगनीज की कमी हो तो मैंगनीज सल्फेट",16.5,"kg"]],
+  notes:["उर्वरक आखिरी जुताई के समय 12-15 सेमी गहराई पर ऊरकर दें।","सिंचित चने में फूल आने से पहले और उसके 10 दिन बाद 2% DAP या 2% यूरिया के घोल का छिड़काव करें।","20 किलो पोटाश प्रति हेक्टेयर और पोटाश कल्चर (5 मिली प्रति किलो बीज) से उपज बढ़ती है।","बुवाई से पहले 5 किलो हाइड्रोजेल प्रति हेक्टेयर और फूल (65-70 दिन) तथा फली (85-90 दिन) की अवस्था पर NPK 19:19:19 का 0.5% छिड़काव लाभदायक है।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"कटवर्म, दीमक और वायर वर्म", sym:"कटवर्म की लट रात में पौधे को जमीन की सतह से काट देती है।", rows:[
+     zs("बीज उपचार: दीमक के लिए इमिडाक्लोप्रिड 600 FS 5 मिली प्रति किलो बीज; वायर वर्म वाले क्षेत्र में क्यूनॉलफॉस 25% EC 10 मिली प्रति किलो बीज।"),
+     qDust(25,ST),
+     zr("इमिडाक्लोप्रिड 17.8% SL (खड़ी फसल में दीमक)","Imidacloprid 17.8% SL",360,"ml"),
+     zr("फिप्रोनिल 40% + इमिडाक्लोप्रिड 40% WG (खड़ी फसल में दीमक)","Fipronil 40% + Imidacloprid 40% WG",500,"g")],
+    note:"चूर्ण आखिरी जुताई से पहले भुरकें; भूमि उपचार न हो पाए तो कटवर्म दिखते ही शाम को भुरकें।"},
+   {t:"कीट", name:"फली छेदक", sym:"लट पहले पत्तियाँ खाती है, फिर फली में छेद करके दाना खोखला कर देती है।", rows:[
+     zs("जनवरी-फरवरी से 5-6 फेरोमोन ट्रैप प्रति हेक्टेयर लगाएँ। लगातार 2-3 दिन तितलियाँ आएँ तो 5 से 8 दिन के बीच पहला छिड़काव करें।"),
+     zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml",L),
+     zr("इन्डोक्साकार्ब 14.5% SC","Indoxacarb 14.5% SC",400,"ml",L,19),
+     zr("इमामेक्टिन बेन्जोएट 5% SG","Emamectin benzoate 5% SG",220,"g",L,14),
+     qDust(25,ST),
+     zs("जैविक उपाय: लगभग 50% फूल आने पर नीम का तेल (एजेडिरेक्टिन) 700 मिली प्रति हेक्टेयर छिड़कें और 15 दिन बाद दोहराएँ, या NPV 250 LE प्रति हेक्टेयर।")],
+    note:"चूर्ण फूल आने से पहले और फली लगने के बाद भुरकें। इन्डोक्साकार्ब और इमामेक्टिन राज्य की सिफारिश से नहीं, लेबल से ली गई हैं।"},
+   {t:"रोग", name:"जड़ गलन, सूखा जड़ गलन और उखटा", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 1 ग्राम + थाइरम 2.5 ग्राम, या ट्राइकोडर्मा 10 ग्राम प्रति किलो बीज।"),
+     zs("भूमि उपचार: 10 किलो ट्राइकोडर्मा को 200 किलो गोबर की खाद में मिलाकर 10-15 दिन छाया में रखें और पलेवा के समय प्रति हेक्टेयर मिट्टी में मिलाएँ।"),
+     zs("उखटा जल्दी लग जाए तो क्यारी बनाकर बुवाई के 20-25 दिन बाद हल्की सिंचाई करें।")]},
+   {t:"रोग", name:"पाला", rows:[zs("दिसंबर से फरवरी में पाले से बचाव के लिए थायोयूरिया 0.5 ग्राम प्रति लीटर या घुलनशील गंधक 0.2% का छिड़काव करें; 15 दिन बाद दोहराएँ।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["सामान्य बुवाई","15 अक्टूबर से 15 नवंबर"],["पछेती बुवाई","15 नवंबर से दिसंबर के पहले सप्ताह तक"],["असिंचित","अक्टूबर के पहले सप्ताह तक"]],
+  seed:[["देशी, छोटा दाना",50,60],["देशी, मध्यम दाना",60,70],["देशी मोटा दाना या काबुली",90,100],["काबुली, अति मोटा दाना",100,120]],
+  seedNote:"सामान्य काबुली चने में 80-90 किलो बीज प्रति हेक्टेयर लें।",
+  space:"कतार से कतार 30 सेमी, पौधे से पौधे 10-15 सेमी। सिंचित खेत में बीज 5-7 सेमी और असिंचित में 7-10 सेमी गहरा।",
+  treat:["राइजोबियम कल्चर के तीन पैकेट से एक हेक्टेयर का बीज उपचारित करें; गुड़ के ठंडे घोल में कल्चर मिलाएँ और छाया में सुखाकर जल्दी बोएँ।"],
+  irr:[[40,45,"पहली सिंचाई"],[null,null,"दूसरी सिंचाई: फली आने पर"]],
+  irrNote:"एक ही सिंचाई मिले तो 60-65 दिन पर दें। सिंचाई हल्की करें; खेत में पानी न भरे। फव्वारे से तीन सिंचाई लगभग 40, 80 और 110 दिन पर।",
+  ev:[[25,35,"पहली निराई-गुड़ाई"]]}
+};
+
+ZD["3A"]["मसूर"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश। खरबथुआ, बथुआ, मोथा, हजारदाना, दूब और जंगली पालक जैसे खरपतवार समय पर निकालें।",
+  rows:[zh("क्विजालोफॉप इथाइल 5% EC","Quizalofop ethyl 5% EC","बुवाई के 30 दिन बाद",1000,"ml")],
+  notes:["राज्य की सिफारिश की मात्रा 50 ग्राम (सक्रिय तत्व) प्रति हेक्टेयर है, 500 लीटर पानी में; इसे 5% EC की 1 लीटर मात्रा में बदला गया है।","यह दवा घास कुल के खरपतवारों पर ही असर करती है; चौड़ी पत्ती वाले खरपतवार निराई से निकालें।"]},
+ fert:{src:Z3A_SRC, fym:"", conds:[
+   {label:"सिंचित", N:20,P:40,K:0, splits:[[B,1]]},
+   {label:"असिंचित", N:10,P:20,K:0, splits:[[B,1]]}],
+  extras:[["जिंक सल्फेट",25,"kg"]],
+  notes:["राज्य की सिफारिश के अनुसार बुवाई के समय 45 किलो यूरिया और 250 किलो सुपर फॉस्फेट, या 90 किलो DAP प्रति हेक्टेयर; असिंचित में आधी मात्रा।","बीज को राइजोबियम, PSB और 1 ग्राम अमोनियम मोलिब्डेट प्रति किलो से उपचारित करें।","फूल आने पर 2% यूरिया का छिड़काव और बुवाई के समय 1 किलो बोरॉन प्रति हेक्टेयर लाभदायक है।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"फली छेदक", rows:[zs("राज्य की सिफारिश में केवल मोनोक्रोटोफॉस लिखी है, जिसकी बिक्री अब बंद है। दवा के लिए कृषि पर्यवेक्षक से पूछें।")]},
+   {t:"रोग", name:"उखटा और बीज जनित रोग", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 1 ग्राम प्रति किलो बीज।"),
+     zs("जिस खेत में उखटा लग चुका हो, उसमें फसल चक्र अपनाएँ।")]},
+   {t:"रोग", name:"जड़ गाँठ सूत्रकृमि", rows:[zs("जैव कारक पर्प्यूरोसिलियम लिलासिनम (पेसिलोमाइसिस लिलासिनस) 2 किलो प्रति हेक्टेयर बुवाई के समय भूमि में दें।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["बुवाई","अक्टूबर के पहले सप्ताह से मध्य अक्टूबर तक"]],
+  seed:[["",60,60]],
+  space:"कतार से कतार 30 सेमी, पौधों के बीच 15 सेमी।",
+  irr:[[40,45,"एक सिंचाई"]],
+  irrNote:"हल्की भूमि में 3 या 4 सिंचाई लगती हैं।",
+  ev:[]}
+};
+
+ZD["3A"]["सरसों / राई"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश। पौधे घने हों तो बुवाई के 20-25 दिन बाद निराई के साथ छँटाई करके पौधों के बीच 8-10 सेमी की दूरी करें। सिंचाई के बाद गुड़ाई करें।",
+  rows:[
+   zh("पेंडीमेथालिन 38.7% CS","Pendimethalin 38.7% CS","बुवाई के बाद, बीज उगने से पहले",875,"ml","लेबल"),
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के बाद, बीज उगने से पहले",2500,"ml")],
+  notes:["राज्य की सिफारिश में दोनों दवाओं के लिए पौन किलो सक्रिय तत्व प्रति हेक्टेयर लिखा है। 38.7% CS के लिए यहाँ सरसों के लेबल की मात्रा 875 मिली दी गई है; 30% EC की मात्रा राज्य की सिफारिश की है।","पानी 500 से 700 लीटर प्रति हेक्टेयर लें।","रूखड़ी (ओरोबंकी) के लिए खेत की तैयारी के समय 200 किलो नीम की खली प्रति हेक्टेयर मिलाएँ और पराश्रयी पौधे बीज बनने से पहले उखाड़ दें।"]},
+ fert:{src:Z3A_SRC, fym:"सिंचित फसल में 8-10 टन और असिंचित में 4-5 टन सड़ी देशी खाद प्रति हेक्टेयर", conds:[
+   {label:"सिंचित", N:60,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के साथ",0.5]]},
+   {label:"सिंचित, क्षारीय मिट्टी", N:90,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के साथ",0.5]]},
+   {label:"असिंचित", N:30,P:15,K:0, splits:[[B,1]]},
+   {label:"पेटा काश्त", N:45,P:15,K:0, splits:[["बुवाई से पहले",1]]}],
+  extras:[["फॉस्फोरस DAP से दें तो जिप्सम",250,"kg"],["जिंक सल्फेट (बुवाई के समय)",25,"kg"]],
+  notes:["राज्य की सिफारिश में फॉस्फोरस 30 से 40 किलो लिखा है; यहाँ 40 किलो लिया गया है। फॉस्फोरस सिंगल सुपर फॉस्फेट से दें तो जिप्सम 80 किलो ही काफी है। जिप्सम की जगह 40 किलो गंधक चूर्ण भी दे सकते हैं।","50% फूल आने पर (बुवाई के करीब 40 दिन बाद) और उसके 20 दिन बाद थायोयूरिया के घोल के दो छिड़काव उपज बढ़ाते हैं।","नत्रजन की 75% मात्रा के साथ नैनो यूरिया के दो छिड़काव, 35-40 और 55-60 दिन बाद, किए जा सकते हैं।"]},
+ pest:{src:Z3A_PSRC, list:[
+   Z_SOIL,
+   {t:"कीट", name:"पेन्टेड बग, आरा मक्खी, हीरक तितली और मोयला", sym:"पहला छिड़काव अंकुरण के 7 से 10 दिन में; दूसरा दिसंबर के आखिरी सप्ताह में या मोयला दिखते ही; तीसरा उसके 15 दिन बाद।", rows:[
+     zs("बीज उपचार: मोयला के लिए इमिडाक्लोप्रिड 600 FS 9 मिली प्रति किलो बीज।"),
+     zr("डाइमिथोएट 30% EC",E.dim,660,"ml",L),
+     zr("थायमिथोक्जाम 25% WG",E.thx,100,"g",L,21),
+     zr("क्लोरपायरीफॉस 20% EC",E.cpf,600,"ml")],
+    note:"राज्य की सिफारिश में डाइमिथोएट 875 मिली लिखी है; यहाँ लेबल की मात्रा 660 मिली दी गई है। राज्य की सिफारिश में लिखी मैलाथियान यहाँ नहीं दी गई, क्योंकि सरसों में उसके उपयोग की लेबल पुष्टि नहीं हो सकी। छिड़काव शाम को करें।"},
+   {t:"रोग", name:"झुलसा, तुलासिता और सफेद रोली", rows:[
+     zs("बीज उपचार: मैन्कोजेब 2.5 ग्राम प्रति किलो बीज।"),
+     zr("मैन्कोजेब 75% WP",E.mz,2000,"g"),
+     zr("कॉपर ऑक्सीक्लोराइड 50% WP","Copper oxychloride 50% WP",2000,"g")],
+    note:"लक्षण दिखते ही, बुवाई के 45, 60 और 75 दिन बाद छिड़कें। पहले छिड़काव में दवा की मात्रा कुछ कम रखी जाती है।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(20,ST), zr("घुलनशील गंधक 80%",E.sw,2500,"g")], note:"राज्य की सिफारिश में लिखी डाइनोकेप प्रतिबंधित है, इसलिए नहीं दी गई।"},
+   {t:"रोग", name:"तना गलन", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 1 ग्राम या ट्राइकोडर्मा 10 ग्राम प्रति किलो बीज।"),
+     zpl("कार्बेन्डाजिम 50% WP",E.cbz,1,"g")], note:"बुवाई के 65-70 दिन बाद, रोग दिखते ही छिड़कें।"}]},
+ sow:{src:Z3A_SRC,
+  time:[["बारानी","15 सितंबर से 15 अक्टूबर"],["सिंचित","अक्टूबर के अंत तक"]],
+  seed:[["सिंचित",2.5,2.5],["शुष्क क्षेत्र",4,5]],
+  space:"कतार से कतार 30 सेमी, पौधे से पौधे 10 सेमी, बीज 5 सेमी गहरा। सिंचित खेत में बुवाई पलेवा देकर ही करें।",
+  irr:[[28,35,"पहली सिंचाई: फूल आने से पहले"],[70,80,"दूसरी सिंचाई (जरूरत के अनुसार)"]],
+  irrNote:"फव्वारे से तीन सिंचाई 35, 70 और 105 दिन पर। देर से बुवाई करने पर उपज घटती है और चेपा व सफेद रोली अधिक लगते हैं।",
+  ev:[[20,25,"निराई और छँटाई: पौधों के बीच 8-10 सेमी की दूरी"]]}
+};
+
+ZD["3A"]["तारामीरा"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश में तारामीरा के लिए कोई खरपतवारनाशी नहीं दिया गया है। बुवाई के 20-25 दिन बाद निराई करें और पौधे से पौधे की दूरी 8-10 सेमी कर दें।", rows:[], notes:[]},
+ fert:{src:Z3A_SRC, fym:"", conds:[{label:"सामान्य", N:30,P:15,K:0, splits:[[B,1]]}], extras:[], notes:["उर्वरक बुवाई के समय ऊरकर दें।"]},
+ pest:{src:Z3A_PSRC, list:[
+   Z_SOIL,
+   {t:"कीट", name:"मोयला (चेपा)", rows:[zr("डाइमिथोएट 30% EC",E.dim,875,"ml"), zr("क्लोरपायरीफॉस 20% EC",E.cpf,600,"ml")], note:"मोयला लगते ही छिड़कें। राज्य की सिफारिश में मैलाथियान भी लिखी है; सरसों की तरह यहाँ भी वह नहीं दी गई।"},
+   {t:"रोग", name:"सफेद रोली, झुलसा और तुलासिता", rows:[
+     zs("बीज उपचार: मैन्कोजेब 2.5 ग्राम प्रति किलो बीज।"),
+     zr("मैन्कोजेब 75% WP",E.mz,2000,"g"), zr("जाइनेब 75% WP",E.zb,2500,"g")], note:"लक्षण दिखते ही छिड़कें; प्रकोप अधिक हो तो 20 दिन बाद दोहराएँ।"}]},
+ sow:{src:Z3A_SRC,
+  time:[["बारानी","15 सितंबर से 15 अक्टूबर (नमी के अनुसार)"]],
+  seed:[["",5,5]],
+  space:"कतार से कतार 40 सेमी।",
+  irr:[[40,50,"पहली सिंचाई: फूल आने से पहले (पानी उपलब्ध हो तो)"],[null,null,"दूसरी सिंचाई: दाना बनते समय, जरूरत हो तो"]],
+  ev:[[20,25,"निराई और छँटाई"]],
+  evNote:"पत्ते झड़ जाएँ और फलियाँ पीली पड़ने लगें तब कटाई करें; देर करने पर दाने झड़ जाते हैं।"}
+};
+
+ZD["3A"]["अलसी"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश में अलसी के लिए कोई खरपतवारनाशी नहीं दिया गया है। खरपतवार अधिक हों तो बुवाई के 20-25 दिन बाद एक निराई-गुड़ाई करें।", rows:[], notes:[]},
+ fert:{src:Z3A_SRC, fym:"", conds:[{label:"सामान्य", N:30,P:15,K:0, splits:[[B,1]]}], extras:[], notes:["उर्वरक बुवाई के समय ऊरकर दें।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"दीमक और जमीन के कीट", rows:[qDust(25,ST)], note:"बुवाई से पहले जुताई के समय खेत में बिखेरकर मिलाएँ।"},
+   {t:"रोग", name:"मुरझान (उखटा)", sym:"नीचे की पत्तियाँ सिकुड़कर मुरझाती हैं और पौधे मरने लगते हैं; रेतीली भूमि में अधिक।", rows:[zs("बीज उपचार: थाइरम 3 ग्राम प्रति किलो बीज। रोग रोधी किस्में बोएँ।")]},
+   {t:"रोग", name:"छाछ्या", rows:[wsPL(3,ST)], note:"रोग रोधी किस्में बोएँ।"},
+   {t:"रोग", name:"रोली (रतुआ)", sym:"पत्तियों और तने पर चमकते नारंगी फफोले।", rows:[zs("रोग रोधी किस्में बोएँ।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["बारानी","10 अक्टूबर से पहले"]],
+  seed:[["",15,18]],
+  space:"कतार से कतार 30 सेमी, बीज 5-6 सेमी गहरा (नमी के अनुसार)।",
+  irr:[[40,50,"पहली सिंचाई"],[60,75,"दूसरी सिंचाई"]],
+  irrNote:"एक ही सिंचाई मिले तो 50-60 दिन पर दें। अलसी अधिकतर बारानी ही ली जाती है; देर से बोने पर उपज घटती है।",
+  ev:[[20,25,"निराई-गुड़ाई (खरपतवार अधिक हों तो)"]]}
+};
+
+ZD["3A"]["मटर (दाना)"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश। बुवाई के लगभग एक माह बाद निराई-गुड़ाई जरूरी है; जरूरत हो तो दूसरी बार भी करें।",
+  rows:[zh("क्विजालोफॉप इथाइल 5% EC","Quizalofop ethyl 5% EC","बुवाई के 30 दिन बाद",1000,"ml")],
+  notes:["राज्य की सिफारिश की मात्रा 50 ग्राम (सक्रिय तत्व) प्रति हेक्टेयर है, 500 लीटर पानी में; इसे 5% EC की 1 लीटर मात्रा में बदला गया है।","यह दवा घास कुल के खरपतवारों पर ही असर करती है; चौड़ी पत्ती वाले खरपतवार निराई से निकालें।"]},
+ fert:{src:Z3A_SRC, fym:"250 क्विंटल गोबर की खाद प्रति हेक्टेयर, अंतिम जुताई से पहले", conds:[
+   {label:"सामान्य", N:20,P:40,K:50, splits:[[B,1]]}],
+  extras:[["जिंक सल्फेट",25,"kg"]],
+  notes:["बीज को राइजोबियम कल्चर से उपचारित करें: 300 ग्राम गुड़ के ठंडे घोल में 3 पैकेट कल्चर। जिस खेत में पिछले साल मटर ली गई हो, वहाँ जरूरत नहीं।","2.5 टन वर्मीकम्पोस्ट प्रति हेक्टेयर के साथ उर्वरक की आधी मात्रा देने से भी उपज बढ़ती है।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"शूट फ्लाई और लीफ माइनर", sym:"शूट फ्लाई से टहनी का अगला भाग मर जाता है; प्रकोप उगने के 15-20 दिन बाद शुरू होता है।", rows:[zs("राज्य की सिफारिश में बुवाई के समय फोरेट 10 G लिखा है, जो अब प्रतिबंधित है। दवा के लिए कृषि पर्यवेक्षक से पूछें।")]},
+   {t:"कीट", name:"फली छेदक", sym:"लट फली में छेद करके दाना खोखला कर देती है; फूल आने से कटाई तक नुकसान।", rows:[
+     zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml"),
+     zs("जैविक उपाय: निम्बीसिडिन 0.2% के तीन छिड़काव, 15 दिन के अंतर पर।")], note:"फूल आने से पहले और फली लगने के बाद छिड़कें। दवा छिड़कने के बाद राज्य की सिफारिश में बताए दिनों तक फसल खाने के काम में न लें।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(25,ST)], note:"लक्षण दिखते ही भुरकें; 10 दिन के अंतर पर दो या तीन बार। राज्य की सिफारिश में लिखी डाइनोकेप प्रतिबंधित है।"},
+   {t:"रोग", name:"जड़ गलन", rows:[zs("बीज उपचार: थाइरम 1.25 ग्राम और ट्राइकोडर्मा विरिडी 6 ग्राम प्रति किलो बीज।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["बुवाई","10 से 25 अक्टूबर; 15 नवंबर तक बोई जा सकती है"]],
+  seed:[["",80,100]],
+  space:"कतार से कतार 30 सेमी, पौधे से पौधे 8-10 सेमी। गहरी बुवाई न करें, खासकर जब नमी अधिक हो। बुवाई के समय भूमि का तापमान लगभग 22 डिग्री हो।",
+  irr:[[45,45,"पहली सिंचाई"],[null,null,"दूसरी सिंचाई: फली आने पर"]],
+  ev:[[30,30,"निराई-गुड़ाई"]]}
+};
+
+ZD["3A"]["रिजका"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश। बोने से पहले या अंकुरण के बाद निराई करके खरपतवार निकालें। पहली एक-दो कटाई जल्दी करें, पर पहली कटाई 50 दिन से पहले नहीं।", rows:[],
+  notes:["रिजके का बीज अमरबेल के बीजों से मुक्त होना चाहिए।","अमरबेल के लिए राज्य की सिफारिश में प्रभावित हिस्से पर पहली या दूसरी कटाई के तुरंत बाद 0.1 से 0.2% पैराक्वेट के घोल का छिड़काव लिखा है (एक हेक्टेयर के लिए 1000 लीटर घोल)।","पैराक्वेट बहुत जहरीली स्पर्श दवा है और रिजका के लेबल पर दर्ज नहीं है। केवल प्रभावित हिस्से पर ही, सावधानी से काम लें।"]},
+ fert:{src:Z3A_SRC, fym:"20 से 25 टन सड़ी गोबर की खाद प्रति हेक्टेयर, बुवाई से करीब एक माह पहले", conds:[
+   {label:"सामान्य", N:25,P:100,K:30, splits:[[B,0.5],["हर दूसरी कटाई के बाद, तीन भागों में",0.5]]}],
+  extras:[], notes:["राज्य की सिफारिश की मात्रा 20 से 30 किलो नत्रजन है; यहाँ 25 किलो ली गई है। बुवाई के समय पूरा फॉस्फोरस और आधी नत्रजन दें; बाकी नत्रजन तीन भागों में, हर दूसरी कटाई के बाद भुरककर तुरंत सिंचाई करें।","बहुवर्षीय फसल में हर साल अक्टूबर में 40 किलो फॉस्फोरस प्रति हेक्टेयर दें।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"रोग", name:"पत्ती रोग", rows:[zpl("मैन्कोजेब 75% WP",E.mz,2,"g")], note:"रोग शुरू होते ही 10 से 15 दिन के अंतर पर 2-3 छिड़काव करें। छिड़काव के बाद 15 से 20 दिन तक फसल पशुओं को न खिलाएँ।"},
+   {t:"कीट", name:"कीट", rows:[zs("राज्य की सिफारिश में मैलाथियान 50% EC सवा लीटर प्रति हेक्टेयर लिखी है। चारे की फसल पर कीटनाशी से बचें; छिड़कना पड़े तो कटाई और चराई में पर्याप्त अंतर रखें।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["बुवाई","अक्टूबर से नवंबर मध्य तक"]],
+  seed:[["छिटककर बुवाई",20,25],["सीड ड्रिल से कतारों में",15,15]],
+  seedNote:"बीज का छिलका कठोर होता है; 6-8 घंटे पानी में भिगोकर, फिर राइजोबियम कल्चर (600 ग्राम, 250-300 ग्राम गुड़ के घोल में) मिलाकर बोएँ। शुरू की कटाइयों में अधिक चारे के लिए करीब 2 किलो सरसों साथ मिला सकते हैं।",
+  space:"कतार से कतार 20-25 सेमी, बीज 2-3 सेमी गहरा। गर्मी में पानी की बचत और बरसात में जल निकास के लिए 30 सेमी ऊँची मेड़ों पर बोएँ।",
+  irr:[[null,null,"पौधे निकल आने पर हल्की सिंचाई; अगली दो सिंचाई 5-7 दिन के अंतर पर"]],
+  irrNote:"हल्की मिट्टी में सर्दियों में 10-12 दिन और गर्मियों में 5-7 दिन के अंतर पर; भारी मिट्टी में सर्दियों में 20-25 दिन और गर्मियों में 10-15 दिन के अंतर पर सिंचाई करें। जल निकास अच्छा रखें।",
+  ev:[[55,60,"पहली कटाई"]],
+  evNote:"अगली कटाइयाँ 30 से 35 दिन के अंतर पर, जमीन से 5 सेमी ऊँचाई पर करें।"}
+};
+
+ZD["3A"]["बरसीम"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश में बरसीम के लिए कोई खरपतवारनाशी नहीं दिया गया है। कासनी के बीज अलग करने के लिए बीज को 5% नमक के घोल में डुबोएँ और नीचे बैठे स्वस्थ बीज धोकर बोएँ।", rows:[], notes:[]},
+ fert:{src:Z3A_SRC, fym:"15-20 टन गोबर की खाद प्रति हेक्टेयर, खेत तैयार करते समय", conds:[
+   {label:"सामान्य", N:25,P:80,K:0, splits:[["बुवाई से पहले",1]]}],
+  extras:[], notes:["राज्य की सिफारिश की मात्रा 20-30 किलो नत्रजन और 80 किलो फॉस्फोरस प्रति हेक्टेयर है; यहाँ नत्रजन 25 किलो ली गई है।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"अर्धकुंडलक और चने की लट", rows:[zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml")], note:"आक्रमण अधिक होने पर ही छिड़कें और कटाई में पर्याप्त अंतर रखें।"},
+   {t:"कीट", name:"चेपा और थ्रिप्स", rows:[zs("राज्य की सिफारिश में मैलाथियान 50% EC सवा लीटर प्रति हेक्टेयर लिखी है। चारे की फसल पर कीटनाशी से बचें; छिड़कना पड़े तो कटाई और चराई में पर्याप्त अंतर रखें।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["बुवाई","अक्टूबर के पहले सप्ताह से अक्टूबर के अंत तक"]],
+  seed:[["सामान्य",25,30],["जल्दी या देर से बुवाई",35,35]],
+  seedNote:"पहली बार बरसीम बोएँ तो बीज को राइजोबियम कल्चर से उपचारित करें (तीन पैकेट, 250-300 ग्राम गुड़ के घोल में)। कल्चर न मिले तो पुराने बरसीम वाले खेत की 4 क्विंटल मिट्टी बिखेरें।",
+  space:"समतल क्यारियों में पानी भरकर, 1-1.5 सेमी पानी रहने पर बीज छिड़कें; या सूखी क्यारी में छिड़ककर रेक चलाएँ और 5-7 सेमी पानी भरें।",
+  irr:[[4,5,"बुवाई के बाद 4-5 दिन के अंतर पर 2-3 सिंचाई"]],
+  irrNote:"इसके बाद सर्दी में 10 दिन के अंतर पर सिंचाई करें।",
+  ev:[[50,55,"पहली कटाई"]],
+  evNote:"बाकी कटाइयाँ मध्य मार्च तक 30-35 दिन और उसके बाद 25-30 दिन के अंतर पर। पहली कटाई 50 दिन से पहले न करें।"}
+};
+
+ZD["3A"]["जई (चारा)"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश में जई के लिए कोई खरपतवारनाशी नहीं दिया गया है। बुवाई के 25 से 30 दिन बाद एक निराई-गुड़ाई करें।", rows:[], notes:[]},
+ fert:{src:Z3A_SRC, fym:"15-20 टन सड़ी गोबर की खाद प्रति हेक्टेयर, बुवाई से तीन-चार सप्ताह पहले", conds:[
+   {label:"सामान्य", N:80,P:35,K:0, splits:[[B,0.5],["पहली सिंचाई पर",0.25],["पहली कटाई के बाद",0.25]]}],
+  extras:[], notes:["राज्य की सिफारिश में फॉस्फोरस 30-40 किलो लिखा है; यहाँ 35 किलो लिया गया है। नत्रजन के बँटवारे का क्रम राज्य की सिफारिश में साफ नहीं पढ़ा जा सका; यहाँ आधी बुवाई पर और बाकी दो भागों में दिखाई गई है।","बीज को एजोटोबैक्टर जीवाणु खाद से उपचारित करके बोएँ।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"रोग", name:"बीज जनित रोग", rows:[zs("बीज उपचार: मैन्कोजेब 2.5 ग्राम या थाइरम 3 ग्राम प्रति किलो बीज।")]},
+   {t:"कीट", name:"दीमक", rows:[zs("बीज उपचार: 450 मिली क्लोरपायरीफॉस 20% EC को जरूरत भर पानी में घोलकर 100 किलो बीज पर छिड़कें और छाया में सुखाकर बोएँ।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["बुवाई","मध्य अक्टूबर से मध्य नवंबर; मध्य दिसंबर तक भी बोई जा सकती है"]],
+  seed:[["अकेली फसल",80,100]],
+  space:"कतार से कतार 20 से 25 सेमी, बीज 5-7 सेमी गहरा। बुवाई से 5-7 दिन पहले पलेवा करें।",
+  irr:[[21,21,"पहली सिंचाई (लगभग तीन सप्ताह बाद)"]],
+  irrNote:"बाद की सिंचाई मिट्टी और मौसम के अनुसार करें।",
+  ev:[[25,30,"निराई-गुड़ाई"],[60,70,"पहली कटाई"]],
+  evNote:"बहु कटाई किस्में अक्टूबर में बोएँ और पहली कटाई 60-65 दिन बाद जमीन से 7-8 सेमी ऊपर से करें; दूसरी कटाई फूल आने पर।"}
+};
+
+ZD["3A"]["जीरा"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश। दो निराई-गुड़ाई करें: पहली 30-35 दिन और दूसरी 55-60 दिन बाद; पहली के समय पौधों की दूरी 5 सेमी कर दें। जहाँ निराई का प्रबंध न हो सके, वहाँ नीचे की कोई एक दवा लें।",
+  rows:[
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के 1-2 दिन में, खरपतवार उगने से पहले",3300,"ml"),
+   zh("ऑक्साडायर्जिल 6% EC","Oxadiargyl 6% EC","बुवाई के बाद 20 दिन के भीतर, अंकुरण के तुरंत बाद",830,"ml")],
+  notes:["राज्य की सिफारिश में पेंडीमेथालिन 1 किलो और ऑक्साडायर्जिल 50 ग्राम सक्रिय तत्व (833 मिली) प्रति हेक्टेयर लिखा है। पेंडीमेथालिन लगभग 750 लीटर और ऑक्साडायर्जिल 600-700 लीटर पानी में घोलें।","राज्य की सिफारिश में लिखी फ्लूक्लोरेलिन अब बाजार में नहीं मिलती, इसलिए वह यहाँ नहीं दिखाई गई।"]},
+ fert:{src:Z3A_SRC, fym:"", conds:[
+   {label:"सामान्य", N:30,P:20,K:0, splits:[[B,0],["बुवाई के 30-35 दिन बाद",0.5],["बुवाई के 60 दिन बाद, सिंचाई के साथ",0.5]]}],
+  extras:[],
+  notes:["फॉस्फोरस बुवाई के समय दें; नत्रजन दो बराबर भागों में खड़ी फसल में दें।","सूक्ष्म तत्वों की कमी वाली भूमि में बुवाई के समय प्रति हेक्टेयर 25 किलो आयरन सल्फेट, 15 किलो जिंक सल्फेट, 35 किलो मैंगनीज सल्फेट और 10 किलो बोरेक्स दें।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"मोयला (चेपा)", rows:[
+     zr("थायमिथोक्जाम 25% WG (पहला छिड़काव)",E.thx,100,"g"),
+     zr("क्लोथियानिडिन 50% WDG (10 दिन बाद दूसरा)","Clothianidin 50% WDG",40,"g"),
+     dimPL(1,ST), Z_MAL], note:"जरूरत हो तो 10 से 15 दिन बाद दोहराएँ। बादल हों तो बचाव के लिए डाइमिथोएट छिड़कें।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[
+     sDust(20,L), {n:"घुलनशील गंधक 80% WG", en:"Sulphur 80% WG", ha:2000, u:"g", tag:L},
+     zpl("हेक्साकोनाजोल 5% SC","Hexaconazole 5% SC",1,"ml")],
+    note:"राज्य की सिफारिश में गंधक चूर्ण 25 किलो और घुलनशील गंधक ढाई किलो लिखी है; यहाँ लेबल की मात्रा दी गई है। हेक्साकोनाजोल का दूसरा छिड़काव 15 दिन बाद करें। डाइनोकेप प्रतिबंधित है।"},
+   {t:"रोग", name:"झुलसा (ब्लाइट)", rows:[
+     {n:"डाइफेनोकोनाजोल 25% EC", en:"Difenoconazole 25% EC", pl:0.5, u:"ml", tag:L, phi:15},
+     zpl("थायोफेनेट मिथाइल 70% WP","Thiophanate-methyl 70% WP",2,"g"),
+     zpl("प्रोपीकोनाजोल 25% EC",E.prop,1,"ml")],
+    note:"पहला छिड़काव बुवाई के 30-35 दिन बाद करें और 15 दिन के अंतर पर दोहराएँ।"},
+   {t:"रोग", name:"उखटा (विल्ट)", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 2 ग्राम या ट्राइकोडर्मा 4-6 ग्राम प्रति किलो बीज।"),
+     zs("भूमि उपचार: 2.5 किलो ट्राइकोडर्मा विरिडी को 100 किलो गोबर की खाद में मिलाकर प्रति हेक्टेयर दें; बुवाई से पहले नीम की खली 150 किलो प्रति हेक्टेयर।"),
+     zs("गर्मी में गहरी जुताई करें और रोग वाले खेत में जीरा न बोएँ।")]},
+   {t:"रोग", name:"छिड़काव का क्रम (चेपा और रोग साथ)", rows:[
+     zs("पहला: बुवाई के 30-35 दिन बाद डाइफेनोकोनाजोल 25% EC 0.5 मिली प्रति लीटर।"),
+     zs("दूसरा: 45-50 दिन बाद फफूँदनाशी के साथ डाइमिथोएट 30% EC 1 मिली प्रति लीटर।"),
+     zs("तीसरा: दूसरे के 10-15 दिन बाद वही छिड़काव। जरूरत हो तो इसके 10-15 दिन बाद गंधक चूर्ण का भुरकाव।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["बुवाई","15 से 30 नवंबर"]],
+  seed:[["",12,15]],
+  space:"कतार से कतार 22.5 से 25 सेमी, पौधे से पौधे 5 सेमी, बीज 2-3 सेमी गहरा।",
+  irr:[[0,0,"बुवाई के तुरंत बाद हल्की सिंचाई"],[7,7,"दूसरी सिंचाई: बीज फूलने लगे तब"]],
+  irrNote:"अंकुरण पूरा न हुआ हो या पपड़ी जम गई हो तो एक हल्की सिंचाई और दें। इसके बाद 15 से 25 दिन के अंतर पर 5 सिंचाई काफी हैं। दाने बनते समय आखिरी सिंचाई गहरी करें; पकती फसल में सिंचाई न करें।",
+  ev:[[30,35,"पहली निराई-गुड़ाई और छँटाई"],[55,60,"दूसरी निराई-गुड़ाई"]]}
+};
+
+ZD["3A"]["मेथी"]={
+ herb:{intro:"जयपुर खण्ड की सिफारिश में मेथी के लिए किसी खरपतवारनाशी का नाम नहीं दिया गया है। बुवाई के 30 दिन बाद निराई-गुड़ाई और छँटाई करें; जरूरत हो तो 50 दिन बाद दूसरी।", rows:[], notes:[]},
+ fert:{src:Z3A_SRC, fym:"10 से 15 टन सड़ी गोबर की खाद प्रति हेक्टेयर", conds:[
+   {label:"सामान्य", N:40,P:0,K:0, splits:[[B,1]]}],
+  extras:[], notes:["फॉस्फोरस के लिए राज्य की सिफारिश में वर्मीकम्पोस्ट किया हुआ हाई ग्रेड रॉक फॉस्फेट 2.5 टन प्रति हेक्टेयर, बुवाई से पहले ऊरकर देने को लिखा है।","बुवाई से पहले 5 किलो जस्ता और 10 किलो गंधक चूर्ण प्रति हेक्टेयर दें।"]},
+ pest:{src:Z3A_PSRC, list:[
+   {t:"कीट", name:"भूमिगत कीट", rows:[qDust(25,ST)], note:"जुताई के समय भूमि में मिलाएँ।"},
+   {t:"कीट", name:"मोयला (चेपा)", rows:[dimPL(1,ST), Z_MAL], note:"जरूरत हो तो 10-15 दिन बाद दोहराएँ। हरी पत्ती के लिए काटी जाने वाली मेथी पर ये दवाएँ न छिड़कें।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(25,ST)], note:"राज्य की सिफारिश की मात्रा 20 से 25 किलो प्रति हेक्टेयर है; जरूरत हो तो 10-15 दिन बाद दोहराएँ। डाइनोकेप (कैराथेन) प्रतिबंधित है।"},
+   {t:"रोग", name:"तुलासिता", rows:[zpl("मैन्कोजेब 75% WP",E.mz,2,"g")], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"जड़ गलन", rows:[zs("बीज उपचार: ट्राइकोडर्मा 4 से 6 ग्राम प्रति किलो बीज; या कार्बेन्डाजिम और मैन्कोजेब (1:5) का मिश्रण 2 ग्राम प्रति किलो बीज।")]}]},
+ sow:{src:Z3A_SRC,
+  time:[["बुवाई","अक्टूबर के आखिरी सप्ताह से नवंबर के पहले सप्ताह तक"]],
+  seed:[["",20,25]],
+  space:"कतार से कतार 30 सेमी, बीज 5 सेमी गहरा।",
+  irr:[[0,0,"बुवाई के बाद हल्की सिंचाई"]],
+  irrNote:"इसके बाद जरूरत के अनुसार 15 से 20 दिन के अंतर पर सिंचाई करें।",
+  ev:[[30,30,"निराई-गुड़ाई और पौधों की छँटाई"],[50,50,"दूसरी निराई-गुड़ाई (जरूरत हो तो)"]]}
+};
+
+/* ---------- उदयपुर खण्ड (जोन 4-बी) ---------- */
+const Z4B_SRC="स्रोत: कृषि विभाग राजस्थान, रबी की प्रमुख फसलें: उन्नत कृषि विधियाँ, उदयपुर खण्ड (जोन 4-बी), 2023-24";
+const Z4B_PSRC=Z4B_SRC+"; लेबल मात्रा: CIB&RC (30.09.2025 तक)";
+const Z4B_W1="बौनी किस्मों में बुवाई के 30-35 दिन बाद; अन्य किस्मों में 40-45 दिन बाद";
+const Z_T3=[[B,1/3],["पहली सिंचाई पर",1/3],["दूसरी सिंचाई पर",1/3]];
+ZD["4B"]={};
+
+ZD["4B"]["गेहूँ"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश। पहली सिंचाई के 10-12 दिन के भीतर कम से कम एक निराई-गुड़ाई जरूर करें और बाद में भी खरपतवार निकालते रहें।",
+  rows:[
+   {group:"चौड़ी पत्ती वाले खरपतवार"},
+   zh("2,4-D एथिल एस्टर 38% EC","2,4-D Ethyl Ester 38% EC",Z4B_W1,1300,"ml","लेबल"),
+   zh("2,4-D अमाइन साल्ट 58% SL","2,4-D Amine Salt 58% SL",Z4B_W1,1000,"ml"),
+   {group:"संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"},
+   zh("सल्फोसल्फ्यूरॉन 75% WG","Sulfosulfuron 75% WG","बुवाई के 30-35 दिन बाद",33,"g","लेबल"),
+   zh("आइसोप्रोट्यूरॉन 75% WP","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1000,"g"),
+   {group:"संकरी व चौड़ी पत्ती दोनों एक साथ"},
+   zh("सल्फोसल्फ्यूरॉन 75% + मेटसल्फ्यूरॉन 5% WG","Sulfosulfuron 75% + Metsulfuron methyl 5% WG","बुवाई के 30-35 दिन बाद",40,"g","लेबल"),
+   zh("क्लोडिनाफॉप 15% + मेटसल्फ्यूरॉन 1% WP","Clodinafop 15% + Metsulfuron 1% WP","बुवाई के 30-35 दिन बाद",400,"g","लेबल"),
+   zh("कारफेन्ट्राजोन 20% + सल्फोसल्फ्यूरॉन 25% WG","Carfentrazone ethyl 20% + Sulfosulfuron 25% WG","बुवाई के 30-35 दिन बाद",100,"g","लेबल")],
+  notes:["2,4-D के लिए 500-700 लीटर और बाकी दवाओं के लिए 400-500 लीटर पानी प्रति हेक्टेयर लें।","राज्य की सिफारिश में सल्फोसल्फ्यूरॉन + मेटसल्फ्यूरॉन 33 ग्राम और कारफेन्ट्राजोन + सल्फोसल्फ्यूरॉन 45 ग्राम प्रति हेक्टेयर लिखा है; यहाँ इन दोनों की लेबल मात्रा (40 ग्राम और 100 ग्राम) दी गई है।","राज्य की सिफारिश में लिखी मेटोक्सूरॉन और मेथाबेंजथायजूरॉन की लेबल पुष्टि नहीं हो सकी, इसलिए वे यहाँ नहीं दिखाई गईं।"]},
+ fert:{src:Z4B_SRC, fym:"", conds:[
+   {label:"सिंचित, कम मात्रा", N:80,P:30,K:30, splits:Z_T3},
+   {label:"सिंचित, अधिक मात्रा", N:120,P:40,K:30, splits:Z_T3}],
+  extras:[["बुवाई के समय जिंक सल्फेट",25,"kg"]],
+  notes:["राज्य की सिफारिश में सिंचित गेहूँ के लिए 80-120 किलो नत्रजन, 30-40 किलो फॉस्फोरस और 30 किलो पोटाश लिखा है; मिट्टी की उर्वरता के अनुसार चुनें।","फॉस्फोरस, पोटाश और जिंक के साथ नत्रजन की एक तिहाई मात्रा बुवाई के समय दें; बाकी नत्रजन दो बराबर भागों में पहली और दूसरी सिंचाई पर।","खड़ी फसल में जस्ते की कमी दिखे तो 5 किलो जिंक सल्फेट और 2.5 किलो चूना 1000 लीटर पानी में घोलकर प्रति हेक्टेयर छिड़कें।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"दीमक", rows:[
+     zs("बीज उपचार: 450 मिली क्लोरपायरीफॉस 20% EC को जरूरत भर पानी में घोलकर 100 किलो बीज पर छिड़कें, छाया में सुखाएँ और दो घंटे के भीतर बोएँ।"),
+     zs("जैविक उपाय: बुवाई के समय 5 किलो मेटाराइजियम प्रति हेक्टेयर खेत में डालें और बीज को 10 ग्राम मेटाराइजियम प्रति किलो से उपचारित करें।"),
+     Z_CPF4], note:Z_CPFN},
+   {t:"कीट", name:"तना मक्खी (शूट फ्लाई)", rows:[zs("बचाव: बुवाई मध्य नवंबर से मध्य दिसंबर के बीच करें। राज्य की सिफारिश में लिखी मोनोक्रोटोफॉस की बिक्री बंद है।")]},
+   {t:"कीट", name:"लाल मकड़ी, मोयला और तेला", sym:"मकड़ी का प्रकोप मध्य दिसंबर से शुरू होता है।", rows:[
+     zr("मिथाइल डिमेटान (ऑक्सीडेमेटोन मिथाइल) 25% EC",E.odm,1000,"ml"), zr("डाइमिथोएट 30% EC",E.dim,1000,"ml")], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+   {t:"कीट", name:"फ्ली बीटल, फड़का और फील्ड क्रिकेट", rows:[qDust(25,ST)], note:"भुरकाव सुबह या शाम करें। सैन्य कीट और लट के लिए राज्य की सिफारिश में लिखी कार्बेरिल प्रतिबंधित है।"},
+   Z_RAT,
+   {t:"रोग", name:"झुलसा और पत्ती धब्बा", rows:[{n:"मैन्कोजेब 75% WP", en:E.mz, ha:2000, u:"g", tag:L}], note:"जनवरी के पहले सप्ताह से 15 दिन के अंतर पर छिड़काव करें।"},
+   {t:"रोग", name:"रोली (रतुआ)", rows:[zs("रोली रोधी किस्में बोएँ।"), sDust(25,ST), {n:"मैन्कोजेब 75% WP", en:E.mz, ha:2000, u:"g", tag:L}], note:"गंधक का भुरकाव 15 दिन के अंतर पर 2-3 बार, सुबह या शाम।"},
+   {t:"रोग", name:"काला धब्बा और ग्लूम ब्लॉच", rows:[zpl("प्रोपीकोनाजोल 25% EC",E.prop,1,"ml")], note:"बाली बनने की अवस्था में छिड़कें।"},
+   {t:"रोग", name:"बीज जनित रोग", rows:[zs("बीज उपचार: थाइरम 2 ग्राम या मैन्कोजेब 2.5 ग्राम प्रति किलो बीज।")]},
+   {t:"रोग", name:"ईयर कोकल और टुण्डू", rows:[zs("रोगी बीज को 20% नमक के घोल में डुबोएँ, नीचे बैठा स्वस्थ बीज साफ पानी से धोकर छाया में सुखाएँ और बोएँ। रोग वाले खेत में कुछ साल गेहूँ न बोएँ।")]}]},
+ sow:{src:Z4B_SRC,
+  time:[["सामान्य बुवाई","नवंबर के दूसरे सप्ताह से अंतिम सप्ताह तक"],["देर से बुवाई (सिंचित)","दिसंबर के तीसरे सप्ताह तक"],["बांसवाड़ा जिला","सामान्य बुवाई नवंबर के तीसरे-चौथे सप्ताह में; दिसंबर के दूसरे सप्ताह तक बोया जा सकता है (लगभग 10% कम उपज)"]],
+  seed:[["संभाग के अधिकतर क्षेत्र",150,150],["बांसवाड़ा जिला (फुटान कम होता है)",175,175]],
+  space:"सीड ड्रिल से कतारों में बोएँ। राज्य की सिफारिश में कतार की दूरी अलग से नहीं लिखी है।",
+  treat:["लवणीय मिट्टी या खारे पानी वाले क्षेत्र में बीज को 3% सोडियम सल्फेट के घोल में भिगोकर, धोकर बोएँ।","एजोटोबैक्टर और PSB कल्चर से बीज उपचार करने पर नत्रजन और फॉस्फोरस की बचत होती है।"],
+  irr:[[20,25,"पहली सिंचाई: शीर्ष जड़ जमते समय"],[45,50,"दूसरी सिंचाई: फुटान के समय"],[65,70,"तीसरी सिंचाई: गाँठ बनते समय"],[85,90,"चौथी सिंचाई: बालियाँ आते समय"],[100,110,"पाँचवीं सिंचाई: दूधिया अवस्था पर"],[115,120,"छठी सिंचाई: दाना पकते समय"]],
+  ev:[[30,37,"पहली सिंचाई के 10-12 दिन के भीतर निराई-गुड़ाई"]]}
+};
+
+ZD["4B"]["जौ"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश। पहली सिंचाई के 10-12 दिन के भीतर कम से कम एक निराई-गुड़ाई जरूर करें।",
+  rows:[
+   {group:"चौड़ी पत्ती वाले खरपतवार"},
+   zh("2,4-D एथिल एस्टर 38% EC","2,4-D Ethyl Ester 38% EC",Z1A_W1,1300,"ml"),
+   zh("2,4-D अमाइन साल्ट 58% SL","2,4-D Amine Salt 58% SL",Z1A_W1,1290,"ml"),
+   {group:"संकरी पत्ती वाले खरपतवार (गुल्ली डंडा, जंगली जई)"},
+   zh("आइसोप्रोट्यूरॉन 75% WP","Isoproturon 75% WP","बुवाई के 30-35 दिन बाद",1000,"g")],
+  notes:[Z_AI,"राज्य की सिफारिश में लिखी मेटोक्सूरॉन और मेथाबेंजथायजूरॉन की लेबल पुष्टि नहीं हो सकी, इसलिए वे यहाँ नहीं दिखाई गईं।"]},
+ fert:{src:Z4B_SRC, fym:"", conds:[
+   {label:"सिंचित, सामान्य स्तर", N:40,P:20,K:0, splits:[[B,0.5],["पहली सिंचाई के बाद",0.5]]},
+   {label:"सिंचित, उच्च स्तर", N:60,P:30,K:0, splits:[[B,0.5],["पहली सिंचाई के बाद",0.5]]},
+   {label:"असिंचित", N:40,P:20,K:0, splits:[[B,1]]}],
+  extras:[], notes:["सिंचित फसल में आधी नत्रजन और पूरा फॉस्फोरस बुवाई के समय कतारों में ऊरकर दें; बाकी नत्रजन निराई-गुड़ाई और पहली सिंचाई के बाद दें।","असिंचित फसल में पूरा उर्वरक बुवाई के साथ ऊरकर दें।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"भूमिगत कीट और दीमक", rows:[
+     zs("बीज उपचार: केवल दीमक हो तो 450 मिली क्लोरपायरीफॉस 20% EC को जरूरत भर पानी में घोलकर 100 किलो बीज पर छिड़कें और छाया में सुखाकर बोएँ।"),
+     qDust(25,ST), Z_CPF4], note:"चूर्ण आखिरी जुताई से पहले मिट्टी में मिलाएँ। "+Z_CPFN},
+   {t:"कीट", name:"फ्ली बीटल, फड़का और फील्ड क्रिकेट", rows:[qDust(25,ST)], note:"भुरकाव सुबह या शाम करें।"},
+   {t:"कीट", name:"मकड़ी, मोयला और तेला", rows:[zr("डाइमिथोएट 30% EC",E.dim,1000,"ml"), zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml")], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"आवृत कण्डवा और पत्तीधारी रोग", rows:[zs("बीज उपचार: मैन्कोजेब 2.5 ग्राम या थाइरम 3 ग्राम प्रति किलो बीज।")]},
+   {t:"रोग", name:"रोली और पत्ती रोग", rows:[zr("मैन्कोजेब 75% WP",E.mz,2000,"g")]}]},
+ sow:{src:Z4B_SRC,
+  time:[["बुवाई","राज्य की सिफारिश में जौ की बुवाई का समय अलग से नहीं लिखा है; अपने कृषि पर्यवेक्षक से पूछें"]],
+  seed:[["",125,130]],
+  space:"सीड ड्रिल से कतारों में बोएँ।",
+  irr:[[25,30,"पहली सिंचाई"]],
+  irrNote:"हल्की मिट्टी में 4-5 और भारी मिट्टी में 2-3 सिंचाई लगती हैं। बालियाँ आने और दूधिया अवस्था में पानी की कमी न होने दें।",
+  ev:[[35,42,"पहली सिंचाई के 10-12 दिन के भीतर निराई-गुड़ाई"]]}
+};
+
+ZD["4B"]["चना"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश। पहली निराई-गुड़ाई बुवाई के 25-35 दिन पर करें; जरूरत हो तो दूसरी उसके 20 दिन बाद।",
+  rows:[
+   {group:"बुवाई के तुरंत बाद (0-3 दिन के भीतर)"},
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के तुरंत बाद, 0-3 दिन के भीतर",3300,"ml"),
+   zh("पेंडीमेथालिन 38.7% CS","Pendimethalin 38.7% CS","बुवाई के तुरंत बाद, 0-3 दिन के भीतर",1800,"ml"),
+   zh("पेंडीमेथालिन 30% + इमेजेथापायर 2% EC","Pendimethalin 30% + Imazethapyr 2% EC","बुवाई के तुरंत बाद, 0-3 दिन के भीतर",2500,"ml"),
+   {group:"खड़ी फसल में, प्याजी के लिए"},
+   zh("टोप्रामेजोन 33.6% SC","Topramezone 33.6% SC","बुवाई के 32-35 दिन बाद, सिंचाई के बाद",60,"ml")],
+  notes:["पहली तीन दवाओं में से कोई एक लें; 500 लीटर पानी प्रति हेक्टेयर में घोलें।","टोप्रामेजोन के लिए राज्य की सिफारिश में 60 ग्राम प्रति हेक्टेयर लिखा है; यहाँ इसे दवा की मात्रा (60 मिली) माना गया है।","राज्य की सिफारिश में लिखी फ्लूक्लोरेलिन अब बाजार में नहीं मिलती।"]},
+ fert:{src:Z4B_SRC, fym:"", conds:[
+   {label:"सिंचित या अच्छी नमी", N:20,P:40,K:0, splits:[[B,1]]},
+   {label:"असिंचित", N:10,P:25,K:0, splits:[[B,1]]}],
+  extras:[], notes:["मिट्टी जाँच हुई हो तो उसी की सिफारिश मानें।","सिंचित क्षेत्र में PSB कल्चर से बीज उपचार करने पर फॉस्फोरस 20 किलो प्रति हेक्टेयर ही देना काफी है।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"कटवर्म, दीमक और वायर वर्म", rows:[
+     zs("बीज उपचार: दीमक के लिए 100 किलो बीज में 800 मिली क्लोरपायरीफॉस 20% EC; वायर वर्म वाले क्षेत्र में क्यूनॉलफॉस 25% EC 10 मिली प्रति किलो बीज।"),
+     qDust(25,ST)], note:"चूर्ण आखिरी जुताई के समय मिलाएँ; भूमि उपचार न हो पाए तो कटवर्म दिखते ही शाम को भुरकें।"},
+   {t:"कीट", name:"फली छेदक", rows:[
+     zr("इमामेक्टिन बेन्जोएट 5% SG","Emamectin benzoate 5% SG",220,"g",L,14),
+     zr("क्लोरएन्ट्रानिलिप्रोल 18.5% SC","Chlorantraniliprole 18.5% SC",125,"ml",L,11),
+     zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml",L),
+     zs("जैविक उपाय: निम्बोली या नीम की पत्ती के रस का 10% घोल फूल लगने और फली बनते समय छिड़कें।")],
+    note:"दवा 500 लीटर पानी प्रति हेक्टेयर में घोलकर छिड़कें।"},
+   {t:"रोग", name:"झुलसा", rows:[
+     zpl("मैन्कोजेब 75% WP",E.mz,2,"g"),
+     zpl("कॉपर ऑक्सीक्लोराइड 50% WP","Copper oxychloride 50% WP",3,"g"),
+     wsPL(2,ST)], note:"लक्षण दिखते ही छिड़कें।"},
+   {t:"रोग", name:"जड़ गलन और उखटा", rows:[
+     zs("बीज उपचार: ट्राइकोडर्मा 8 ग्राम या कार्बेन्डाजिम 2.5 ग्राम प्रति किलो बीज (उखटा); कार्बेन्डाजिम 2 ग्राम और ट्राइकोडर्मा 6 ग्राम का मिश्रण (जड़ गलन)।"),
+     zs("भूमि उपचार: ट्राइकोडर्मा को 200 किलो सड़ी गोबर की खाद में मिलाकर, या 500 किलो नीम की खली प्रति हेक्टेयर बुवाई से पहले दें।"),
+     zs("उखटा अधिक लगता हो तो बुवाई गहरी और देर से करें। जल्दी लग जाए तो बुवाई के 20-25 दिन बाद हल्की सिंचाई करें।")]},
+   {t:"रोग", name:"पाला", rows:[zs("दिसंबर-जनवरी में पाले की संभावना हो तो 0.1% गंधक के तेजाब (1000 लीटर पानी में 1 लीटर) का छिड़काव करें और 10 दिन के अंतर पर दोहराएँ।")]}]},
+ sow:{src:Z4B_SRC,
+  time:[["असिंचित","अक्टूबर के पहले सप्ताह तक"],["सिंचित","20 अक्टूबर तक"]],
+  seed:[["",70,80]],
+  space:"कतार से कतार 30 सेमी। सिंचित खेत में बीज 5-7 सेमी और बारानी में नमी के अनुसार 7-10 सेमी गहरा।",
+  irr:[[40,45,"पहली सिंचाई: फूल आने से पहले"]],
+  irrNote:"एक ही सिंचाई मिले तो 60 दिन बाद दें।",
+  ev:[[25,35,"पहली निराई-गुड़ाई"]]}
+};
+
+(function(){
+ const nm="सरसों / राई", base=CROPS.find(c=>c.name===nm);
+ const lab=base.rows.filter(r=>!r.group && r.tag==="लेबल");
+ ZD["4B"][nm]={
+  herb:{intro:"उदयपुर खण्ड की सिफारिश में सरसों के लिए कोई खरपतवारनाशी नहीं दिया गया है। बुवाई के 20-25 दिन बाद निराई और छँटाई करके पौधों के बीच 8-10 सेमी की दूरी करें।", rows:[], notes:["आग्या (ओरोबंकी) के पौधे बीज बनने से पहले उखाड़कर नष्ट करें।"]},
+  fert:{src:Z4B_SRC, fym:"सिंचित फसल में 8-10 टन और असिंचित में 4-5 टन सड़ी गोबर की खाद प्रति हेक्टेयर", conds:[
+    {label:"सिंचित", N:60,P:40,K:0, splits:[[B,0.5],["पहली सिंचाई के साथ",0.5]]}],
+   extras:[["गंधक के लिए जिप्सम",250,"kg"]],
+   notes:["राज्य की सिफारिश में फॉस्फोरस 30 से 40 किलो लिखा है; यहाँ 40 किलो लिया गया है। जिप्सम की जगह 40 किलो गंधक चूर्ण भी दे सकते हैं।"]},
+  pest:{src:Z4B_PSRC, list:[
+    Z_SOIL,
+    {t:"कीट", name:"पेन्टेड बग, आरा मक्खी और मोयला", sym:"बचाव के लिए बुवाई अक्टूबर के दूसरे पखवाड़े में करें।", rows:[
+      zs("बीज उपचार: इमिडाक्लोप्रिड 70% WS 7 ग्राम प्रति किलो बीज (राज्य की सिफारिश में 7 से 7.5 ग्राम)।",L),
+      zr("डाइमिथोएट 30% EC",E.dim,660,"ml",L),
+      zr("क्लोरपायरीफॉस 20% EC",E.cpf,600,"ml"),
+      zr("फ्लोनिकामिड 50% WG","Flonicamid 50% WG",100,"g"),
+      zr("क्यूनॉलफॉस 25% EC",E.q25,1200,"ml",L),
+      zs("जैविक उपाय: मोयला दिखते ही क्राइसोपरला 50,000 प्रति हेक्टेयर, 10 दिन के अंतर पर दो बार छोड़ें।")],
+     note:"जरूरत हो तो 20 दिन के अंतर पर दोहराएँ। राज्य की सिफारिश में लिखी मिथाइल पैराथियॉन और कार्बेरिल प्रतिबंधित हैं और मैलाथियान की सरसों में लेबल पुष्टि नहीं हो सकी, इसलिए वे नहीं दी गईं।"},
+    {t:"कीट", name:"हीरक तितली", rows:[zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml")]},
+    {t:"रोग", name:"सफेद रोली, तुलासिता और झुलसा", rows:[zr("मैन्कोजेब 75% WP",E.mz,2000,"g")], note:"45 और 60 दिन की फसल पर दो छिड़काव करें (राज्य की सिफारिश की मात्रा दो से ढाई किलो प्रति हेक्टेयर)।"},
+    {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(20,ST), zr("घुलनशील गंधक 80%",E.sw,2500,"g")], note:"राज्य की सिफारिश में लिखी केराथेन (डाइनोकेप) प्रतिबंधित है।"},
+    {t:"रोग", name:"पाला", rows:[zs("फूल आने से पहले 0.1% गंधक के तेजाब के घोल का छिड़काव करें।")]}]},
+  sow:{src:Z4B_SRC,
+   time:[["बारानी","15 सितंबर से 15 अक्टूबर"],["सिंचित","अक्टूबर के अंत तक"]],
+   seed:[["सिंचित",2.5,2.5],["शुष्क क्षेत्र",4,5]],
+   space:"कतारों में बोएँ; छँटाई के बाद पौधों के बीच 8-10 सेमी की दूरी रखें।",
+   irr:[[35,40,"पहली सिंचाई: फूल आने से पहले"],[70,80,"दूसरी सिंचाई (जरूरत के अनुसार)"]],
+   ev:[[20,25,"निराई और छँटाई"]]}
+ };
+})();
+
+ZD["4B"]["तारामीरा"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश में तारामीरा के लिए कोई खरपतवारनाशी नहीं दिया गया है। बुवाई के 20-25 दिन बाद निराई-गुड़ाई करें।", rows:[], notes:[]},
+ fert:{src:Z4B_SRC, fym:"", conds:[{label:"सामान्य", N:30,P:15,K:0, splits:[[B,1]]}], extras:[], notes:[]},
+ pest:{src:Z4B_PSRC, list:[
+   Z_SOIL,
+   {t:"कीट", name:"मोयला (चेपा)", rows:[zr("डाइमिथोएट 30% EC",E.dim,875,"ml"), zr("क्लोरपायरीफॉस 20% EC",E.cpf,600,"ml")], note:"राज्य की सिफारिश में लिखी मिथाइल पैराथियॉन, कार्बेरिल और फार्मोथियान अब बिक्री में नहीं हैं; मैलाथियान भी, सरसों की तरह, यहाँ नहीं दी गई।"},
+   {t:"रोग", name:"सफेद रोली, झुलसा और तुलासिता", rows:[
+     zs("बीज उपचार: मैन्कोजेब 2.5 ग्राम प्रति किलो बीज।"),
+     zr("मैन्कोजेब 75% WP",E.mz,2000,"g"), zr("जाइनेब 75% WP",E.zb,2500,"g")], note:"लक्षण दिखते ही छिड़कें; प्रकोप अधिक हो तो 20 दिन बाद दोहराएँ।"}]},
+ sow:{src:Z4B_SRC,
+  time:[["बुवाई","15 सितंबर से 15 अक्टूबर (नमी के अनुसार)"]],
+  seed:[["",5,5]],
+  space:"कतारों में बोएँ।",
+  irr:[[40,50,"पहली सिंचाई: फूल आने से पहले"]],
+  ev:[[20,25,"निराई-गुड़ाई"]]}
+};
+
+ZD["4B"]["मटर (दाना)"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश में मटर के लिए कोई खरपतवारनाशी नहीं दिया गया है। बुवाई के लगभग एक माह बाद निराई-गुड़ाई जरूरी है; जरूरत हो तो दूसरी बार भी करें।", rows:[], notes:[]},
+ fert:{src:Z4B_SRC, fym:"", conds:[{label:"सामान्य", N:20,P:40,K:0, splits:[[B,1]]}], extras:[],
+  notes:["उर्वरक अंतिम जुताई से पहले डालकर तुरंत बुवाई करें।","बीज को राइजोबियम कल्चर से उपचारित करें (300 ग्राम गुड़ के ठंडे घोल में); जिस खेत में पिछले साल मटर ली गई हो, वहाँ जरूरत नहीं।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"शूट फ्लाई, लीफ माइनर और फली छेदक", sym:"शूट फ्लाई का प्रकोप बीज उगने के 15-20 दिन बाद शुरू होता है।", rows:[zr("क्यूनॉलफॉस 25% EC",E.q25,1000,"ml")], note:"फूल आने से पहले और फली लगने के बाद छिड़कें। राज्य की सिफारिश में लिखी मोनोक्रोटोफॉस की बिक्री बंद है।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(25,ST), zr("घुलनशील गंधक",E.sw,2500,"g")], note:"लक्षण दिखते ही छिड़कें या भुरकें; 10 दिन के अंतर पर दो-तीन बार। कैराथेन (डाइनोकेप) प्रतिबंधित है।"}]},
+ sow:{src:Z4B_SRC,
+  time:[["बुवाई","15 अक्टूबर से 15 नवंबर"]],
+  seed:[["",80,100]],
+  space:"कतार से कतार 30 सेमी, पौधे से पौधे 8-10 सेमी। नमी अधिक हो तो गहरी बुवाई न करें।",
+  irr:[[45,45,"पहली सिंचाई"],[null,null,"दूसरी सिंचाई: फली आने पर"]],
+  ev:[[30,30,"निराई-गुड़ाई"]]}
+};
+
+ZD["4B"]["मसूर"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश। मसूर में आमतौर पर निराई-गुड़ाई की जरूरत कम पड़ती है।",
+  rows:[
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के बाद, अंकुरण से पहले",3300,"ml"),
+   zh("पेंडीमेथालिन 30% + इमेजेथापायर 2% EC","Pendimethalin 30% + Imazethapyr 2% EC","बुवाई के बाद, अंकुरण से पहले",2300,"ml")],
+  notes:["दोनों में से कोई एक दवा लें; 500 लीटर पानी प्रति हेक्टेयर में घोलें।","राज्य की सिफारिश की मात्रा: पेंडीमेथालिन 1 किलो सक्रिय तत्व (3.3 लीटर); मिश्रित दवा 0.75 किलो सक्रिय तत्व (2.3 लीटर) प्रति हेक्टेयर।"]},
+ fert:{src:Z4B_SRC, fym:"", conds:[{label:"सामान्य", N:20,P:40,K:25, splits:[[B,1]]}],
+  extras:[["गंधक के लिए जिप्सम",125,"kg"],["जस्ते की कमी हो तो जिंक सल्फेट",25,"kg"]],
+  notes:["जिप्सम की जगह 20 किलो गंधक प्रति हेक्टेयर भी दे सकते हैं।","फली बनने के समय (बुवाई के लगभग 65 दिन बाद) थायोयूरिया 0.5 ग्राम प्रति लीटर का छिड़काव उपज बढ़ाता है।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"भूमिगत कीट", rows:[qDust(25,ST), zs("बीज उपचार: क्यूनॉलफॉस 25% EC 10 मिली प्रति किलो बीज।")], note:"चूर्ण अंतिम जुताई के समय खेत में मिलाएँ।"},
+   {t:"कीट", name:"फली छेदक और रस चूसक कीट", rows:[zs("राज्य की सिफारिश में केवल मोनोक्रोटोफॉस लिखी है, जिसकी बिक्री अब बंद है। दवा के लिए कृषि पर्यवेक्षक से पूछें।")]},
+   {t:"रोग", name:"कॉलर रॉट और बीज जनित रोग", rows:[zs("बीज उपचार: कार्बोक्सिन 37.5% + थाइरम 37.5% 2 ग्राम प्रति किलो बीज; फिर राइजोबियम कल्चर (300 ग्राम गुड़ के ठंडे घोल में)।")]}]},
+ sow:{src:Z4B_SRC,
+  time:[["बुवाई","मध्य अक्टूबर से मध्य नवंबर; दिसंबर तक भी बोई जा सकती है, पर उपज घटती है"]],
+  seed:[["",60,60]],
+  space:"कतार से कतार 30 सेमी, पौधों के बीच 15 सेमी।",
+  irr:[[45,60,"एक सिंचाई"]],
+  ev:[]}
+};
+
+ZD["4B"]["ईसबगोल"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश में ईसबगोल के लिए कोई खरपतवारनाशी नहीं दिया गया है। पहली निराई बुवाई के करीब 20 दिन बाद और दूसरी 40-50 दिन बाद करें।", rows:[], notes:[]},
+ fert:{src:Z4B_SRC, fym:"", conds:[{label:"सामान्य", N:30,P:25,K:0, splits:[[B,0.5],["बुवाई के 30 दिन बाद, सिंचाई के साथ",0.5]]}], extras:[],
+  notes:["फॉस्फोरस की पूरी और नत्रजन की आधी मात्रा बुवाई के समय 3 इंच गहरा ऊरकर दें।"]},
+ pest:{src:Z4B_PSRC, list:[
+   Z_SOIL,
+   {t:"कीट", name:"मोयला (चेपा)", rows:[zr("डाइमिथोएट 30% EC",E.dim,1000,"ml")]},
+   {t:"रोग", name:"छाछ्या", rows:[wsPL(2,ST)], note:"15 दिन के अंतर से 2-3 बार छिड़कें।"},
+   {t:"रोग", name:"तुलासिता", rows:[zpl("मैन्कोजेब 75% WP",E.mz,2,"g")], note:"50-60 दिन की फसल पर छिड़कें; जरूरत हो तो 15 दिन बाद दोहराएँ।"}]},
+ sow:{src:Z4B_SRC,
+  time:[["बुवाई","अक्टूबर के अंत से नवंबर के पहले पखवाड़े तक (गेहूँ और जौ से 10-15 दिन पहले)"]],
+  seed:[["छिटककर बुवाई",6,8]],
+  space:"बीज बहुत छोटा होता है; क्यारियों में छिटककर रैक चला दें।",
+  irr:[[0,0,"बुवाई के समय सिंचाई"],[8,8,"दूसरी सिंचाई"],[35,35,"तीसरी सिंचाई"],[65,65,"चौथी सिंचाई"]],
+  ev:[[20,20,"पहली निराई"],[40,50,"दूसरी निराई"]],
+  evNote:"फसल 115 से 130 दिन में पकती है; पूरी तरह पकने से 1-2 दिन पहले कटाई करें।"}
+};
+
+ZD["4B"]["अलसी"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश। खरपतवार अधिक हों तो बुवाई के 20-25 दिन बाद एक निराई-गुड़ाई करें।",
+  rows:[zh("पेंडीमेथालिन 30% + इमेजेथापायर 2% EC","Pendimethalin 30% + Imazethapyr 2% EC","बुवाई के बाद, अंकुरण से पहले",2300,"ml")],
+  notes:["राज्य की सिफारिश की मात्रा 0.75 किलो सक्रिय तत्व (2.3 लीटर) प्रति हेक्टेयर है।"]},
+ fert:{src:Z4B_SRC, fym:"", conds:[
+   {label:"बारानी", N:30,P:15,K:0, splits:[[B,1]]},
+   {label:"बारानी, अधिक उपज के लिए", N:40,P:20,K:0, splits:[[B,1]]}], extras:[],
+  notes:["अधिक उपज वाली सिफारिश में बीज 30 किलो प्रति हेक्टेयर लिया जाता है।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"दीमक, कटवर्म और वायर वर्म", rows:[qDust(25,ST), zs("बीज उपचार: क्यूनॉलफॉस 25% EC 10 मिली प्रति किलो बीज।")], note:"चूर्ण बुवाई से पहले जुताई के समय खेत में बिखेरकर मिलाएँ।"},
+   {t:"कीट", name:"बड फ्लाई (कली मक्खी)", rows:[zr("डाइमिथोएट 30% EC",E.dim,1000,"ml"), zr("एसीफेट 75% SP","Acephate 75% SP",500,"g")], note:"कलियाँ आते समय छिड़कें।"},
+   {t:"रोग", name:"कॉलर रॉट और उखटा", rows:[zs("बीज उपचार: कार्बोक्सिन 75% 2 ग्राम (कॉलर रॉट) या थाइरम 3 ग्राम (उखटा) प्रति किलो बीज।")]},
+   {t:"रोग", name:"आल्टरनेरिया झुलसा", rows:[zs("बीज उपचार: थायोफेनेट मिथाइल 2 ग्राम प्रति किलो बीज।"), zpl("मैन्कोजेब 75% WP",E.mz,2,"g")], note:"फूल आने से ठीक पहले एक छिड़काव करें।"},
+   {t:"रोग", name:"छाछ्या", rows:[wsPL(2.5,ST)]}]},
+ sow:{src:Z4B_SRC,
+  time:[["बारानी","10 अक्टूबर से पहले"]],
+  seed:[["",15,18]],
+  space:"कतार से कतार 30 सेमी, बीज 5-8 सेमी गहरा।",
+  irr:[[40,45,"पहली सिंचाई: शाखाएँ निकलते समय"],[60,75,"दूसरी सिंचाई: डोडियाँ आते समय"]],
+  irrNote:"एक ही सिंचाई देनी हो तो 50-60 दिन में दें।",
+  ev:[[20,25,"निराई-गुड़ाई (खरपतवार अधिक हों तो)"]]}
+};
+
+ZD["4B"]["जीरा"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश। पहली निराई-गुड़ाई 30-35 दिन और दूसरी 55-60 दिन बाद करें; पहली के समय पौधों की दूरी 5 सेमी कर दें।",
+  rows:[
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के तुरंत बाद",3300,"ml"),
+   zh("ऑक्साडायर्जिल 6% EC","Oxadiargyl 6% EC","बुवाई के बाद 20 दिन के भीतर, अंकुरण के तुरंत बाद",1000,"ml")],
+  notes:["राज्य की सिफारिश में पेंडीमेथालिन की मात्रा 1 किलो सक्रिय तत्व प्रति हेक्टेयर है (4.5 मिली प्रति लीटर पानी)। ऑक्साडायर्जिल 600-700 लीटर पानी में घोलें।","राज्य की सिफारिश में लिखी फ्लूक्लोरेलिन और टर्ब्यूट्रिन की उपलब्धता या लेबल पुष्टि नहीं हो सकी, इसलिए वे यहाँ नहीं दिखाई गईं।"]},
+ fert:{src:Z4B_SRC, fym:"", conds:[
+   {label:"सामान्य", N:30,P:20,K:0, splits:[[B,0],["बुवाई के 30-35 दिन बाद",0.5],["बुवाई के 60 दिन बाद, सिंचाई के साथ",0.5]]}],
+  extras:[], notes:["फॉस्फोरस की पूरी मात्रा आखिरी जुताई के समय भूमि में मिलाएँ; नत्रजन दो बराबर भागों में खड़ी फसल में दें।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"मोयला (चेपा)", rows:[dimPL(1,ST), Z_MAL, zr("इमिडाक्लोप्रिड 17.8% SL","Imidacloprid 17.8% SL",100,"ml")], note:"जरूरत हो तो 10 से 15 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(20,L), {n:"घुलनशील गंधक 80% WG", en:"Sulphur 80% WG", ha:2000, u:"g", tag:L}],
+    note:"राज्य की सिफारिश में गंधक चूर्ण 25 किलो और घुलनशील गंधक 2.5 किलो लिखी है; यहाँ लेबल की मात्रा दी गई है। डाइनोकेप प्रतिबंधित है।"},
+   {t:"रोग", name:"झुलसा (ब्लाइट)", rows:[
+     {n:"मैन्कोजेब 75% WP", en:E.mz, ha:1500, u:"g", tag:L},
+     {n:"डाइफेनोकोनाजोल 25% EC", en:"Difenoconazole 25% EC", pl:0.5, u:"ml", tag:L, phi:15},
+     zpl("थायोफेनेट मिथाइल 70% WP","Thiophanate-methyl 70% WP",2,"g"),
+     zpl("प्रोपीकोनाजोल 25% EC",E.prop,1,"ml")],
+    note:"पहला छिड़काव बुवाई के 30-35 दिन बाद करें और 15 दिन के अंतर पर दोहराएँ। राज्य की सिफारिश में मैन्कोजेब की मात्रा 2 ग्राम प्रति लीटर या 2 किलो प्रति हेक्टेयर है।"},
+   {t:"रोग", name:"उखटा और जड़ सड़न", rows:[zs("बीज उपचार: कार्बेन्डाजिम 2 ग्राम प्रति किलो बीज, या कार्बोक्सिन और थाइरम बराबर मात्रा में मिलाकर 3 ग्राम प्रति किलो बीज, या ट्राइकोडर्मा विरिडी 4 ग्राम प्रति किलो बीज।")]}]},
+ sow:{src:Z4B_SRC,
+  time:[["बुवाई","15 से 30 नवंबर"]],
+  seed:[["",12,15]],
+  space:"कतार से कतार 22.5 से 25 सेमी; पहली निराई के समय पौधे से पौधे की दूरी 5 सेमी रखें।",
+  irr:[[0,0,"बुवाई के तुरंत बाद हल्की सिंचाई"]],
+  irrNote:"आगे की सिंचाई मिट्टी और मौसम के अनुसार करें; पकती फसल में सिंचाई न करें।",
+  ev:[[30,35,"पहली निराई-गुड़ाई और छँटाई"],[55,60,"दूसरी निराई-गुड़ाई"]]}
+};
+
+ZD["4B"]["सौंफ"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश। पौधे 6 से 10 सेमी के हों तब गुड़ाई करके खरपतवार निकालें और पौधे से पौधे की दूरी 20 सेमी कर दें।",
+  rows:[zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के 1-2 दिन में",3330,"ml")],
+  notes:["राज्य की सिफारिश की मात्रा 1 किलो सक्रिय तत्व (3.33 लीटर) प्रति हेक्टेयर है, 750 लीटर पानी में (4.5 मिली प्रति लीटर)।"]},
+ fert:{src:Z4B_SRC, fym:"", conds:[
+   {label:"सामान्य", N:90,P:40,K:0, splits:[[B,1/3],["बुवाई के 45 दिन बाद",1/3],["फूल आने के समय, सिंचाई के साथ",1/3]]}],
+  extras:[], notes:["30 किलो नत्रजन और पूरा फॉस्फोरस बुवाई के समय ऊरकर दें।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"मोयला, थ्रिप्स और मकड़ी", rows:[dimPL(1,ST), Z_MAL], note:"जरूरत हो तो 15 से 20 दिन बाद दोहराएँ।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(25,ST)], note:"राज्य की सिफारिश की मात्रा 20 से 25 किलो प्रति हेक्टेयर है; जरूरत हो तो 15 दिन बाद दोहराएँ। डाइनोकेप प्रतिबंधित है।"},
+   {t:"रोग", name:"जड़ और तना गलन", rows:[
+     zs("बीज उपचार: कार्बेन्डाजिम 2 ग्राम प्रति किलो बीज।"),
+     zpl("कैप्टान 50% WP (भूमि उपचार)","Captan 50% WP",2,"g")]}]},
+ sow:{src:Z4B_SRC,
+  time:[["सीधी बुवाई","मध्य सितंबर से मध्य अक्टूबर"],["रोपण विधि","जुलाई-अगस्त में पौध, सितंबर में रोपण"]],
+  seed:[["",8,10]],
+  space:"कतार से कतार 40 से 50 सेमी, हल के पीछे कूँड़ में 2-3 सेमी गहरा।",
+  irr:[[7,8,"दूसरी हल्की सिंचाई (सीधी बुवाई में)"],[12,15,"अगली सिंचाई: अंकुरण पूरा करने के लिए"]],
+  irrNote:"इसके बाद सर्दियों में 15 से 20 दिन के अंतर पर सिंचाई करें।"}
+};
+
+ZD["4B"]["मेथी"]={
+ herb:{intro:"उदयपुर खण्ड की सिफारिश। बुवाई के 30 दिन बाद निराई-गुड़ाई और छँटाई करें; जरूरत हो तो 50 दिन बाद दूसरी।",
+  rows:[
+   zh("पेंडीमेथालिन 30% EC","Pendimethalin 30% EC","बुवाई के 1-2 दिन में (दूसरे दिन), छिड़ककर भूमि में मिलाएँ",2500,"ml"),
+   zh("ऑक्साडायर्जिल 6% EC","Oxadiargyl 6% EC","बुवाई के बाद, अंकुरण से पहले",1670,"ml")],
+  notes:["राज्य की सिफारिश में पेंडीमेथालिन की मात्रा 0.75 किलो सक्रिय तत्व प्रति हेक्टेयर है, लगभग 750 लीटर पानी में।","ऑक्साडायर्जिल के लिए राज्य की सिफारिश में '6 प्रतिशत, 100 ग्राम प्रति हेक्टेयर' लिखा है; इसे सक्रिय तत्व मानकर 6% EC की 1.67 लीटर मात्रा में बदला गया है। इसके साथ बुवाई के 40 दिन बाद एक निराई-गुड़ाई करें।","राज्य की सिफारिश में लिखी फ्लूक्लोरेलिन अब बाजार में नहीं मिलती।"]},
+ fert:{src:Z4B_SRC, fym:"", conds:[
+   {label:"सामान्य", N:40,P:40,K:0, splits:[[B,1]]}], extras:[], notes:["उर्वरक बुवाई के समय ऊरकर दें।"]},
+ pest:{src:Z4B_PSRC, list:[
+   {t:"कीट", name:"भूमिगत कीट", rows:[qDust(25,ST)], note:"जुताई के समय भूमि में मिलाएँ।"},
+   {t:"कीट", name:"मोयला (चेपा)", rows:[dimPL(1,ST), Z_MAL], note:"जरूरत हो तो 10-15 दिन बाद दोहराएँ। हरी पत्ती के लिए काटी जाने वाली मेथी पर ये दवाएँ न छिड़कें। मोनोक्रोटोफॉस की बिक्री बंद है।"},
+   {t:"रोग", name:"छाछ्या (पाउडरी मिल्ड्यू)", rows:[sDust(25,ST)], note:"राज्य की सिफारिश की मात्रा 20 से 25 किलो प्रति हेक्टेयर है; जरूरत हो तो 10-15 दिन बाद दोहराएँ। डाइनोकेप प्रतिबंधित है।"},
+   {t:"रोग", name:"तुलासिता", rows:[zpl("मैन्कोजेब 75% WP",E.mz,2,"g")], note:"जरूरत हो तो 15 दिन बाद दोहराएँ।"}]},
+ sow:{src:Z4B_SRC,
+  time:[["बुवाई","अक्टूबर के आखिरी सप्ताह से नवंबर के पहले सप्ताह तक"]],
+  seed:[["",20,25]],
+  space:"कतार से कतार 30 सेमी, बीज 5 सेमी गहरा।",
+  irr:[[0,0,"बुवाई के बाद हल्की सिंचाई"]],
+  irrNote:"इसके बाद जरूरत के अनुसार 15 से 20 दिन के अंतर पर सिंचाई करें।",
+  ev:[[30,30,"निराई-गुड़ाई और पौधों की छँटाई"],[50,50,"दूसरी निराई-गुड़ाई (जरूरत हो तो)"]]}
+};
+
+/* ---------- जिले का चुनाव: एक बार, सभी टैब के लिए (खण्ड का नाम किसान को नहीं दिखता) ---------- */
+const distZone=n=>{ const d=DISTS.find(x=>x.n===n); return d ? d.z : "1C"; };
+if(!(S.dist===DIST_OTHER || DISTS.some(d=>d.n===S.dist))){ S.dist=null; }
+S.zone = S.dist ? distZone(S.dist) : "1C";
+const ZBASE={}; CROPS.forEach(c=>{ ZBASE[c.name]={herb:{intro:c.intro,rows:c.rows,notes:c.notes}, fert:FERT[c.name], pest:PEST[c.name], sow:SOW[c.name]}; });
+// किसी क्षेत्र की अपनी सिफारिश: 1C में मूल डेटा (PAU वाली फसलें छोड़कर), बाकी में उस क्षेत्र की सिफारिश
+function zoneCrop(z,name){ if(z==="1C"){ const b=ZBASE[name]; return (b.sow && b.sow.pau) ? null : b; } return (ZD[z]||{})[name]||null; }
+function areaTxt(src){ return src==="PAU" ? "पंजाब कृषि विश्वविद्यालय (PAU)" : ZAREA[src]+" जिलों की सिफारिश"; }
+function fixIntro(txt,src){
+ // किसान को खण्ड का नाम नहीं दिखता: "X खण्ड की सिफारिश।" हटता है और "X खण्ड की सिफारिश" की जगह जिले लिखे जाते हैं
+ const own = src===S.zone;
+ return (txt||"").replace(/^[^।]*खण्ड की सिफारिश।\s*/,"").replace(/[^\s।]+ खण्ड की सिफारिश/g, own ? "आपके जिले की सिफारिश" : (src==="PAU" ? "इस सिफारिश" : ZAREA[src]+" जिलों की सिफारिश"));
+}
+function applyZone(){
+ CROPS.forEach(c=>{
+  // 1) फसल: अपने जिले की सिफारिश, नहीं तो सबसे पास के जिलों की, और आखिर में PAU
+  let src=S.zone, d=zoneCrop(S.zone,c.name);
+  if(!d){ for(const z of ZNEAR[S.zone]){ d=zoneCrop(z,c.name); if(d){ src=z; break; } } }
+  if(!d){ d=ZBASE[c.name]; src="PAU"; }
+  c.zfb = src===S.zone ? null : src;
+  // 2) दवा: जो खरपतवारनाशी इस जिले की सिफारिश में नहीं हैं, वे दूसरे जिलों से अलग झंडे के साथ
+  const own=d.herb.rows, have=new Set(own.filter(r=>!r.group).map(r=>r.en)), extra=[];
+  [S.zone].concat(ZNEAR[S.zone]).forEach(z=>{ if(z===src) return; const o=zoneCrop(z,c.name); if(!o) return; let grp="";
+   o.herb.rows.forEach(r=>{ if(r.group){ grp=r.group; return; } const k=weedKind(r,grp); if(k==="x" || have.has(r.en)) return; have.add(r.en);
+    extra.push(Object.assign({},r,{from:z,k:k})); }); });
+  c.ownHerb=own.filter(r=>!r.group).length;
+  c.intro=fixIntro(d.herb.intro,src); c.notes=d.herb.notes.map(n=>fixIntro(n,src));
+  c.rows = extra.length ? own.concat([{group:"दूसरे जिलों की दवाएँ", xflag:true}], extra) : own;
+  FERT[c.name]=d.fert; PEST[c.name]=d.pest; SOW[c.name]=d.sow;
+ });
+}
+(function(){
+ const st=document.createElement("style");
+ st.textContent="#stepZone.zc{display:flex;align-items:center;gap:10px;padding:9px 12px}"
+  +"#stepZone .zl{flex:1;min-width:0;line-height:1.3}#stepZone .zl b{color:var(--leaf)}"
+  +"#stepZone .zl small{display:block;color:var(--muted);font-size:calc(13px*var(--fs))}"
+  +"#stepZone .zsub{margin:-4px 0 10px;color:var(--muted);font-size:calc(14.5px*var(--fs))}"
+  +"#stepZone .chip small{color:var(--muted);font-size:calc(12px*var(--fs))}"
+  +"#stepZone .chip[aria-pressed=true] small{color:#d3e9d8}";
+ document.head.appendChild(st);
+ const sec=el("section","step"); sec.id="stepZone";
+ const note=el("div","flagbox"); note.id="zoneNote"; note.hidden=true;
+ const OTHER_TXT="इस जिले की सिफारिश अभी नहीं जोड़ी गई है। यहाँ बीकानेर क्षेत्र की सिफारिश दिखाई जा रही है।";
+ let open=!S.dist;
+ const pick=n=>{ const nz = n===DIST_OTHER ? "1C" : distZone(n), ch = S.zone!==nz;
+  S.dist=n; S.zone=nz; open=false;
+  if(ch){ S.slip=[]; S.cond=0; S.wt="all"; S.wtm="all"; applyZone(); }
+  save(); draw(); if(ch) drawPickers(); calc(); };
+ window.pickDist=pick;
+ const draw=()=>{ sec.textContent=""; sec.classList.toggle("zc",!open);
+  if(!open){
+   const d=DISTS.find(x=>x.n===S.dist);
+   const l=el("div","zl"); l.appendChild(document.createTextNode("आपका जिला: ")); l.appendChild(el("b",null, d ? d.n : "सूची में नहीं"));
+   if(d && d.p) l.appendChild(document.createTextNode(" ("+d.p+")"));
+   if(!d) l.appendChild(el("small",null,OTHER_TXT));
+   sec.appendChild(l);
+   const b=el("button","mini","बदलें"); b.type="button"; b.id="zoneChange"; b.onclick=()=>{ open=true; draw(); }; sec.appendChild(b);
+   return; }
+  const sh=el("div","sh"); sh.appendChild(el("h2",null,"अपना जिला चुनें")); sec.appendChild(sh);
+  sec.appendChild(el("p","zsub","यह एक बार चुनना है। बुवाई कैलेंडर, खरपतवार, खाद और कीट-रोग, सभी में आपके जिले की सिफारिश दिखेगी।"));
+  const grid=el("div","chips"); grid.setAttribute("role","group"); grid.setAttribute("aria-label","जिला");
+  const add=(key,label,part)=>{ const b=el("button","chip"); b.type="button"; b.setAttribute("aria-pressed",String(S.dist===key));
+   b.appendChild(document.createTextNode(label)); if(part){ b.appendChild(document.createTextNode(" ")); b.appendChild(el("small",null,"("+part+")")); }
+   b.onclick=()=>pick(key); grid.appendChild(b); };
+  DISTS.forEach(d=>add(d.n,d.n,d.s||d.p||""));
+  add(DIST_OTHER,"मेरा जिला इस सूची में नहीं है","");
+  sec.appendChild(grid); };
+ $("stepCrop").parentNode.insertBefore(sec,$("stepCrop"));
+ $("sowResult").parentNode.insertBefore(note,$("sowResult"));
+ const zoneUI=()=>{ const c=CROPS[S.crop];
+  sec.hidden = S.tab==="def";
+  note.hidden = !c.zfb || S.tab==="def";
+  if(c.zfb){ note.textContent=""; const b=el("b"); b.innerHTML=FLAG; b.appendChild(document.createTextNode("आपके जिले में "+c.name+" की सिफारिश नहीं है।")); note.appendChild(b);
+   note.appendChild(document.createTextNode("नीचे की पूरी जानकारी (बुवाई, खरपतवार, खाद, कीट-रोग) "+areaTxt(c.zfb)+" से ली गई है। यह आपके जिले के लिए जाँची हुई नहीं है; अपनाने से पहले कृषि पर्यवेक्षक से पूछ लें।")); } };
+ const baseShare=shareRow; shareRow=function(lines){ const c=CROPS[S.crop];
+  if(c.zfb && S.tab!=="def"){ lines=lines.slice(); lines.splice(1,0,"ध्यान दें: आपके जिले में "+c.name+" की सिफारिश नहीं है। यह जानकारी "+areaTxt(c.zfb)+" से ली गई है।"); }
+  return baseShare(lines); };
+ const baseCalc=calc; calc=function(){ baseCalc(); zoneUI(); };
+ const baseTab=setTab; setTab=function(t){ baseTab(t); zoneUI(); };
+ ZONES.filter(z=>z.id!=="1C").forEach(z=>$("srcList").appendChild(el("li",null,z.n+" ("+z.z+"): कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, रबी 2023-24")));
+ applyZone(); draw();
 })();
 
 drawPickers(); setTab(S.tab);

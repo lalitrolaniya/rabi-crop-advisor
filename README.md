@@ -1,6 +1,6 @@
 # रबी फसल सलाहकार (Rabi Crop Advisor)
 
-Free Hindi web app for farmers growing rabi crops in Rajasthan. It gives weedicide, fertilizer, insect and disease doses for the farmer's own land size and spray tank.
+Free Hindi web app for farmers growing rabi crops in Rajasthan. It gives weedicide, fertilizer, insect and disease doses for the farmer's own district, land size and spray tank.
 
 **Open the app:** https://lalitrolaniya.github.io/rabi-crop-advisor/
 
@@ -15,6 +15,23 @@ No login, no install, no cost. Works on any phone browser.
 | खाद-उर्वरक (Fertilizer) | N-P-K dose converted to bags and kg of urea, DAP, SSP or NPK, with split timing |
 | कीट-रोग (Insects and diseases) | Insecticide and fungicide doses, with waiting period where the label gives one |
 | कमी के लक्षण (Deficiency symptoms) | Leaf symptoms and correction for 8 nutrients: N, P, K, S, Zn, Fe, Mn, B |
+
+## District-wise recommendations
+
+The farmer picks the district once. All four tabs then show the recommendation for that district.
+
+| Area | Districts |
+|---|---|
+| Bikaner | Bikaner, Jaisalmer, Churu (Sujangarh, Ratangarh, Sardarshahar and Bidasar tehsils) |
+| Jodhpur | Barmer, Balotra, Jodhpur (western part), Phalodi |
+| Sri Ganganagar | Sri Ganganagar, Hanumangarh |
+| Jaipur | Jaipur, Ajmer, Tonk, Dausa, Beawar, Kotputli-Behror |
+| Udaipur | Banswara, Dungarpur, Pratapgarh, Salumber, Udaipur and Chittorgarh (south-eastern part) |
+
+- A farmer whose district is not in the list gets the Bikaner recommendation.
+- If a district has no recommendation for a crop or a herbicide, the app says so with a flag and shows the recommendation of the nearest districts, naming them.
+- The sowing-date picker accepts dates from 15 days before to 15 days after the recommended sowing time (wheat and barley: 1 October to 31 December).
+- Every pre-emergence herbicide carries a flag that the soil surface must be moist at the time of spray.
 
 ## Helpers for the farmer
 
@@ -45,8 +62,10 @@ No login, no install, no cost. Works on any phone browser.
 
 ## Sources
 
-- Department of Agriculture, Rajasthan: package of practices for rabi crops, Bikaner zone 1C, 2026-27
-- Punjab Agricultural University, Ludhiana: Package of Practices for Crops of Punjab, Rabi 2025-26
+- Department of Agriculture, Rajasthan: प्रमुख रबी फसलों की उन्नत कृषि विधियाँ (package of practices for rabi crops)
+  - Bikaner zone 1C, 2026-27
+  - Jodhpur zone 1A, Sri Ganganagar zone 1B, Jaipur zone 3A and Udaipur zone 4B, rabi 2023-24
+- Punjab Agricultural University, Ludhiana: Package of Practices for Crops of Punjab, Rabi 2025-26 (used for a few items where the Rajasthan document gives no recommendation)
 - CIB&RC, Faridabad: Major Uses of Pesticides (approved label uses)
 - ICAR institutes and state agricultural universities (the full list is at the bottom of the app)
 
