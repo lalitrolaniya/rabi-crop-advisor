@@ -70,4 +70,6 @@ Compiled by Dr. Lalit Kumar Rolaniya.
 
 ## License
 
-MIT
+MIT, for the app code and the compiled recommendations.
+
+The weed photographs in the `weeds/` folder are not covered by the MIT licence. They are taken from Naidu, V.S.G.R. (2012), Hand Book on Weed Identification, Directorate of Weed Science Research, Jabalpur, and are copyright Indian Council of Agricultural Research. They may not be copied or reused from this repository without permission from ICAR.
