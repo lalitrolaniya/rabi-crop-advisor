@@ -68,4 +68,6 @@ Compiled by Dr. Lalit Kumar Rolaniya.
 
 ## License
 
-MIT
+MIT, for the app code and the compiled recommendations. See the LICENSE file.
+
+The photograph of the compiler shown in the app is not covered by the MIT licence and may not be reused.
