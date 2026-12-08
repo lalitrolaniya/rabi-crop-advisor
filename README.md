@@ -18,7 +18,7 @@ No login, no install, no cost. Works on any phone browser.
 
 ## District-wise recommendations
 
-The farmer picks the district once. All four tabs then show the recommendation for that district.
+The farmer picks the crop first and then the district. The land, tank and weather steps and the recommendations appear after that, for that crop and district. Both choices are remembered for the next visit.
 
 | Area | Districts |
 |---|---|

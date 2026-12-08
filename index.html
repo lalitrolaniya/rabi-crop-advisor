@@ -94,14 +94,21 @@ body.bigtext{--fs:1.2}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
 .chip[aria-pressed="true"]{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);border-color:var(--brand);font-weight:700}
-.crops{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}
+.crops{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.step.zc{display:flex;align-items:center;gap:10px;padding:9px 12px}
+.step.zc .sn{width:26px;height:26px;font-size:calc(14px*var(--fs));box-shadow:none}
+.zrow{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.zl{flex:1;min-width:0;line-height:1.3}
+.zl b{color:var(--leaf)}
+.zl small{display:block;color:var(--muted);font-size:calc(13px*var(--fs))}
+main.gate>:not(#stepCrop):not(#stepZone):not(style){display:none!important}
 .crop{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 6px;cursor:pointer;text-align:center;font-weight:500;min-height:46px}
 .crop[aria-pressed="true"]{border-color:var(--brand);background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);font-weight:700;box-shadow:inset 0 -4px 0 var(--accent)}
 </style>
 <section class="step" id="stepCrop" aria-labelledby="h-crop">
- <div class="sh"><span class="sn">1</span><h2 id="h-crop">फसल चुनें</h2></div>
- <div class="chips" id="secChips" role="group" aria-label="फसल वर्ग"></div>
+ <div class="sh" id="cropHead"><span class="sn">1</span><h2 id="h-crop">फसल चुनें</h2></div>
  <div class="crops" id="cropGrid" role="group" aria-label="फसल"></div>
+ <div class="zrow" id="cropClosed" hidden></div>
 </section>
 
 <style>
@@ -120,7 +127,7 @@ body.bigtext{--fs:1.2}
 .area .eq{color:var(--muted);font-size:calc(14px*var(--fs))}
 </style>
 <section class="step" id="stepLand" aria-labelledby="h-land">
- <div class="sh"><span class="sn">2</span><h2 id="h-land">जमीन कितनी है</h2></div>
+ <div class="sh"><span class="sn">3</span><h2 id="h-land">जमीन कितनी है</h2></div>
  <div class="units" id="unitGrid" role="group" aria-label="जमीन की इकाई"></div>
  <div class="area">
   <label for="areaInput">क्षेत्रफल</label>
@@ -145,7 +152,7 @@ body.bigtext{--fs:1.2}
 .tile b{font-size:calc(19px*var(--fs));font-family:var(--display);color:#ffd95e;overflow-wrap:anywhere}
 </style>
 <section class="step" id="stepTank" aria-labelledby="h-tank">
- <div class="sh"><span class="sn">3</span><h2 id="h-tank">टंकी और पानी</h2></div>
+ <div class="sh"><span class="sn">4</span><h2 id="h-tank">टंकी और पानी</h2></div>
  <div class="row2">
   <div class="fld"><label id="tankLbl">टंकी का आकार</label><div class="chips" id="tankChips" role="group" aria-labelledby="tankLbl"></div></div>
   <div class="fld"><label for="waterSel">पानी की मात्रा</label>
@@ -180,7 +187,7 @@ body.bigtext{--fs:1.2}
 .wxn{font-size:calc(12.5px*var(--fs));color:var(--muted)}
 </style>
 <section class="step wx" id="wxBox" aria-labelledby="h-wx">
- <div class="sh"><span class="sn">4</span><h2 id="h-wx">आज छिड़काव के लिए मौसम</h2></div>
+ <div class="sh"><span class="sn">5</span><h2 id="h-wx">आज छिड़काव के लिए मौसम</h2></div>
  <div class="wxb">
   <button type="button" class="go" id="wxGeo">मेरी जगह का मौसम देखें</button>
   <select id="wxSel" aria-label="जिला चुनें"><option value="">या जिला चुनें</option></select>
@@ -434,8 +441,11 @@ const UNITS = [
  {id:"ft", name:"वर्ग फुट", m2:0.09290304, custom:true, step:500, def:10000, sub:"अपना नाप डालें"}
 ];
 const TANKS = [15,16,20,500];
-const S = {sec:"all", crop:0, unit:"pb", area:1, tank:15, water:500};
+const S = {crop:0, unit:"pb", area:1, tank:15, water:500};
 try{Object.assign(S, JSON.parse(localStorage.getItem("rabiDose")||"{}"));}catch(e){}
+// picked: किसान ने फसल चुन ली है। पहले फसल, फिर जिला; उसके बाद ही बाकी विकल्प और जानकारी दिखती है।
+if(typeof S.picked!=="boolean") S.picked=!!S.dist;
+let cropOpen=!S.picked;
 const CROPS = []; DATA.forEach((s,si)=>s.crops.forEach(c=>CROPS.push(Object.assign({si:si}, c))));
 if(!(S.crop>=0 && S.crop<CROPS.length)) S.crop=0;
 if(!UNITS.some(x=>x.id===S.unit)) S.unit="pb";
@@ -454,14 +464,18 @@ function amt(v,u){
 function num2(v){return v.toFixed(2).replace(/0+$/,"").replace(/\.$/,"");}
 function save(){try{localStorage.setItem("rabiDose", JSON.stringify(S));}catch(e){}}
 
+function ready(){ return !!S.picked; }
+function gateUI(){ document.querySelector("main").classList.toggle("gate", S.tab!=="def" && !ready()); }
 function drawPickers(){
- const sc=$("secChips"); sc.textContent="";
- const add=(id,label)=>{const b=el("button","chip",label); b.type="button"; b.setAttribute("aria-pressed", String(S.sec===id)); b.onclick=()=>{S.sec=id; drawPickers();}; sc.appendChild(b);};
- add("all","सभी"); DATA.forEach((s,i)=>add(String(i), s.short));
- const cg=$("cropGrid"); cg.textContent="";
- CROPS.forEach((c,i)=>{ if(S.sec!=="all" && String(c.si)!==S.sec) return;
-  const b=el("button","crop",c.name); b.type="button"; b.setAttribute("aria-pressed", String(S.crop===i));
-  b.onclick=()=>{S.crop=i; S.wt="all"; S.wtm="all"; drawPickers(); calc();}; cg.appendChild(b);});
+ const sc=$("stepCrop"), cg=$("cropGrid"), cl=$("cropClosed"), shut = S.picked && !cropOpen;
+ cg.textContent=""; cl.textContent=""; sc.classList.toggle("zc",shut); $("cropHead").hidden=shut; cg.hidden=shut; cl.hidden=!shut;
+ if(shut){
+  cl.appendChild(el("span","sn","1"));
+  const l=el("div","zl"); l.appendChild(document.createTextNode("फसल: ")); l.appendChild(el("b",null,CROPS[S.crop].name)); cl.appendChild(l);
+  const b=el("button","mini","बदलें"); b.type="button"; b.id="cropChange"; b.onclick=()=>{ cropOpen=true; drawPickers(); }; cl.appendChild(b);
+ } else CROPS.forEach((c,i)=>{
+  const b=el("button","crop",c.name); b.type="button"; b.setAttribute("aria-pressed", String(S.picked && S.crop===i));
+  b.onclick=()=>{S.crop=i; S.picked=true; cropOpen=false; S.wt="all"; S.wtm="all"; save(); drawPickers(); calc();}; cg.appendChild(b);});
  const ug=$("unitGrid"); ug.textContent="";
  UNITS.forEach(u=>{const b=el("button","unit"); b.type="button"; b.appendChild(el("b",null,u.name)); b.appendChild(el("span",null, u.custom ? u.sub : Math.round(u.m2)+" वर्ग मी."));
   b.setAttribute("aria-pressed", String(S.unit===u.id)); b.onclick=()=>{const old=UNITS.find(x=>x.id===S.unit); if(!!old.custom!==!!u.custom){S.area=u.custom?u.def:1; $("areaInput").value=S.area;} S.unit=u.id; $("areaInput").step=u.custom?u.step:0.5; drawPickers(); calc();}; ug.appendChild(b);});
@@ -476,6 +490,7 @@ function flagBox(title,text){ const d=el("div","flagbox"); const b=el("b"); b.in
 function fromFlag(){ const s=el("span","tag x"); s.innerHTML=FLAG; s.appendChild(document.createTextNode("दूसरे जिले की सिफारिश")); return s; }
 function moistFlag(){ const s=el("span","tag m"); s.innerHTML=DROP; s.appendChild(document.createTextNode("नमी जरूरी")); return s; }
 function calc(){
+ gateUI();
  const u = UNITS.find(x=>x.id===S.unit), c = CROPS[S.crop];
  const area = S.area>0 ? S.area : 0, m2 = area*u.m2, ha = m2/10000;
  const water = ha*S.water, tanks = water/S.tank;
@@ -3106,9 +3121,7 @@ function applyZone(){
 }
 (function(){
  const st=document.createElement("style");
- st.textContent="#stepZone.zc{display:flex;align-items:center;gap:10px;padding:9px 12px}"
-  +"#stepZone .zl{flex:1;min-width:0;line-height:1.3}#stepZone .zl b{color:var(--leaf)}"
-  +"#stepZone .zl small{display:block;color:var(--muted);font-size:calc(13px*var(--fs))}"
+ st.textContent="#stepZone{margin-top:8px}"
   +"#stepZone .zsub{margin:-4px 0 10px;color:var(--muted);font-size:calc(14.5px*var(--fs))}"
   +"#stepZone .chip small{color:var(--muted);font-size:calc(12px*var(--fs))}"
   +"#stepZone .chip[aria-pressed=true] small{color:#d3e9d8}";
@@ -3125,13 +3138,14 @@ function applyZone(){
  const draw=()=>{ sec.textContent=""; sec.classList.toggle("zc",!open);
   if(!open){
    const d=DISTS.find(x=>x.n===S.dist);
-   const l=el("div","zl"); l.appendChild(document.createTextNode("आपका जिला: ")); l.appendChild(el("b",null, d ? d.n : "सूची में नहीं"));
+   sec.appendChild(el("span","sn","2"));
+   const l=el("div","zl"); l.appendChild(document.createTextNode("जिला: ")); l.appendChild(el("b",null, d ? d.n : "सूची में नहीं"));
    if(d && d.p) l.appendChild(document.createTextNode(" ("+d.p+")"));
    if(!d) l.appendChild(el("small",null,OTHER_TXT));
    sec.appendChild(l);
    const b=el("button","mini","बदलें"); b.type="button"; b.id="zoneChange"; b.onclick=()=>{ open=true; draw(); }; sec.appendChild(b);
    return; }
-  const sh=el("div","sh"); sh.appendChild(el("h2",null,"अपना जिला चुनें")); sec.appendChild(sh);
+  const sh=el("div","sh"); sh.appendChild(el("span","sn","2")); sh.appendChild(el("h2",null,"अपना जिला चुनें")); sec.appendChild(sh);
   sec.appendChild(el("p","zsub","यह एक बार चुनना है। बुवाई कैलेंडर, खरपतवार, खाद और कीट-रोग, सभी में आपके जिले की सिफारिश दिखेगी।"));
   const grid=el("div","chips"); grid.setAttribute("role","group"); grid.setAttribute("aria-label","जिला");
   const add=(key,label,part)=>{ const b=el("button","chip"); b.type="button"; b.setAttribute("aria-pressed",String(S.dist===key));
@@ -3140,10 +3154,11 @@ function applyZone(){
   DISTS.forEach(d=>add(d.n,d.n,d.s||d.p||""));
   add(DIST_OTHER,"मेरा जिला इस सूची में नहीं है","");
   sec.appendChild(grid); };
- $("stepCrop").parentNode.insertBefore(sec,$("stepCrop"));
+ $("stepCrop").parentNode.insertBefore(sec,$("stepCrop").nextSibling);
+ ready=()=>!!S.picked && !!S.dist;
  $("sowResult").parentNode.insertBefore(note,$("sowResult"));
  const zoneUI=()=>{ const c=CROPS[S.crop];
-  sec.hidden = S.tab==="def";
+  sec.hidden = S.tab==="def" || !S.picked;
   note.hidden = !c.zfb || S.tab==="def";
   if(c.zfb){ note.textContent=""; const b=el("b"); b.innerHTML=FLAG; b.appendChild(document.createTextNode("आपके जिले में "+c.name+" की सिफारिश नहीं है।")); note.appendChild(b);
    note.appendChild(document.createTextNode("नीचे की पूरी जानकारी (बुवाई, खरपतवार, खाद, कीट-रोग) "+areaTxt(c.zfb)+" से ली गई है। यह आपके जिले के लिए जाँची हुई नहीं है; अपनाने से पहले कृषि पर्यवेक्षक से पूछ लें।")); } };
