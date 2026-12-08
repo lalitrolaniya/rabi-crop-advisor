@@ -83,10 +83,10 @@ The doses are general recommendations. Read the product label before use and tak
 
 ## Credit
 
-Compiled by Dr. Lalit Kumar Rolaniya.
+Compiled by Dr. Lalit Kumar Rolaniya and Dr. Ram Lal Jat.
 
 ## License
 
 MIT, for the app code and the compiled recommendations. See the LICENSE file.
 
-The photograph of the compiler shown in the app is not covered by the MIT licence and may not be reused.
+The photographs of the compilers shown in the app are not covered by the MIT licence and may not be reused.
