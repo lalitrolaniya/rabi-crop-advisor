@@ -227,6 +227,9 @@ details.cost summary{font-family:var(--body);font-size:calc(14.5px*var(--fs))}
 .cost label{display:block;font-size:calc(12.5px*var(--fs));color:var(--muted)}
 .cost input{display:block;width:100%;margin-top:3px;padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-size:calc(16px*var(--fs));color:var(--ink)}
 .cost .out{margin-top:8px;font-weight:700;font-size:calc(15px*var(--fs))}
+.plinks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:calc(14px*var(--fs))}
+.plinks a.mini,.acts a.mini{text-decoration:none;display:inline-flex;align-items:center}
+.plinks small{flex-basis:100%;color:var(--muted);font-size:calc(12.5px*var(--fs))}
 .filt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;display:grid;gap:8px;box-shadow:var(--shadow)}
 .filt .lab{font-weight:700;font-size:calc(14.5px*var(--fs));margin-bottom:5px}
 .tip.plain{background:var(--tint)}
@@ -257,6 +260,47 @@ body.hasbar .wrap{padding-bottom:96px}
 #slipList b{font-family:var(--display);font-size:calc(17px*var(--fs));text-align:right}
 #slipHead{color:var(--muted);font-size:calc(14.5px*var(--fs))}
 </style>
+<style>
+details.wid{padding:12px 14px}
+details.wid>summary{font-size:calc(19px*var(--fs))}
+.wid .hint{margin:6px 0 8px;font-size:calc(14.5px*var(--fs));color:var(--muted)}
+#weedGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
+.wcard{display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:5px 4px 7px;cursor:pointer;line-height:1.2}
+.wcard .ph{display:block;height:112px;border-radius:8px;background:#fff;overflow:hidden}
+.wcard img{width:100%;height:100%;object-fit:contain;display:block}
+.wcard b{font-size:calc(14.5px*var(--fs));margin-top:4px}
+.wcard small{font-size:calc(11px*var(--fs));color:var(--muted);font-style:italic}
+#weedSrc{margin-top:10px}
+#weedDlg{width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:16px;padding:14px;background:var(--surface);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#weedDlg::backdrop{background:rgba(6,20,12,.6)}
+#weedDlg .x{position:sticky;top:0;float:right;width:42px;height:42px;border-radius:50%;border:0;background:var(--tint);color:var(--ink);font-size:calc(24px*var(--fs));font-weight:700;cursor:pointer;line-height:1}
+#wdImg{display:block;width:100%;max-height:46vh;object-fit:contain;background:#fff;border-radius:12px}
+#wdName{font-family:var(--display);font-size:calc(24px*var(--fs));margin:10px 0 0;line-height:1.2;color:var(--leaf)}
+#wdSci{font-size:calc(14px*var(--fs));color:var(--muted);font-style:italic}
+#wdType{display:inline-block;margin-top:6px;background:var(--tint);border-radius:999px;padding:1px 11px;font-size:calc(14px*var(--fs));font-weight:700}
+#wdPts{margin:10px 0 0;padding-left:20px}
+#wdPts li{margin-bottom:5px}
+#wdGo{width:100%;margin-top:12px}
+#wdSrc{margin-top:10px}
+</style>
+<details class="wid" id="weedId">
+ <summary>खरपतवार पहचानें: फोटो देखकर</summary>
+ <p class="hint">अपने खेत के खरपतवार जैसा फोटो छुएँ। पहचान के बिंदु और उसकी दवा दिखेगी।</p>
+ <div class="chips" id="weedChips"></div>
+ <div id="weedGrid"></div>
+ <div class="wxn" id="weedSrc"></div>
+</details>
+<dialog id="weedDlg" aria-labelledby="wdName">
+ <button type="button" class="x" id="wdClose" aria-label="बंद करें">×</button>
+ <img id="wdImg" alt="">
+ <h3 id="wdName"></h3>
+ <div id="wdSci"></div>
+ <div id="wdType"></div>
+ <ul id="wdPts"></ul>
+ <div class="tip" id="wdNote" hidden></div>
+ <button type="button" class="copy" id="wdGo"></button>
+ <div class="wxn" id="wdSrc"></div>
+</dialog>
 <section class="res" id="sowResult" hidden></section>
 <section class="res" id="result" aria-live="polite"></section>
 
@@ -489,7 +533,7 @@ function calc(){
   if(perTank<2 && S.tank<100 && tanks>=1){
    card.appendChild(el("div","tip","मात्रा बहुत कम है। कुल "+amt(total,r.u)+" दवा को 1 लीटर पानी में घोलें और हर टंकी में इस घोल का "+num(1000/tanks)+" मिली डालें।"));
   }
-  card.appendChild(costBox(r.name, r.u, total, area, u.name));
+  card.appendChild(costBox(r.name, r.u, total, area, u.name, r.en));
   const acts=el("div","acts");
   acts.appendChild(slipBtn("h:"+S.crop+":"+ri));
   acts.appendChild(speakBtn(()=>r.name+"। "+r.when+"। पूरे खेत के लिए "+amt(total,r.u)+"। हर "+S.tank+" लीटर टंकी में "+amt(perTank,r.u)+"।"));
@@ -512,7 +556,7 @@ $("areaInput").step=stepNow();
 $("areaMinus").onclick=()=>{const st=stepNow(); S.area=Math.max(st, Math.round((S.area-st)*100)/100); $("areaInput").value=S.area; calc();};
 $("areaPlus").onclick=()=>{const st=stepNow(); S.area=Math.round((S.area+st)*100)/100; $("areaInput").value=S.area; calc();};
 $("waterSel").addEventListener("change",e=>{S.water=parseInt(e.target.value,10); calc();});
-SOURCES.concat(["प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
+SOURCES.concat(["प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022","खरपतवार की पहचान और फोटो: Naidu, V.S.G.R. 2012. Hand Book on Weed Identification. Directorate of Weed Science Research, Jabalpur. © ICAR","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
 
 /* ---------- Fertilizer advisor ---------- */
 const SRC_RAJ = "स्रोत: कृषि विभाग राजस्थान, रबी पुस्तिका (बीकानेर खण्ड) 2026-27";
@@ -766,7 +810,7 @@ function setTab(t){
  S.tab=t;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===t)));
  $("stepCrop").hidden = t==="def"; $("stepLand").hidden = t==="def"; $("stepTank").hidden = !(t==="herb"||t==="pest"); $("pestResult").hidden = t!=="pest";
- $("wxBox").hidden = !(t==="herb"||t==="pest"); $("sowResult").hidden = t!=="sow"; $("discSow").hidden = t!=="sow";
+ $("wxBox").hidden = !(t==="herb"||t==="pest"); $("weedId").hidden = t!=="herb"; $("sowResult").hidden = t!=="sow"; $("discSow").hidden = t!=="sow";
  $("result").hidden = t!=="herb"; $("fertResult").hidden = t!=="fert"; $("defResult").hidden = t!=="def";
  $("rulesBox").hidden = t!=="herb"; $("discChem").hidden = !(t==="herb"||t==="pest"); $("discFert").hidden = t!=="fert"; $("discDef").hidden = t!=="def"; $("pestRules").hidden = t!=="pest"; $("fertRules").hidden = t!=="fert"; $("defRules").hidden = t!=="def"; $("restrictBox").hidden = !(t==="herb"||t==="pest"); $("gradeBox").hidden = t!=="fert";
  if(t==="def") defRender();
@@ -1007,7 +1051,9 @@ function pestRender(){
    left.appendChild(el("small",null,r.en));
    left.appendChild(el("small",null,how+" · "+rate+(r.phi?" · प्रतीक्षा अवधि "+r.phi+" दिन":"")));
    d.appendChild(left); d.appendChild(el("b","num",right)); items.appendChild(d);
-   const a=el("div","acts"); a.appendChild(slipBtn("p:"+S.crop+":"+pi+":"+ri)); left.appendChild(a);
+   const a=el("div","acts"); a.appendChild(slipBtn("p:"+S.crop+":"+pi+":"+ri));
+   if(r.en){ const pl=el("a","mini","दाम देखें"); pl.href="https://www.google.com/search?q="+encodeURIComponent(r.en+" price"); pl.target="_blank"; pl.rel="noopener"; a.appendChild(pl); }
+   left.appendChild(a);
    say.push(r.n+", "+how+", "+right.replace("/"," प्रति "));
    lines.push(pr.name+": "+r.n+" "+right);
   });
@@ -1344,9 +1390,16 @@ function slipRender(){
 
 /* ---- खर्च ---- */
 function rupee(v){ return "₹"+Math.round(v).toLocaleString("en-IN"); }
-function costBox(key, unit, total, area, uname){
+function priceLinks(en, all){
+ const d=el("div","plinks"); d.appendChild(el("span",null,"ऑनलाइन दाम देखें:"));
+ (all ? [["AgriBegri"," price site:agribegri.com"],["BigHaat"," price site:bighaat.com"],["सभी दुकानें"," price"]] : [["सभी दुकानें"," price"]]).forEach(x=>{ const a=el("a","mini",x[0]); a.href="https://www.google.com/search?q="+encodeURIComponent(en+x[1]); a.target="_blank"; a.rel="noopener"; d.appendChild(a); });
+ d.appendChild(el("small",null,"दाम ब्रांड और पैक के अनुसार बदलता है। जो दाम मिले वह नीचे भरें।"));
+ return d;
+}
+function costBox(key, unit, total, area, uname, en){
  const d=el("details","cost"); const sv=S.price[key]||{}; d.open=!!(sv.pack && sv.price);
- d.appendChild(el("summary",null,"खर्च निकालें"));
+ d.appendChild(el("summary",null,"दाम देखें और खर्च निकालें"));
+ if(en) d.appendChild(priceLinks(en,true));
  const row=el("div","row"); const U= unit==="ml" ? "मिली" : "ग्राम";
  const mk=(id,lab,val)=>{ const w=el("div"); const l=el("label",null,lab); const i=el("input"); i.type="number"; i.inputMode="decimal"; i.min="0"; i.value=val||""; l.appendChild(i); w.appendChild(l); row.appendChild(w); return i; };
  const ip=mk("p","पैक में कितनी दवा ("+U+")",sv.pack), ir=mk("r","पैक का दाम (₹)",sv.price);
@@ -1460,6 +1513,79 @@ function wxLoad(lat,lon,label){
  window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); dp=e; $("instBtn").hidden=false; });
  $("instBtn").onclick=()=>{ if(dp){ dp.prompt(); dp=null; $("instBtn").hidden=true; } };
  window.addEventListener("appinstalled",()=>{ $("instBtn").hidden=true; });
+})();
+
+/* ================= खरपतवार पहचान (DWR जबलपुर की पुस्तिका से) ================= */
+const WEED_SRC="फोटो और पहचान के बिंदु: Naidu, V.S.G.R. (2012), Hand Book on Weed Identification, Directorate of Weed Science Research (ICAR), जबलपुर।";
+// k: b = चौड़ी पत्ती, g = घास, s = मोथा कुल; per = बहुवर्षीय
+const WEEDS=[
+ {id:77,hn:"बथुआ",sci:"Chenopodium album",en:"Common lambsquarter",k:"b",pts:["पौधा सीधा बढ़ता है; तना कोणदार, उस पर अक्सर हरी, लाल या बैंगनी धारियाँ।","पत्तियों का आकार बहुत बदलता है; नीचे की पत्तियाँ दाँतेदार या कटी हुई, ऊपर की सीधे किनारे वाली; डंठल लंबा।","फूल हरे, छोटे-छोटे गुच्छों में।"]},
+ {id:78,hn:"खरतुआ",alt:"खरबथुआ",sci:"Chenopodium murale",en:"Nettle-leaved goosefoot",k:"b",pts:["झाड़ीनुमा एकवर्षीय पौधा, 90 सेमी तक; आधार से ही शाखाएँ; तने पर कभी-कभी लाल धारियाँ।","पत्तियाँ गहरी हरी, तिकोनी सी, किनारे मोटे और बेढंगे दाँतेदार।","फूलों के छोटे गुच्छों पर आटे जैसा सफेद चूर्ण।"]},
+ {id:97,hn:"हिरनखुरी",sci:"Convolvulus arvensis",en:"Field bindweed",k:"b",per:true,pts:["बहुवर्षीय बेल; जड़ें बहुत गहरी (1 मीटर तक) और उन्हीं से नई बेलें निकलती हैं; तना पतला, लिपटकर चढ़ता है।","पत्ती भाले या तीर जैसी, आधार पर दोनों ओर नुकीले कान, 1.2 से 5 सेमी लंबी।","फूल सफेद या गुलाबी, पत्ती की बगल से अकेला निकलता है।"]},
+ {id:222,hn:"पीली सेंजी",sci:"Melilotus indica",en:"Yellow sweet clover",k:"b",pts:["मीठी गंध वाला सीधा पौधा, 10 से 60 सेमी ऊँचा।","पत्ती में तीन पर्णक; पर्णक 1 से 2.5 सेमी, चौड़े सिरे पर नुकीले दाँत।","फूल पीले, पतली और घनी बालियों में।"]},
+ {id:221,hn:"सफेद सेंजी",sci:"Melilotus alba",en:"White sweet clover",k:"b",pts:["सीधा, शाखाओं वाला पौधा; एक या दो साल का।","पत्ती में तीन पर्णक; पर्णक लंबे से, किनारे दाँतेदार, 3 सेमी तक।","फूल छोटे, सफेद, लंबी बालियों में बहुत से।"]},
+ {id:27,hn:"कृष्णनील",sci:"Anagallis arvensis",en:"Scarlet pimpernel",k:"b",pts:["नीचा एकवर्षीय पौधा, 30 सेमी तक; तना चौकोर (चार कोण वाला), फैलता हुआ।","पत्तियाँ आमने-सामने, बिना डंठल, अंडाकार, 2 सेमी तक; निचली सतह पर भूरे धब्बे।","फूल चमकीले नीले, पत्ती की बगल से लंबे डंठल पर अकेले।"]},
+ {id:35,hn:"प्याजी",alt:"जंगली प्याज",sci:"Asphodelus tenuifolius",en:"Onion weed",k:"b",pts:["पतला एकवर्षीय पौधा, देखने में प्याज जैसा।","सारी पत्तियाँ जड़ के पास से गुच्छे में; खोखली, पतली, नुकीली, 10 से 40 सेमी लंबी।","फूल 30 से 60 सेमी ऊँचे शाखाओं वाले डंठलों पर, हल्के बैंगनी से सफेद।"]},
+ {id:33,hn:"सत्यानाशी",sci:"Argemone mexicana",en:"Mexican prickly poppy",k:"b",pts:["काँटेदार, सीधा एकवर्षीय पौधा, 1.2 मीटर तक; तना तोड़ने पर पीला रस।","पत्तियाँ बिना डंठल, किनारे कटे हुए और काँटेदार, नसें सफेद।","फूल पीले, 2.5 से 7.5 सेमी चौड़े, 4 से 6 पंखुड़ी।"]},
+ {id:275,hn:"जंगली पालक",sci:"Rumex dentatus",en:"Toothed dock",k:"b",pts:["सीधा पौधा, 20 से 80 सेमी, ऊपर की ओर शाखाएँ।","पत्ती लंबी-अंडाकार, 3 से 12 सेमी लंबी और 2 से 5 सेमी चौड़ी।","फूल तने के ऊपरी आधे भाग में, दूर-दूर घने चक्करों में 10 से 20।"]},
+ {id:195,hn:"जंगली मटर",alt:"मटरी",sci:"Lathyrus aphaca",en:"Yellow pea",k:"b",pts:["फैलकर या सहारा लेकर चढ़ने वाला एकवर्षीय पौधा।","असली पत्तियाँ लंबे तंतुओं में बदली हुई; तने से सटी चौड़ी अंडाकार पत्ती जैसी रचना दिखती है।","फूल पीले, लंबे डंठल पर अकेले।"]},
+ {id:331,hn:"अकरी",alt:"चटरी",sci:"Vicia sativa",en:"Common vetch",k:"b",pts:["एकवर्षीय पौधा, 60 सेमी तक, फैलकर ऊपर उठता है।","पत्ती में 3 से 8 जोड़ी पतले लंबे पर्णक (1.5 से 2.5 सेमी), सिरे पर छोटी नोक।","फूल बैंगनी से, पत्ती की बगल में एक या दो।"]},
+ {id:330,hn:"मुनमुना",sci:"Vicia hirsuta",en:"Tiny vetch",k:"b",pts:["एकवर्षीय पौधा, 60 सेमी तक; तना चौकोर।","पत्ती में 4 से 10 जोड़ी बहुत छोटे पर्णक (4 से 13 मिमी)।","फूल हल्के नीले, 2 से 6 के गुच्छे में।"]},
+ {id:160,hn:"गजरी",alt:"पित्तपापड़ा",sci:"Fumaria parviflora",en:"Fineleaf fumitory",k:"b",pts:["एकवर्षीय पौधा, 60 सेमी तक; तना पतला, रसीला, बहुत शाखाओं वाला।","पत्तियाँ बारीक कटी हुई, 2 से 5 सेमी लंबी।","फूल बैंगनी-लाल, गुच्छों में।"]},
+ {id:106,hn:"जंगली हालों",sci:"Coronopus didymus",en:"Lesser swine-cress",k:"b",pts:["एकवर्षीय पौधा; तने एक केंद्र से निकलकर जमीन पर चारों ओर फैलते हैं।","पत्तियाँ पंख की तरह कटी हुई, 4 से 5 सेमी लंबी।","फूल बहुत छोटे, हरे से, छोटी बाली में।"]},
+ {id:220,hn:"मैना",sci:"Medicago denticulata",en:"Rough medik",k:"b",pts:["जमीन पर फैलने वाला एकवर्षीय पौधा, 20 से 60 सेमी।","पत्ती में तीन पर्णक; पर्णक उल्टे दिल जैसे, सिरे की ओर दाँतेदार।","फूल पीले, 1 से 3 के गुच्छे में।"]},
+ {id:84,hn:"कटेली",sci:"Cirsium arvense",en:"Canada thistle",k:"b",per:true,pts:["बहुवर्षीय पौधा, 30 से 150 सेमी; आड़ी फैलने वाली जड़ों से नए पौधे निकलते हैं।","पत्तियाँ लंबी, किनारे कटे हुए और काँटेदार।","फूल गुलाबी-बैंगनी, गोल गुच्छे (मुंडक) में।"]},
+ {id:302,hn:"जंगली धनिया",sci:"Spergula arvensis",en:"Corn spurry",k:"b",pts:["फैलने वाला एकवर्षीय पौधा; जड़ के पास से ही शाखाएँ।","पत्तियाँ सुई जैसी पतली, गूदेदार, गाँठ पर चक्कर में लगी हुई।","फूल छोटे, सफेद।"]},
+ {id:215,hn:"सोंचल",sci:"Malva parviflora",en:"Little mallow",k:"b",pts:["सीधा या फैलता हुआ पौधा, 50 सेमी तक; तने पर कड़े रोएँ।","पत्ती गोल, 8 से 10 सेमी, 5 से 7 छोटे खाँचे, किनारे गोल दाँतेदार, डंठल लंबा।","फूल सफेद या गुलाबी।"]},
+ {id:291,hn:"जंगली सरसों",sci:"Sisymbrium irio",en:"London rocket",k:"b",pts:["सीधा एकवर्षीय पौधा, कम शाखाएँ।","पत्तियाँ डंठल वाली; नीचे की पत्तियाँ गहरी कटी हुई।","फूल बहुत छोटे, हल्के पीले।"]},
+ {id:322,hn:"जंगली मेथी",sci:"Trigonella polycerata",en:"Wild fenugreek",k:"b",pts:["तना लालपन लिए, हल्के रोएँ।","पत्ती में तीन पर्णक, पर्णक दाँतेदार।","फूल ज्यादातर पीले।"]},
+ {id:83,hn:"कासनी",sci:"Cichorium intybus",en:"Chicory",k:"b",pts:["सीधा पौधा, 1 मीटर तक; तने में दूधिया रस; मोटी मूसला जड़।","नीचे की पत्तियाँ बड़ी (30 सेमी तक), कटी हुई और दाँतेदार; ऊपर की छोटी, तने से लिपटी हुई।","फूल नीले से हल्के बैंगनी।"]},
+ {id:244,hn:"गाजर घास",sci:"Parthenium hysterophorus",en:"Congress grass",k:"b",pts:["सीधा पौधा, 2 मीटर तक; फूल आने पर ऊपर से बहुत शाखाएँ; तने पर लंबी धारियाँ।","पत्तियाँ हल्की हरी, गहरी कटी हुई, बारीक मुलायम रोएँ।","फूल क्रीम-सफेद, 4 से 6 मिमी, शाखाओं के सिरों पर।"]},
+ {id:197,hn:"जंगली गोभी",sci:"Launaea nudicaulis",en:"Bold-leaf launaea",k:"b",per:true,pts:["बहुवर्षीय पौधा, मूसला जड़; 40 से 50 सेमी तक।","जमीन से लगा पत्तियों का गुच्छा, जिससे पतली फैली हुई शाखाएँ निकलती हैं।","फूल पीले।"]},
+ {id:252,hn:"गुल्ली डंडा",alt:"मंडूसी, गेहूँ का मामा",sci:"Phalaris minor",en:"Little seed canary grass",k:"g",pts:["गुच्छेदार एकवर्षीय घास; शुरू में गेहूँ के पौधे जैसी दिखती है।","पत्तियाँ लंबी, पतली, नुकीली।","बाली हरी, घनी, अंडाकार से लंबी, 5 से 8 सेमी।"]},
+ {id:39,hn:"जंगली जई",sci:"Avena ludoviciana",en:"Wild oat",k:"g",pts:["गुच्छेदार एकवर्षीय घास, 25 से 120 सेमी।","पत्तियाँ गहरी हरी, 40 सेमी तक लंबी।","बाली ढीली और खुली; दानों पर गहरे रंग के मुड़े हुए शूक।"]},
+ {id:265,hn:"लोमड़ घास",sci:"Polypogon monspeliensis",en:"Annual rabbitsfoot grass",k:"g",pts:["एकवर्षीय घास।","पत्तियाँ चपटी, खुरदरी।","बाली बहुत घनी, पूँछ जैसी, पीले-भूरे शूकों से रोएँदार।"]},
+ {id:115,hn:"दूब",sci:"Cynodon dactylon",en:"Bermuda grass",k:"g",per:true,nogo:true,pts:["बहुवर्षीय घास; जमीन के ऊपरी 10 सेमी में फैलने वाले तने कई मीटर तक जाते हैं और हर गाँठ से नया पौधा बनता है।","पत्ती 15 सेमी तक लंबी, 3 से 5 मिमी चौड़ी।","बाली में 3 से 7 पतली शाखाएँ, एक ही जगह से निकली हुई।"]},
+ {id:123,hn:"मोथा",sci:"Cyperus rotundus",en:"Purple nutsedge",k:"s",per:true,nogo:true,pts:["बहुवर्षीय; जमीन में कड़ी, सुगंधित गाँठें (कंद); तना ऊपर से तिकोना।","पत्तियाँ पतली, लंबी, ऊपर से गहरी हरी।","बाली छतरी जैसी, लाल-भूरी।"]}
+];
+const WKIND={b:"चौड़ी पत्ती",g:"संकरी पत्ती (घास)",s:"मोथा कुल"};
+if(!S.wk) S.wk="all";
+function weedOpen(w){
+ const D=$("weedDlg");
+ $("wdImg").src="weeds/w"+String(w.id).padStart(3,"0")+".jpg"; $("wdImg").alt=w.hn;
+ $("wdName").textContent=w.hn+(w.alt?" ("+w.alt+")":"");
+ $("wdSci").textContent=w.sci+" · "+w.en;
+ $("wdType").textContent=WKIND[w.k]+(w.per?" · बहुवर्षीय":"");
+ const ul=$("wdPts"); ul.textContent=""; w.pts.forEach(p=>ul.appendChild(el("li",null,p)));
+ const note=$("wdNote"), go=$("wdGo");
+ note.hidden=!w.per;
+ note.textContent = w.nogo ? "यह जड़ या गाँठ से बार-बार उगता है। इस ऐप की सूची में इसकी अलग दवा नहीं है। खेत खाली होने पर गहरी जुताई करें और गाँठें व जड़ें बीनकर निकालें।"
+   : "यह बहुवर्षीय है और जड़ से दोबारा उग सकता है, इसलिए एक छिड़काव से पूरी तरह खत्म नहीं होता।";
+ go.hidden=!!w.nogo;
+ go.textContent=CROPS[S.crop].name+" में "+(w.k==="g"?"घास":"चौड़ी पत्ती")+" की दवाएँ देखें";
+ go.onclick=()=>{ S.wt=w.k; S.wtm="all"; D.close ? D.close() : D.removeAttribute("open"); calc(); $("result").scrollIntoView({behavior:"smooth",block:"start"}); };
+ if(D.showModal) D.showModal(); else D.setAttribute("open","");
+}
+(function(){
+ const box=$("weedId"), grid=$("weedGrid"), chips=$("weedChips");
+ const draw=()=>{
+  chips.textContent="";
+  [["all","सभी"],["b","चौड़ी पत्ती"],["g","घास"],["s","मोथा"]].forEach(o=>{ const b=el("button","chip",o[1]); b.type="button"; b.setAttribute("aria-pressed",String(S.wk===o[0])); b.onclick=()=>{ S.wk=o[0]; save(); draw(); }; chips.appendChild(b); });
+  grid.textContent="";
+  WEEDS.filter(w=>S.wk==="all"||w.k===S.wk).forEach(w=>{
+   const b=el("button","wcard"); b.type="button";
+   const ph=el("span","ph"); const im=el("img"); im.loading="lazy"; im.alt=""; im.src="weeds/w"+String(w.id).padStart(3,"0")+".jpg"; ph.appendChild(im);
+   b.appendChild(ph); b.appendChild(el("b",null,w.hn)); b.appendChild(el("small",null,w.sci));
+   b.onclick=()=>weedOpen(w); grid.appendChild(b); });
+ };
+ let done=false;
+ const first=()=>{ if(box.open && !done){ done=true; draw(); } };
+ box.addEventListener("toggle",()=>{ S.wopen=box.open; save(); first(); });
+ if(S.wopen){ box.open=true; first(); }
+ $("weedSrc").textContent=WEED_SRC;
+ $("wdSrc").textContent=WEED_SRC;
+ $("wdClose").onclick=()=>{ const D=$("weedDlg"); D.close ? D.close() : D.removeAttribute("open"); };
+ $("weedDlg").addEventListener("click",e=>{ if(e.target===$("weedDlg")) $("wdClose").onclick(); });
 })();
 
 drawPickers(); setTab(S.tab);
