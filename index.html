@@ -1011,7 +1011,7 @@ function pestRender(){
    left.appendChild(el("small",null,how+" · "+rate+(r.phi?" · प्रतीक्षा अवधि "+r.phi+" दिन":"")));
    d.appendChild(left); d.appendChild(el("b","num",right)); items.appendChild(d);
    const a=el("div","acts"); a.appendChild(slipBtn("p:"+S.crop+":"+pi+":"+ri));
-   if(r.en){ const pl=el("a","mini","दाम देखें"); pl.href="https://www.google.com/search?q="+encodeURIComponent(r.en+" price"); pl.target="_blank"; pl.rel="noopener"; a.appendChild(pl); }
+   if(r.en){ const pl=el("a","mini","Google पर दाम खोजें"); pl.href="https://www.google.com/search?q="+encodeURIComponent(r.en+" price"); pl.target="_blank"; pl.rel="noopener"; a.appendChild(pl); }
    left.appendChild(a);
    say.push(r.n+", "+how+", "+right.replace("/"," प्रति "));
    lines.push(pr.name+": "+r.n+" "+right);
@@ -1349,16 +1349,16 @@ function slipRender(){
 
 /* ---- खर्च ---- */
 function rupee(v){ return "₹"+Math.round(v).toLocaleString("en-IN"); }
-function priceLinks(en, all){
- const d=el("div","plinks"); d.appendChild(el("span",null,"ऑनलाइन दाम देखें:"));
- (all ? [["AgriBegri"," price site:agribegri.com"],["BigHaat"," price site:bighaat.com"],["सभी दुकानें"," price"]] : [["सभी दुकानें"," price"]]).forEach(x=>{ const a=el("a","mini",x[0]); a.href="https://www.google.com/search?q="+encodeURIComponent(en+x[1]); a.target="_blank"; a.rel="noopener"; d.appendChild(a); });
- d.appendChild(el("small",null,"दाम ब्रांड और पैक के अनुसार बदलता है। जो दाम मिले वह नीचे भरें।"));
+function priceLinks(en){
+ const d=el("div","plinks");
+ const a=el("a","mini","Google पर दाम खोजें"); a.href="https://www.google.com/search?q="+encodeURIComponent(en+" price"); a.target="_blank"; a.rel="noopener"; d.appendChild(a);
+ d.appendChild(el("small",null,"दाम ब्रांड, पैक और दुकान के अनुसार बदलता है। अपने दुकानदार से भी पूछें और जो दाम मिले वह नीचे भरें।"));
  return d;
 }
 function costBox(key, unit, total, area, uname, en){
  const d=el("details","cost"); const sv=S.price[key]||{}; d.open=!!(sv.pack && sv.price);
  d.appendChild(el("summary",null,"दाम देखें और खर्च निकालें"));
- if(en) d.appendChild(priceLinks(en,true));
+ if(en) d.appendChild(priceLinks(en));
  const row=el("div","row"); const U= unit==="ml" ? "मिली" : "ग्राम";
  const mk=(id,lab,val)=>{ const w=el("div"); const l=el("label",null,lab); const i=el("input"); i.type="number"; i.inputMode="decimal"; i.min="0"; i.value=val||""; l.appendChild(i); w.appendChild(l); row.appendChild(w); return i; };
  const ip=mk("p","पैक में कितनी दवा ("+U+")",sv.pack), ir=mk("r","पैक का दाम (₹)",sv.price);
