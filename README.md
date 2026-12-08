@@ -18,7 +18,6 @@ No login, no install, no cost. Works on any phone browser.
 
 ## Helpers for the farmer
 
-- Weed identification: photos and identification points for 28 rabi weeds, each linked to the matching herbicides (photos from the DWR Jabalpur handbook, see Sources)
 - Price links: opens an online search for the chemical's price; the farmer then types the price to get the cost
 - Spray weather check: wind and rain forecast for the phone's location or a chosen district (data from Open-Meteo.com)
 - Full tanks and the dose for the last part-filled tank
@@ -49,7 +48,6 @@ No login, no install, no cost. Works on any phone browser.
 - Department of Agriculture, Rajasthan: package of practices for rabi crops, Bikaner zone 1C, 2026-27
 - Punjab Agricultural University, Ludhiana: Package of Practices for Crops of Punjab, Rabi 2025-26
 - CIB&RC, Faridabad: Major Uses of Pesticides (approved label uses)
-- Naidu, V.S.G.R. 2012. Hand Book on Weed Identification. Directorate of Weed Science Research, Jabalpur (weed photos and descriptions, copyright ICAR)
 - ICAR institutes and state agricultural universities (the full list is at the bottom of the app)
 
 Every chemical row carries a tag that tells where the dose comes from:
@@ -70,6 +68,4 @@ Compiled by Dr. Lalit Kumar Rolaniya.
 
 ## License
 
-MIT, for the app code and the compiled recommendations.
-
-The weed photographs in the `weeds/` folder are not covered by the MIT licence. They are taken from Naidu, V.S.G.R. (2012), Hand Book on Weed Identification, Directorate of Weed Science Research, Jabalpur, and are copyright Indian Council of Agricultural Research. They may not be copied or reused from this repository without permission from ICAR.
+MIT
