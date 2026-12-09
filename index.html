@@ -538,8 +538,8 @@ footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;borde
  </ol>
 </details>
 <div class="disc" id="discChem"><b>ध्यान दें:</b> दवा की सभी मात्राएँ बाजार में मिलने वाली दवा की हैं, सक्रिय तत्व की नहीं। शीशी या पैकेट पर लिखी शक्ति (जैसे 30% EC) यहाँ लिखी शक्ति से मिलाएँ। हर दवा के आगे लगा चिह्न बताता है कि मात्रा लेबल, राज्य की सिफारिश या शोध से ली गई है। दवाओं का मिलान सरकारी प्रतिबंध सूची और CIB&RC की लेबल सूची (30.09.2025 तक) से 4 दिसंबर 2026 को किया गया; 2026 के प्रतिबंध आदेश 9 दिसंबर 2026 को जाँचे गए। अंतिम निर्णय दवा के लेबल और कृषि अधिकारी की सलाह से लें।</div>
-<div class="disc" id="discFert" hidden><b>ध्यान दें:</b> खाद की मात्रा सामान्य सिफारिश है; मिट्टी जाँच रिपोर्ट हो तो उसी के अनुसार खाद दें। बोरी पर लिखा ग्रेड (जैसे यूरिया 46% नत्रजन, DAP 18:46:0) यहाँ माने गए ग्रेड से मिलाएँ; ग्रेड अलग हो तो मात्रा बदल जाएगी। <span class="tag s" style="margin-left:0">PAU</span> चिह्न वाली फसलों की मात्रा पंजाब कृषि विश्वविद्यालय की है, क्योंकि राजस्थान में उस फसल की खाद सिफारिश नहीं मिली। अंतिम निर्णय मिट्टी जाँच और कृषि अधिकारी की सलाह से लें।</div>
-<div class="disc" id="discSow" hidden><b>ध्यान दें:</b> बुवाई का समय और बीज की मात्रा सामान्य सिफारिश है; किस्म और खेत की नमी के अनुसार बदल सकती है। कैलेंडर की तारीखें बुवाई की तारीख से गिनकर निकाली गई हैं, इसलिए अनुमान हैं। सिंचाई, खाद और छिड़काव फसल की अवस्था और मौसम देखकर करें। <span class="tag s" style="margin-left:0">PAU</span> चिह्न वाली फसलों की जानकारी पंजाब कृषि विश्वविद्यालय की है।</div>
+<div class="disc" id="discFert" hidden><b>ध्यान दें:</b> खाद की मात्रा सामान्य सिफारिश है; मिट्टी जाँच रिपोर्ट हो तो उसी के अनुसार खाद दें। बोरी पर लिखा ग्रेड (जैसे यूरिया 46% नत्रजन, DAP 18:46:0) यहाँ माने गए ग्रेड से मिलाएँ; ग्रेड अलग हो तो मात्रा बदल जाएगी। <span id="discFertPau" hidden>इस फसल के नाम के आगे <span class="tag s" style="margin-left:0">PAU</span> चिह्न लगा है: इसकी खाद की मात्रा पंजाब कृषि विश्वविद्यालय की है, क्योंकि राजस्थान में इस फसल की खाद सिफारिश नहीं मिली। </span>अंतिम निर्णय मिट्टी जाँच और कृषि अधिकारी की सलाह से लें।</div>
+<div class="disc" id="discSow" hidden><b>ध्यान दें:</b> बुवाई का समय और बीज की मात्रा सामान्य सिफारिश है; किस्म और खेत की नमी के अनुसार बदल सकती है। कैलेंडर की तारीखें बुवाई की तारीख से गिनकर निकाली गई हैं, इसलिए अनुमान हैं। सिंचाई, खाद और छिड़काव फसल की अवस्था और मौसम देखकर करें। <span id="discSowPau" hidden>इस फसल के नाम के आगे <span class="tag s" style="margin-left:0">PAU</span> चिह्न लगा है: इसकी जानकारी पंजाब कृषि विश्वविद्यालय की है।</span></div>
 <div class="disc" id="discDef" hidden><b>ध्यान दें:</b> लक्षण देखकर की गई पहचान केवल अनुमान है; पक्की पहचान मिट्टी या पौधे की जाँच से होती है। छिड़काव की मात्रा 15 लीटर टंकी के लिए है; घोल इससे तेज न बनाएँ। अंतिम निर्णय कृषि अधिकारी या कृषि विज्ञान केंद्र की सलाह से लें।</div>
 <details>
  <summary>स्रोत</summary>
@@ -836,6 +836,7 @@ function fertRender(){
  const u = UNITS.find(x=>x.id===S.unit), crop = CROPS[S.crop], f = FERT[crop.name];
  const area = S.area>0 ? S.area : 0, ha = area*u.m2/10000;
  const h=el("h2",null,crop.name+": खाद और उर्वरक"); if(f.pau){h.appendChild(el("span","tag s","PAU"));} R.appendChild(h);
+ $("discFertPau").hidden=!f.pau;   // PAU वाला वाक्य तभी दिखे जब यह चिह्न पन्ने पर हो
  R.appendChild(el("p","srcline",f.src));
  if(S.cond>=f.conds.length) S.cond=0;
  const c=f.conds[S.cond];
@@ -1168,10 +1169,12 @@ const PEST = {
 };
 
 function tagEl(t){ const c = t===L ? "tag l" : t===RS ? "tag r" : "tag s"; return el("span", c, t); }
-function legendEl(){
- // चिह्नों का मतलब: एक पंक्ति, दबाने पर खुलता है
- const d=el("details","legend"); const sm=el("summary"); [L,ST,RS].forEach(t=>sm.appendChild(tagEl(t))); sm.appendChild(document.createTextNode(" इन चिह्नों का मतलब")); d.appendChild(sm);
- [[L,"इस फसल के लिए दवा के लेबल (CIB&RC) पर दर्ज मात्रा।"],[ST,"कृषि विभाग राजस्थान की सिफारिश; इस फसल के लेबल पर पुष्टि नहीं मिली।"],[RS,"ICAR संस्थान, कृषि विश्वविद्यालय या दूसरे राज्य की सिफारिश; लेबल पर नहीं।"]]
+function legendEl(pau){
+ // चिह्नों का मतलब: एक पंक्ति, दबाने पर खुलता है। PAU चिह्न तभी जुड़ता है जब वह इस पन्ने पर लगा हो।
+ const rows=[[L,"इस फसल के लिए दवा के लेबल (CIB&RC) पर दर्ज मात्रा।"],[ST,"कृषि विभाग राजस्थान की सिफारिश; इस फसल के लेबल पर पुष्टि नहीं मिली।"],[RS,"ICAR संस्थान, कृषि विश्वविद्यालय या दूसरे राज्य की सिफारिश; लेबल पर नहीं।"]];
+ if(pau) rows.push(["PAU","पंजाब कृषि विश्वविद्यालय, लुधियाना की सिफारिश; राजस्थान की सिफारिश में यह बात नहीं मिली।"]);
+ const d=el("details","legend"); const sm=el("summary"); rows.forEach(x=>sm.appendChild(tagEl(x[0]))); sm.appendChild(document.createTextNode(" इन चिह्नों का मतलब")); d.appendChild(sm);
+ rows
   .forEach(x=>{const r=el("div"); r.appendChild(tagEl(x[0])); r.appendChild(document.createTextNode(" "+x[1])); d.appendChild(r);});
  return d;
 }
@@ -1184,7 +1187,7 @@ function pestRender(){
  const area = S.area>0 ? S.area : 0, ha = area*u.m2/10000;
  R.appendChild(el("h2",null,crop.name+": कीट और रोग"));
  R.appendChild(el("p","srcline",P.src));
- R.appendChild(legendEl());
+ R.appendChild(legendEl(P.tag==="PAU" || P.list.some(pr=>pr.rows.some(r=>r.tag==="PAU"))));
  const lines=[crop.name+" कीट-रोग | "+num(area)+" "+u.name+" | टंकी "+S.tank+" लीटर"];
  const keyOf=pr=>crop.name+"|"+pr.name, cards=[];
  const bar=el("div","pdbar"); bar.appendChild(el("span",null,"जो कीट या रोग खेत में दिखे, उसका नाम दबाएँ। दवा और मात्रा खुल जाएगी।"));
@@ -1515,6 +1518,7 @@ function sowRender(){
  const u=UNITS.find(x=>x.id===S.unit), crop=CROPS[S.crop], sw=SOW[crop.name];
  const area=S.area>0?S.area:0, ha=area*u.m2/10000, W=sw.tr?"रोपाई":"बुवाई";
  const h=el("h2",null,crop.name+": बीज, "+W+" और कैलेंडर"); if(sw.pau) h.appendChild(el("span","tag s","PAU")); R.appendChild(h);
+ $("discSowPau").hidden=!sw.pau;
  R.appendChild(el("p","srcline",sw.src));
  const lines=[crop.name+" | "+num(area)+" "+u.name];
  const card=(title)=>{ const c=el("div","card sched"); c.appendChild(el("h3",null,title)); R.appendChild(c); return c; };
