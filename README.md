@@ -13,7 +13,7 @@ No login, no install, no cost. Works on any phone browser.
 | बुवाई कैलेंडर (Sowing calendar) | Sowing time, seed quantity, spacing, seed treatment; enter the sowing date to get dated reminders for sprays, urea and irrigation |
 | खरपतवार (Weeds) | Herbicide, time of spray and dose for each crop, with a filter for weed type and spray timing |
 | खाद-उर्वरक (Fertilizer) | N-P-K dose converted to bags and kg of urea, DAP, SSP or NPK, with split timing |
-| कीट-रोग (Insects and diseases) | Insecticide and fungicide doses, with waiting period where the label gives one |
+| कीट-रोग (Insects and diseases) | A short list of insects and diseases with their symptoms; tapping one opens its insecticide or fungicide doses, with waiting period where the label gives one |
 | कमी के लक्षण (Deficiency symptoms) | Leaf symptoms and correction for 8 nutrients: N, P, K, S, Zn, Fe, Mn, B |
 | समस्या या सुझाव भेजें (Send a problem or suggestion) | The farmer writes, speaks or records the problem, adds up to 3 photos and sends it to the compilers |
 
@@ -50,7 +50,11 @@ The sheet side is a small Google Apps Script web app, in `apps-script/Code.gs`. 
 ## Helpers for the farmer
 
 - Price links: opens an online search for the chemical's price; the farmer then types the price to get the cost
-- Spray weather check: wind and rain forecast for the phone's location or a chosen district (data from Open-Meteo.com)
+- Today's work card: once the sowing date is entered, every crop tab shows the crop's age, the work due now and the next work with its date
+- Spray weather check: one tap shows the wind and rain forecast for the chosen district; the phone's location or another district can also be used (data from Open-Meteo.com)
+- Wheat fertilizer levels are shown for the farmer's own district where the state gives them district-wise (Sikar and Jaipur areas)
+- Crop pictures on the crop buttons (original line drawings made for this app)
+- Share button to send the app to other farmers, and the Kisan Call Centre number (1800-180-1551) with a call button
 - Full tanks and the dose for the last part-filled tank
 - Cost for the field from the pack price
 - Shop slip: a list of what to buy, sent by WhatsApp or copied
@@ -89,7 +93,7 @@ Every chemical row carries a tag that tells where the dose comes from:
 - **राज्य**: Rajasthan state recommendation, no label claim found for that crop
 - **शोध**: research or other-state recommendation
 
-Banned and discontinued pesticides are left out.
+Banned and discontinued pesticides are left out. The list was last checked on 9 December 2026 and includes the September 2026 order cancelling paraquat dichloride registrations (S.O. 5234(E)).
 
 ## Please note
 
