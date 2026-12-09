@@ -73,6 +73,8 @@ body.bigtext{--fs:1.2}
 .tab span{color:var(--ink)}
 .tab[aria-selected="true"]{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:#ffd95e;border-color:var(--brand);box-shadow:inset 0 -4px 0 var(--accent)}
 .tab[aria-selected="true"] span{color:#fff}
+.tab.wide{grid-column:1/-1;flex-direction:row;gap:8px;min-height:40px;padding:5px 10px}
+@media (min-width:640px){.tabs .in{grid-template-columns:repeat(6,1fr)}.tab.wide{grid-column:auto;flex-direction:column;gap:2px;min-height:62px;padding:6px 1px 7px}}
 [hidden]{display:none!important}
 </style>
 <nav class="tabs"><div class="in" role="tablist" aria-label="विषय">
@@ -81,6 +83,7 @@ body.bigtext{--fs:1.2}
  <button class="tab" role="tab" type="button" data-tab="fert" id="tab-fert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8l2.5 4.5V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-7.5z"/><path d="M9 7 8 3.5h8L15 7"/><path d="M9.5 15h5"/></svg><span>खाद-उर्वरक</span></button>
  <button class="tab" role="tab" type="button" data-tab="pest" id="tab-pest"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="4.5" ry="6"/><circle cx="12" cy="6" r="2"/><path d="M12 8v12M7.6 12 4 10.5M7.5 15H4M8.2 18 5 20M16.4 12 20 10.5M16.5 15H20M15.8 18 19 20"/></svg><span>कीट-रोग</span></button>
  <button class="tab" role="tab" type="button" data-tab="def" id="tab-def"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19 14.5 9.5"/><circle cx="14.5" cy="14" r="1" fill="currentColor"/><circle cx="10" cy="11.5" r="1" fill="currentColor"/></svg><span>कमी के लक्षण</span></button>
+ <button class="tab wide" role="tab" type="button" data-tab="fb" id="tab-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span>समस्या या सुझाव भेजें</span></button>
 </div></nav>
 
 <main class="wrap">
@@ -327,6 +330,44 @@ table.gr td.n,table.gr th.n{text-align:right;font-variant-numeric:tabular-nums}
 .spray b{font-family:var(--display);font-size:calc(17px*var(--fs));white-space:nowrap}
 </style>
 <section class="res" id="defResult" hidden></section>
+<style>
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}
+.fb .card{margin-top:12px}
+.fb .fld{margin-top:14px}
+.fb .fld:first-of-type{margin-top:12px}
+.fb input[type=text],.fb input[type=tel],.fb textarea,.fb select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;min-height:46px}
+.fb textarea{min-height:112px;resize:vertical;line-height:1.45;display:block}
+.fb .ph{display:flex;gap:8px;flex-wrap:wrap}
+.fb .ph label{font-weight:700;margin:0}
+.fb .ph label.off{opacity:.45;pointer-events:none}
+.fb .vh:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+.fb .hint{font-size:calc(13.5px*var(--fs));color:var(--muted);margin-top:6px;line-height:1.4}
+.fb .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fb .thumbs:empty{display:none}
+.fb .thumb{position:relative;width:96px;height:96px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+.fb .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.fb .thumb button{position:absolute;top:3px;right:3px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.68);color:#fff;font-size:calc(20px*var(--fs));line-height:1;cursor:pointer}
+.fb .mini svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
+.fb .mini.on{border-color:var(--warn);color:var(--warn)}
+.fb .say{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.fb .say .hint{margin-top:0;flex:1;min-width:150px}
+.fb .rec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.fb .rec b{font-variant-numeric:tabular-nums;font-size:calc(18px*var(--fs))}
+.fb .rec .mini{margin-left:auto}
+.fb .dot{width:12px;height:12px;border-radius:50%;background:var(--warn);animation:fbpulse 1s ease-in-out infinite}
+@keyframes fbpulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.fb .dot{animation:none}}
+.fb audio{display:block;width:100%;margin-top:4px}
+.fb .send{display:grid;gap:8px;margin-top:16px}
+.fb .send .go{border:0;border-radius:10px;min-height:50px;padding:8px 12px;font:inherit;font-weight:700;font-size:calc(17px*var(--fs));cursor:pointer;color:var(--brand-ink);background:linear-gradient(160deg,var(--brand),var(--brand-2));box-shadow:inset 0 -3px 0 var(--accent)}
+.fb .send .mini{justify-content:center;min-height:48px;border-radius:10px;font:inherit;font-weight:700;font-size:calc(16px*var(--fs))}
+.fb .send button:disabled{opacity:.55;cursor:wait}
+.fb .st{margin-top:10px;font-weight:700;line-height:1.4}
+.fb .st:empty{display:none}
+.fb .st.ok{color:var(--leaf)}
+.fb .st.bad{color:var(--warn)}
+</style>
+<section class="res" id="fbResult" hidden></section>
 <section class="step" id="slipBox" aria-labelledby="h-slip" hidden>
  <div class="sh"><h2 id="h-slip">दुकान की पर्ची</h2></div>
  <div id="slipHead"></div>
@@ -465,7 +506,8 @@ function num2(v){return v.toFixed(2).replace(/0+$/,"").replace(/\.$/,"");}
 function save(){try{localStorage.setItem("rabiDose", JSON.stringify(S));}catch(e){}}
 
 function ready(){ return !!S.picked; }
-function gateUI(){ document.querySelector("main").classList.toggle("gate", S.tab!=="def" && !ready()); }
+const noCrop=t=>t==="def"||t==="fb";   // इन टैब में फसल और जिला चुनना जरूरी नहीं
+function gateUI(){ document.querySelector("main").classList.toggle("gate", !noCrop(S.tab) && !ready()); }
 function drawPickers(){
  const sc=$("stepCrop"), cg=$("cropGrid"), cl=$("cropClosed"), shut = S.picked && !cropOpen;
  cg.textContent=""; cl.textContent=""; sc.classList.toggle("zc",shut); $("cropHead").hidden=shut; cg.hidden=shut; cl.hidden=!shut;
@@ -813,11 +855,12 @@ function renderExtra(){ if(S.tab==="fert") fertRender(); if(S.tab==="pest") pest
 function setTab(t){
  S.tab=t;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===t)));
- $("stepCrop").hidden = t==="def"; $("stepLand").hidden = t==="def"; $("stepTank").hidden = !(t==="herb"||t==="pest"); $("pestResult").hidden = t!=="pest";
+ $("stepCrop").hidden = noCrop(t); $("stepLand").hidden = noCrop(t); $("stepTank").hidden = !(t==="herb"||t==="pest"); $("pestResult").hidden = t!=="pest";
  $("wxBox").hidden = !(t==="herb"||t==="pest"); $("sowResult").hidden = t!=="sow"; $("discSow").hidden = t!=="sow";
- $("result").hidden = t!=="herb"; $("fertResult").hidden = t!=="fert"; $("defResult").hidden = t!=="def";
+ $("result").hidden = t!=="herb"; $("fertResult").hidden = t!=="fert"; $("defResult").hidden = t!=="def"; $("fbResult").hidden = t!=="fb";
  $("rulesBox").hidden = t!=="herb"; $("discChem").hidden = !(t==="herb"||t==="pest"); $("discFert").hidden = t!=="fert"; $("discDef").hidden = t!=="def"; $("pestRules").hidden = t!=="pest"; $("fertRules").hidden = t!=="fert"; $("defRules").hidden = t!=="def"; $("restrictBox").hidden = !(t==="herb"||t==="pest"); $("gradeBox").hidden = t!=="fert";
  if(t==="def") defRender();
+ if(t==="fb") fbRender();
  calc();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -1427,7 +1470,7 @@ function slipItems(){
  return out;
 }
 function slipRender(){
- const box=$("slipBox"), bar=$("slipBar"), items= S.tab==="def" ? [] : slipItems();
+ const box=$("slipBox"), bar=$("slipBar"), items= noCrop(S.tab) ? [] : slipItems();
  const u=UNITS.find(x=>x.id===S.unit), crop=CROPS[S.crop];
  box.hidden=bar.hidden=!items.length; document.body.classList.toggle("hasbar", !!items.length);
  if(!items.length) return;
@@ -1570,6 +1613,210 @@ function wxLoad(lat,lon,label){
  $("instBtn").onclick=()=>{ if(dp){ dp.prompt(); dp=null; $("instBtn").hidden=true; } };
  window.addEventListener("appinstalled",()=>{ $("instBtn").hidden=true; });
 })();
+
+/* ---- किसान की समस्या और सुझाव: लिखकर और फोटो के साथ भेजना ---- */
+const FB_WA="919592768006";   // WhatsApp नंबर जिस पर किसान का संदेश खुलता है
+const FB_URL="https://script.google.com/macros/s/AKfycbyt6rz64QJNOV7rRL2bo3Lx5Ul-e1LP-bgRLsitzGbYN9r8qUcNcbjHHmW6I6u6Vwsl6w/exec";              // Google Apps Script वेब ऐप का पता; खाली हो तो केवल WhatsApp का बटन दिखता है
+const FB_MAX=3, FB_SIDE=1280;
+const FB_VOICE_MAX=120;        // आवाज की रिकॉर्डिंग अधिकतम इतने सेकंड
+const FB={photos:[], built:false, busy:false};
+const VO={rec:null, chunks:[], blob:null, url:null, secs:0, t0:0, timer:null, stream:null};   // आवाज की रिकॉर्डिंग
+const FB_SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;                   // बोलकर लिखना
+const FB_CANREC=!!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+let fbSR=null;
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const fbClock=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
+function fbBtn(cls,html,text,fn){ const b=el("button",cls); b.type="button"; b.innerHTML=html||""; b.appendChild(document.createTextNode(text)); b.onclick=fn; return b; }
+if(!S.fb) S.fb={kind:"prob"};
+const BUBBLE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>';
+
+function fbShrink(file){
+ // फोटो को छोटा करके JPEG बनाता है ताकि कम इंटरनेट में भी जल्दी जाए
+ return new Promise((ok,bad)=>{
+  const u=URL.createObjectURL(file), im=new Image();
+  im.onload=()=>{ const k=Math.min(1, FB_SIDE/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement("canvas");
+   c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k));
+   const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+   URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",0.8)); };
+  im.onerror=()=>{ URL.revokeObjectURL(u); bad(new Error("photo")); };
+  im.src=u; });
+}
+function fbStatus(txt,cls){ const s=$("fbMsg"); s.textContent=txt||""; s.className="st"+(cls?" "+cls:""); }
+function fbThumbs(){
+ const box=$("fbThumbs"); box.textContent="";
+ FB.photos.forEach((p,i)=>{ const d=el("div","thumb"), im=el("img"); im.src=p; im.alt="फोटो "+(i+1); d.appendChild(im);
+  const x=el("button",null,"×"); x.type="button"; x.setAttribute("aria-label","फोटो "+(i+1)+" हटाएँ"); x.onclick=()=>{ FB.photos.splice(i,1); fbThumbs(); }; d.appendChild(x); box.appendChild(d); });
+ $("fbCount").textContent = FB.photos.length ? FB.photos.length+" फोटो जुड़ी" + (FB.photos.length>=FB_MAX ? " (इससे ज्यादा नहीं जुड़ेंगी)" : "") : "";
+ document.querySelectorAll("#fbResult .ph label").forEach(l=>l.classList.toggle("off", FB.photos.length>=FB_MAX));
+}
+function fbAdd(input){
+ const room=FB_MAX-FB.photos.length, files=[...input.files].filter(f=>/^image\//.test(f.type)).slice(0,room);
+ const skipped=input.files.length-files.length; input.value="";
+ if(!files.length){ if(skipped) fbStatus(room<=0 ? "अधिकतम "+FB_MAX+" फोटो ही जुड़ सकती हैं।" : "यह फाइल फोटो नहीं है।","bad"); return; }
+ fbStatus("फोटो जोड़ी जा रही है...");
+ Promise.all(files.map(f=>fbShrink(f).catch(()=>null))).then(list=>{
+  const good=list.filter(Boolean); good.forEach(p=>{ if(FB.photos.length<FB_MAX) FB.photos.push(p); }); fbThumbs();
+  fbStatus(good.length<list.length ? "एक फोटो नहीं खुल सकी। दूसरी फोटो चुनें।" : skipped ? "अधिकतम "+FB_MAX+" फोटो ही जुड़ सकती हैं।" : "", good.length<list.length||skipped ? "bad" : ""); });
+}
+function fbMicUI(){
+ const b=$("fbDictBtn"); if(!b) return;
+ b.classList.toggle("on",!!fbSR); b.lastChild.textContent = fbSR ? "सुनना रोकें" : "बोलकर लिखें"; b.setAttribute("aria-pressed",String(!!fbSR));
+}
+function fbDictate(){
+ // बोलकर लिखना: फोन बोली हुई हिंदी को अक्षरों में बदलकर समस्या के खाने में लिखता है
+ if(fbSR){ try{ fbSR.stop(); }catch(e){} return; }
+ if(VO.rec){ fbStatus("पहले आवाज की रिकॉर्डिंग रोकें।","bad"); return; }
+ if(!navigator.onLine){ fbStatus("बोलकर लिखने के लिए इंटरनेट चाहिए।","bad"); return; }
+ const ta=$("fbBody"), base=ta.value.trim() ? ta.value.replace(/\s+$/,"")+" " : "";
+ let r, err="", got=false;
+ try{ r=new FB_SR(); }catch(e){ fbStatus("इस फोन में बोलकर लिखना नहीं चलता। कीबोर्ड के माइक बटन से बोलकर लिखें।","bad"); return; }
+ r.lang="hi-IN"; r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
+ r.onresult=e=>{ let t=""; for(let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; if(t.trim()){ got=true; ta.value=(base+t).slice(0,1500); } };
+ r.onerror=e=>{ err=e.error||"x"; };
+ r.onend=()=>{ fbSR=null; fbMicUI(); ta.value=ta.value.replace(/\s+$/,"");
+  if(err==="not-allowed"||err==="service-not-allowed") fbStatus("माइक की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में इस ऐप के लिए माइक चालू करें।","bad");
+  else if(err==="network") fbStatus("बोलकर लिखने के लिए इंटरनेट चाहिए।","bad");
+  else if(err==="audio-capture") fbStatus("फोन का माइक नहीं मिला।","bad");
+  else if(err && err!=="aborted" && err!=="no-speech") fbStatus("बोलकर लिखना नहीं हो सका। कीबोर्ड के माइक बटन से भी बोलकर लिख सकते हैं।","bad");
+  else if(!got) fbStatus("आवाज सुनाई नहीं दी। बटन दबाकर फिर बोलें।","bad");
+  else fbStatus("लिख दिया गया। गलती हो तो ठीक कर लें। और बोलना हो तो बटन फिर दबाएँ।","ok"); };
+ fbSR=r; fbMicUI(); fbStatus("सुन रहा हूँ, अब बोलिए...");
+ try{ r.start(); }catch(e){ fbSR=null; fbMicUI(); fbStatus("बोलकर लिखना शुरू नहीं हो सका। फिर कोशिश करें।","bad"); }
+}
+function fbVoiceUI(){
+ const box=$("fbVoice"); if(!box) return; box.textContent="";
+ if(VO.rec){
+  const row=el("div","rec"); row.appendChild(el("span","dot")); const t=el("b",null,fbClock(VO.secs)); t.id="fbRecTime"; row.appendChild(t);
+  row.appendChild(el("span",null,"रिकॉर्ड हो रहा है, बोलिए")); const b=fbBtn("mini on","","रोकें",fbRecStop); b.id="fbRecStopBtn"; row.appendChild(b); box.appendChild(row);
+ } else if(VO.blob){
+  const a=el("audio"); a.controls=true; a.src=VO.url; a.id="fbAudio"; box.appendChild(a);
+  const row=el("div","rec"); row.appendChild(el("span",null,"आवाज जुड़ गई ("+fbClock(VO.secs)+")")); const x=fbBtn("mini","","हटाएँ",fbVoiceClear); x.id="fbRecDel"; row.appendChild(x); box.appendChild(row);
+ } else { const b=fbBtn("mini",MIC,"आवाज रिकॉर्ड करें",fbRecStart); b.id="fbRecBtn"; box.appendChild(b); }
+}
+function fbVoiceClear(){ if(VO.url) URL.revokeObjectURL(VO.url); VO.blob=null; VO.url=null; VO.secs=0; fbVoiceUI(); }
+function fbRecStart(){
+ if(VO.rec) return;
+ if(fbSR){ try{ fbSR.stop(); }catch(e){} }
+ navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+  const type=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+  let r; try{ r=new MediaRecorder(stream, Object.assign({audioBitsPerSecond:24000}, type?{mimeType:type}:{})); }
+  catch(e){ stream.getTracks().forEach(t=>t.stop()); fbStatus("इस फोन में आवाज रिकॉर्ड नहीं हो सकती। WhatsApp पर आवाज भेजें।","bad"); return; }
+  VO.chunks=[]; VO.stream=stream; VO.rec=r; VO.secs=0; VO.t0=Date.now();
+  r.ondataavailable=e=>{ if(e.data && e.data.size) VO.chunks.push(e.data); };
+  r.onstop=()=>{ clearInterval(VO.timer); stream.getTracks().forEach(t=>t.stop());
+   const blob=new Blob(VO.chunks,{type:r.mimeType||type||"audio/webm"}); VO.secs=Math.max(1,Math.round((Date.now()-VO.t0)/1000)); VO.rec=null; VO.stream=null; VO.chunks=[];
+   if(blob.size<800){ fbVoiceUI(); fbStatus("आवाज रिकॉर्ड नहीं हुई। फिर कोशिश करें।","bad"); return; }
+   if(VO.url) URL.revokeObjectURL(VO.url); VO.blob=blob; VO.url=URL.createObjectURL(blob); fbVoiceUI(); fbStatus("आवाज जुड़ गई। सुनकर देख लें, फिर भेजें।","ok"); };
+  r.start(1000); fbVoiceUI(); fbStatus("");
+  VO.timer=setInterval(()=>{ VO.secs=Math.floor((Date.now()-VO.t0)/1000); const t=$("fbRecTime"); if(t) t.textContent=fbClock(VO.secs); if(VO.secs>=FB_VOICE_MAX) fbRecStop(); },500);
+ }).catch(()=>{ fbStatus("माइक की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में इस ऐप के लिए माइक चालू करें।","bad"); });
+}
+function fbRecStop(){ if(VO.rec && VO.rec.state!=="inactive"){ try{ VO.rec.stop(); }catch(e){} } }
+function fbBlobData(b){ return new Promise((ok,bad)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=()=>bad(new Error("read")); r.readAsDataURL(b); }); }
+function fbRead(){
+ const v=id=>$(id).value.trim();
+ const d={app:"rabi", kind:S.fb.kind==="idea"?"सुझाव":"फसल की समस्या", crop:S.fb.kind==="idea"?"":v("fbCrop"), text:v("fbBody"), name:v("fbName"), village:v("fbVillage"), district:v("fbDist"), mobile:v("fbMobile").replace(/\D/g,"")};
+ if(VO.rec){ fbStatus("पहले आवाज की रिकॉर्डिंग रोकें।","bad"); return null; }
+ if(d.text.length<5 && !FB.photos.length && !VO.blob){ fbStatus(S.fb.kind==="idea" ? "पहले अपना सुझाव लिखें या बोलें।" : "पहले समस्या लिखें, बोलें या फोटो जोड़ें।","bad"); $("fbBody").focus(); return null; }
+ if(d.mobile && !/^[6-9]\d{9}$/.test(d.mobile.slice(-10))){ fbStatus("मोबाइल नंबर 10 अंकों का लिखें, या खाली छोड़ दें।","bad"); $("fbMobile").focus(); return null; }
+ if(d.mobile) d.mobile=d.mobile.slice(-10);
+ S.fb.name=d.name; S.fb.village=d.village; S.fb.dist=d.district; S.fb.mobile=d.mobile; save();
+ return d;
+}
+function fbText(d){
+ const L=["रबी फसल सलाहकार: "+d.kind];
+ if(d.crop) L.push("फसल: "+d.crop);
+ const place=[d.village, d.district ? "जिला "+d.district : ""].filter(Boolean).join(", "); if(place) L.push("जगह: "+place);
+ const who=[d.name, d.mobile].filter(Boolean).join(", "); if(who) L.push("नाम: "+who);
+ if(d.text) L.push((S.fb.kind==="idea"?"सुझाव: ":"समस्या: ")+d.text);
+ if(FB.photos.length) L.push("फोटो इसी चैट में भेज रहा हूँ।");
+ if(VO.blob) L.push("आवाज का संदेश भी इसी चैट में भेज रहा हूँ।");
+ return L.join("\n");
+}
+function fbWhatsApp(){
+ const d=fbRead(); if(!d) return;
+ const extra=[FB.photos.length ? "क्लिप का निशान दबाकर फोटो जोड़ें" : "", VO.blob ? "माइक दबाकर आवाज भेजें" : ""].filter(Boolean).join(" और ");
+ fbStatus(extra ? "WhatsApp खुल रहा है। वहाँ संदेश भेजें, फिर "+extra+"।" : "WhatsApp खुल रहा है। वहाँ भेजने का बटन दबाएँ।","ok");
+ window.open("https://wa.me/"+FB_WA+"?text="+encodeURIComponent(fbText(d)),"_blank","noopener");
+}
+function fbSend(){
+ if(FB.busy) return; const d=fbRead(); if(!d) return;
+ if(!navigator.onLine){ fbStatus("इंटरनेट बंद है। इंटरनेट चालू करके फिर भेजें।","bad"); return; }
+ d.photos=FB.photos.slice(0,FB_MAX);
+ const voice=VO.blob;
+ if(voice && voice.size>3.5*1024*1024){ fbStatus("आवाज की रिकॉर्डिंग बहुत बड़ी है। छोटी रिकॉर्डिंग करें या WhatsApp पर भेजें।","bad"); return; }
+ FB.busy=true; $("fbSendBtn").disabled=true; fbStatus(d.photos.length||voice ? "भेजा जा रहा है, थोड़ा रुकें..." : "भेजा जा रहा है...");
+ (voice ? fbBlobData(voice) : Promise.resolve(null))
+  .then(a=>{ if(a) d.audio=a; return fetch(FB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}); })
+  .then(r=>{ if(!r.ok) throw new Error("http"); return r.json(); })
+  .then(j=>{ if(!j || !j.ok) throw new Error("server");
+   const lost = !!voice && j.audio!==true;   // लिखी बात पहुँची पर आवाज नहीं
+   $("fbBody").value=""; FB.photos=[]; fbThumbs(); if(!lost) fbVoiceClear();
+   if(lost) fbStatus("लिखी हुई बात और फोटो पहुँच गई, पर आवाज नहीं पहुँच सकी। आवाज WhatsApp पर भेज दें।","bad");
+   else fbStatus("आपकी बात पहुँच गई। धन्यवाद।"+(d.mobile ? " जरूरत हुई तो आपके नंबर पर जवाब दिया जाएगा।" : " जवाब चाहिए तो अगली बार मोबाइल नंबर भी लिखें, या WhatsApp पर भेजें।"),"ok"); })
+  .catch(()=>{ fbStatus("भेजा नहीं जा सका। इंटरनेट देखकर फिर कोशिश करें, या नीचे WhatsApp से भेजें।","bad"); })
+  .then(()=>{ FB.busy=false; $("fbSendBtn").disabled=false; });
+}
+function fbKind(k){
+ S.fb.kind=k; save();
+ document.querySelectorAll("#fbKinds .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.k===k)));
+ $("fbCropFld").hidden = k==="idea";
+ $("fbTextLbl").textContent = k==="idea" ? "अपना सुझाव लिखें" : "समस्या लिखें";
+ $("fbBody").placeholder = k==="idea" ? "जैसे: ऐप में कौन सी बात समझ नहीं आई, क्या जोड़ा जाए, कौन सी जानकारी गलत लगी" : "जैसे: चने के पत्ते पीले पड़ रहे हैं। फसल 40 दिन की है, एक सिंचाई हो चुकी है।";
+ fbStatus("");
+}
+function fbBuild(){
+ const R=$("fbResult"); R.textContent=""; R.classList.add("fb");
+ R.appendChild(el("h2",null,"अपनी समस्या या सुझाव भेजें"));
+ R.appendChild(el("p","intro","फसल में रोग, कीट, खरपतवार या कोई और परेशानी हो तो लिखकर या बोलकर, फोटो के साथ भेजें। ऐप के बारे में सुझाव भी यहीं दें।"));
+ const card=el("div","card");
+ const fld=(label,node,id)=>{ const f=el("div","fld"); const l=el("label",null,label); if(node.id) l.htmlFor=node.id; if(id) l.id=id; f.appendChild(l); f.appendChild(node); card.appendChild(f); return f; };
+ const inp=(id,type,ph,val,extra)=>{ const i=el("input"); i.id=id; i.type=type; if(ph) i.placeholder=ph; i.value=val||""; Object.assign(i,extra||{}); return i; };
+
+ const kinds=el("div","chips"); kinds.id="fbKinds"; kinds.setAttribute("role","group"); kinds.setAttribute("aria-label","क्या भेजना है");
+ [["prob","फसल की समस्या"],["idea","ऐप के बारे में सुझाव"]].forEach(k=>{ const b=el("button","chip",k[1]); b.type="button"; b.dataset.k=k[0]; b.onclick=()=>fbKind(k[0]); kinds.appendChild(b); });
+ card.appendChild(kinds);
+
+ const sel=el("select"); sel.id="fbCrop"; const o0=el("option",null,"फसल चुनें"); o0.value=""; sel.appendChild(o0);
+ CROPS.forEach(c=>{ const o=el("option",null,c.name); o.value=c.name; sel.appendChild(o); });
+ const oo=el("option",null,"कोई और फसल"); oo.value="कोई और फसल"; sel.appendChild(oo);
+ fld("फसल",sel).id="fbCropFld";
+
+ const ta=el("textarea"); ta.id="fbBody"; ta.rows=4; ta.maxLength=1500; const tf=fld("समस्या लिखें",ta,"fbTextLbl");
+ if(FB_SR){ const row=el("div","say"); const b=fbBtn("mini",MIC,"बोलकर लिखें",fbDictate); b.id="fbDictBtn"; b.setAttribute("aria-pressed","false"); row.appendChild(b);
+  row.appendChild(el("span","hint","बटन दबाकर हिंदी में बोलें, फोन अपने आप लिख देगा।")); tf.appendChild(row); }
+ else tf.appendChild(el("div","hint","कीबोर्ड पर माइक का बटन दबाकर बोलकर भी लिख सकते हैं।"));
+
+ if(FB_URL && FB_CANREC){ const vf=el("div","fld"); vf.appendChild(el("label",null,"या अपनी आवाज में बताएँ (2 मिनट तक)")); const vb=el("div"); vb.id="fbVoice"; vf.appendChild(vb); card.appendChild(vf); }
+
+ const pf=el("div","fld"); pf.appendChild(el("label",null,"फोटो जोड़ें ("+FB_MAX+" तक)"));
+ const ph=el("div","ph");
+ const pick=(id,text,cam)=>{ const i=el("input","vh"); i.type="file"; i.id=id; i.accept="image/*"; if(cam) i.setAttribute("capture","environment"); else i.multiple=true; i.onchange=()=>fbAdd(i);
+  const l=el("label","mini",text); l.htmlFor=id; ph.appendChild(i); ph.appendChild(l); };
+ pick("fbCam","फोटो खींचें",true); pick("fbGal","गैलरी से चुनें",false);
+ pf.appendChild(ph); pf.appendChild(el("div","hint","पास से और रोशनी में फोटो लें। एक फोटो पूरे पौधे की और एक खराब हिस्से की हो तो पहचान आसान होती है।"));
+ const th=el("div","thumbs"); th.id="fbThumbs"; pf.appendChild(th); const cnt=el("div","hint"); cnt.id="fbCount"; pf.appendChild(cnt); card.appendChild(pf);
+
+ fld("आपका नाम",inp("fbName","text","",S.fb.name,{maxLength:60,autocomplete:"name"}));
+ fld("गाँव और तहसील",inp("fbVillage","text","",S.fb.village,{maxLength:80}));
+ fld("जिला",inp("fbDist","text","",S.fb.dist,{maxLength:40}));
+ fld("मोबाइल नंबर (जवाब के लिए)",inp("fbMobile","tel","10 अंक",S.fb.mobile,{maxLength:14,inputMode:"numeric",autocomplete:"tel"}));
+
+ const send=el("div","send");
+ if(FB_URL){ const b=el("button","go","भेजें"); b.type="button"; b.id="fbSendBtn"; b.onclick=fbSend; send.appendChild(b); }
+ const w=el("button", FB_URL ? "mini wa" : "go","WhatsApp पर भेजें"); w.type="button"; w.id="fbWaBtn"; w.onclick=fbWhatsApp; send.appendChild(w);
+ card.appendChild(send);
+ const st=el("div","st"); st.id="fbMsg"; st.setAttribute("role","status"); st.setAttribute("aria-live","polite"); card.appendChild(st);
+ R.appendChild(card);
+ R.appendChild(el("div","tip plain","नाम, गाँव और मोबाइल नंबर लिखना जरूरी नहीं है। जो जानकारी आप भेजते हैं वह सलाह देने और ऐप सुधारने के लिए संकलनकर्ताओं के पास जाती है।"));
+ FB.built=true; fbKind(S.fb.kind==="idea"?"idea":"prob"); fbThumbs(); fbVoiceUI();
+}
+function fbRender(){
+ if(!FB.built) fbBuild();
+ // चुनी हुई फसल और जिला अपने आप भर जाते हैं; किसान इन्हें बदल सकता है
+ if(S.picked && !$("fbCrop").value) $("fbCrop").value=CROPS[S.crop].name;
+ if(!$("fbDist").value && S.dist && typeof DISTS!=="undefined" && DISTS.some(d=>d.n===S.dist)) $("fbDist").value=S.dist;
+}
 
 /* ================= कृषि खण्ड (जोन) ================= */
 // Base data in the app is the Bikaner booklet (zone 1-C). Other zones override crop by crop.
@@ -3158,12 +3405,12 @@ function applyZone(){
  ready=()=>!!S.picked && !!S.dist;
  $("sowResult").parentNode.insertBefore(note,$("sowResult"));
  const zoneUI=()=>{ const c=CROPS[S.crop];
-  sec.hidden = S.tab==="def" || !S.picked;
-  note.hidden = !c.zfb || S.tab==="def";
+  sec.hidden = noCrop(S.tab) || !S.picked;
+  note.hidden = !c.zfb || noCrop(S.tab);
   if(c.zfb){ note.textContent=""; const b=el("b"); b.innerHTML=FLAG; b.appendChild(document.createTextNode("आपके जिले में "+c.name+" की सिफारिश नहीं है।")); note.appendChild(b);
    note.appendChild(document.createTextNode("नीचे की पूरी जानकारी (बुवाई, खरपतवार, खाद, कीट-रोग) "+areaTxt(c.zfb)+" से ली गई है। यह आपके जिले के लिए जाँची हुई नहीं है; अपनाने से पहले कृषि पर्यवेक्षक से पूछ लें।")); } };
  const baseShare=shareRow; shareRow=function(lines){ const c=CROPS[S.crop];
-  if(c.zfb && S.tab!=="def"){ lines=lines.slice(); lines.splice(1,0,"ध्यान दें: आपके जिले में "+c.name+" की सिफारिश नहीं है। यह जानकारी "+areaTxt(c.zfb)+" से ली गई है।"); }
+  if(c.zfb && !noCrop(S.tab)){ lines=lines.slice(); lines.splice(1,0,"ध्यान दें: आपके जिले में "+c.name+" की सिफारिश नहीं है। यह जानकारी "+areaTxt(c.zfb)+" से ली गई है।"); }
   return baseShare(lines); };
  const baseCalc=calc; calc=function(){ baseCalc(); zoneUI(); };
  const baseTab=setTab; setTab=function(t){ baseTab(t); zoneUI(); };

@@ -15,6 +15,7 @@ No login, no install, no cost. Works on any phone browser.
 | खाद-उर्वरक (Fertilizer) | N-P-K dose converted to bags and kg of urea, DAP, SSP or NPK, with split timing |
 | कीट-रोग (Insects and diseases) | Insecticide and fungicide doses, with waiting period where the label gives one |
 | कमी के लक्षण (Deficiency symptoms) | Leaf symptoms and correction for 8 nutrients: N, P, K, S, Zn, Fe, Mn, B |
+| समस्या या सुझाव भेजें (Send a problem or suggestion) | The farmer writes, speaks or records the problem, adds up to 3 photos and sends it to the compilers |
 
 ## District-wise recommendations
 
@@ -32,6 +33,17 @@ The farmer picks the crop first and then the district. The land, tank and weathe
 - If a district has no recommendation for a crop or a herbicide, the app says so with a flag and shows the recommendation of the nearest districts, naming them.
 - The sowing-date picker accepts dates from 15 days before to 15 days after the recommended sowing time (wheat and barley: 1 October to 31 December).
 - Every pre-emergence herbicide carries a flag that the soil surface must be moist at the time of spray.
+
+## Farmer's problem and suggestion tab
+
+- The farmer can type the problem, tap "बोलकर लिखें" to speak it into text (Hindi), or record a voice message of up to 2 minutes.
+- Up to 3 photos can be added from the camera or the gallery. The app shrinks each photo before sending.
+- "भेजें" stores the message as one row in the compilers' Google Sheet, and the photos and the recording in a Google Drive folder.
+- "WhatsApp पर भेजें" opens a WhatsApp chat with the compiler with the message already written. Photos and voice are then added inside WhatsApp.
+- Name, village, district and mobile number are optional. They are kept on the farmer's phone for the next message.
+- The tab needs no crop or district to be chosen first.
+
+The sheet side is a small Google Apps Script web app, in `apps-script/Code.gs`. To run your own copy: make a Google Sheet, open Extensions, then Apps Script, paste the file, run `setup` once, deploy it as a web app (execute as you, access for anyone), and put the web app address in `FB_URL` in `index.html`. `FB_WA` holds the WhatsApp number.
 
 ## Helpers for the farmer
 
