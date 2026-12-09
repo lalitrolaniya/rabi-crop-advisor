@@ -349,6 +349,13 @@ table.gr td.n,table.gr th.n{text-align:right;font-variant-numeric:tabular-nums}
 .fb .thumb button{position:absolute;top:3px;right:3px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.68);color:#fff;font-size:calc(20px*var(--fs));line-height:1;cursor:pointer}
 .fb .mini svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
 .fb .mini.on{border-color:var(--warn);color:var(--warn)}
+.fb .tipsbox{margin:0 0 8px}
+.fb .tipsbox .hint{margin:0 0 7px}
+.fb .tips{display:flex;flex-wrap:wrap;gap:6px}
+.fb .tips .chip{font-size:calc(15px*var(--fs));padding:5px 12px;line-height:1.3;text-align:left}
+.fb .adv{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--tint);border-left:4px solid var(--leaf);line-height:1.4}
+.fb .adv[hidden]{display:none}
+.fb .adv span{flex:1;min-width:170px}
 .fb .say{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .fb .say .hint{margin-top:0;flex:1;min-width:150px}
 .fb .rec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -1630,6 +1637,31 @@ function fbBtn(cls,html,text,fn){ const b=el("button",cls); b.type="button"; b.i
 if(!S.fb) S.fb={kind:"prob"};
 const BUBBLE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>';
 
+/* समस्या के खाने में धुंधला दिखने वाला उदाहरण, चुनी हुई फसल के अनुसार। किसान के लिखते ही यह हट जाता है। */
+const FB_OBL={"चना":"चने","जीरा":"जीरे","धनिया":"धनिये","मटर (दाना)":"मटर","सरसों / राई":"सरसों","जई (चारा)":"जई","प्याज (रबी)":"प्याज"};
+const fbCropNm=n=>FB_OBL[n]||n;
+const FB_EX={
+ "गेहूँ":"गेहूँ में दीमक लगी है, पौधे सूख रहे हैं। फसल 40 दिन की है, एक सिंचाई हो चुकी है।",
+ "जौ":"जौ के पौधे छोटे रह गए हैं और पीले पड़ रहे हैं। फसल 40 दिन की है, एक सिंचाई हो चुकी है।",
+ "चना":"चने के पत्ते पीले पड़ रहे हैं। फसल 40 दिन की है, एक सिंचाई हो चुकी है।",
+ "मसूर":"मसूर के पौधे जगह-जगह सूख रहे हैं। फसल 40 दिन की है, एक सिंचाई हो चुकी है।",
+ "मटर (दाना)":"मटर की पत्तियों पर सफेद चूर्ण जम गया है। फसल 60 दिन की है, फलियाँ बन रही हैं।",
+ "सरसों / राई":"सरसों में मोयला (चेपा) लगा है। फसल 70 दिन की है, फूल आ रहे हैं।",
+ "तारामीरा":"तारामीरा में मोयला (चेपा) लगा है। फसल 60 दिन की है, फूल आ रहे हैं।",
+ "अलसी":"अलसी के पौधे मुरझाकर सूख रहे हैं। फसल 40 दिन की है, एक सिंचाई हो चुकी है।",
+ "जीरा":"जीरे के पौधे काले पड़कर झुलस रहे हैं। फसल 50 दिन की है, तीन दिन से बादल छाए हैं।",
+ "धनिया":"धनिये के तनों पर गाँठें बन रही हैं। फसल 50 दिन की है, दो सिंचाई हो चुकी हैं।",
+ "सौंफ":"सौंफ में मोयला (चेपा) लगा है। फसल में फूल आ रहे हैं।",
+ "मेथी":"मेथी की पत्तियों पर सफेद चूर्ण जम गया है। फसल 60 दिन की है, तीन सिंचाई हो चुकी हैं।",
+ "ईसबगोल":"ईसबगोल की पत्तियों पर फफूँद दिख रही है। फसल 55 दिन की है, बालियाँ निकल रही हैं।",
+ "सुवा":"सुवा में मोयला (चेपा) लगा है। फसल में फूल आ रहे हैं।",
+ "रिजका":"रिजका में अमरबेल फैल रही है। दो कटाई हो चुकी हैं।",
+ "बरसीम":"बरसीम की पत्तियाँ लट खा रही है। दो कटाई हो चुकी हैं।",
+ "जई (चारा)":"जई में मोयला (चेपा) लगा है। फसल 50 दिन की है, पहली कटाई होने वाली है।",
+ "प्याज (रबी)":"प्याज की पत्तियों पर सफेद चकत्ते पड़ रहे हैं। रोपाई को 45 दिन हुए हैं।",
+ "लहसुन":"लहसुन की पत्तियाँ ऊपर से पीली होकर सूख रही हैं। फसल 60 दिन की है।"
+};
+
 function fbShrink(file){
  // फोटो को छोटा करके JPEG बनाता है ताकि कम इंटरनेट में भी जल्दी जाए
  return new Promise((ok,bad)=>{
@@ -1716,8 +1748,9 @@ function fbBlobData(b){ return new Promise((ok,bad)=>{ const r=new FileReader();
 function fbRead(){
  const v=id=>$(id).value.trim();
  const d={app:"rabi", kind:S.fb.kind==="idea"?"सुझाव":"फसल की समस्या", crop:S.fb.kind==="idea"?"":v("fbCrop"), text:v("fbBody"), name:v("fbName"), village:v("fbVillage"), district:v("fbDist"), mobile:v("fbMobile").replace(/\D/g,"")};
+ d.picks = S.fb.kind==="idea" || d.crop!==FB.tipCrop ? [] : FB.tips.slice();
  if(VO.rec){ fbStatus("पहले आवाज की रिकॉर्डिंग रोकें।","bad"); return null; }
- if(d.text.length<5 && !FB.photos.length && !VO.blob){ fbStatus(S.fb.kind==="idea" ? "पहले अपना सुझाव लिखें या बोलें।" : "पहले समस्या लिखें, बोलें या फोटो जोड़ें।","bad"); $("fbBody").focus(); return null; }
+ if(d.text.length<5 && !FB.photos.length && !VO.blob && !d.picks.length){ fbStatus(S.fb.kind==="idea" ? "पहले अपना सुझाव लिखें या बोलें।" : "पहले समस्या लिखें, बोलें या फोटो जोड़ें।","bad"); $("fbBody").focus(); return null; }
  if(d.mobile && !/^[6-9]\d{9}$/.test(d.mobile.slice(-10))){ fbStatus("मोबाइल नंबर 10 अंकों का लिखें, या खाली छोड़ दें।","bad"); $("fbMobile").focus(); return null; }
  if(d.mobile) d.mobile=d.mobile.slice(-10);
  S.fb.name=d.name; S.fb.village=d.village; S.fb.dist=d.district; S.fb.mobile=d.mobile; save();
@@ -1728,6 +1761,7 @@ function fbText(d){
  if(d.crop) L.push("फसल: "+d.crop);
  const place=[d.village, d.district ? "जिला "+d.district : ""].filter(Boolean).join(", "); if(place) L.push("जगह: "+place);
  const who=[d.name, d.mobile].filter(Boolean).join(", "); if(who) L.push("नाम: "+who);
+ if(d.picks.length) L.push("चुनी हुई समस्या: "+d.picks.join("; "));
  if(d.text) L.push((S.fb.kind==="idea"?"सुझाव: ":"समस्या: ")+d.text);
  if(FB.photos.length) L.push("फोटो इसी चैट में भेज रहा हूँ।");
  if(VO.blob) L.push("आवाज का संदेश भी इसी चैट में भेज रहा हूँ।");
@@ -1742,7 +1776,8 @@ function fbWhatsApp(){
 function fbSend(){
  if(FB.busy) return; const d=fbRead(); if(!d) return;
  if(!navigator.onLine){ fbStatus("इंटरनेट बंद है। इंटरनेट चालू करके फिर भेजें।","bad"); return; }
- d.photos=FB.photos.slice(0,FB_MAX);
+ if(d.picks.length) d.text="चुनी हुई समस्या: "+d.picks.join("; ")+"।"+(d.text ? " "+d.text : "");
+ delete d.picks; d.photos=FB.photos.slice(0,FB_MAX);
  const voice=VO.blob;
  if(voice && voice.size>3.5*1024*1024){ fbStatus("आवाज की रिकॉर्डिंग बहुत बड़ी है। छोटी रिकॉर्डिंग करें या WhatsApp पर भेजें।","bad"); return; }
  FB.busy=true; $("fbSendBtn").disabled=true; fbStatus(d.photos.length||voice ? "भेजा जा रहा है, थोड़ा रुकें..." : "भेजा जा रहा है...");
@@ -1751,19 +1786,91 @@ function fbSend(){
   .then(r=>{ if(!r.ok) throw new Error("http"); return r.json(); })
   .then(j=>{ if(!j || !j.ok) throw new Error("server");
    const lost = !!voice && j.audio!==true;   // लिखी बात पहुँची पर आवाज नहीं
-   $("fbBody").value=""; FB.photos=[]; fbThumbs(); if(!lost) fbVoiceClear();
+   $("fbBody").value=""; FB.tips=[]; fbHintUI(); FB.photos=[]; fbThumbs(); if(!lost) fbVoiceClear();
    if(lost) fbStatus("लिखी हुई बात और फोटो पहुँच गई, पर आवाज नहीं पहुँच सकी। आवाज WhatsApp पर भेज दें।","bad");
    else fbStatus("आपकी बात पहुँच गई। धन्यवाद।"+(d.mobile ? " जरूरत हुई तो आपके नंबर पर जवाब दिया जाएगा।" : " जवाब चाहिए तो अगली बार मोबाइल नंबर भी लिखें, या WhatsApp पर भेजें।"),"ok"); })
   .catch(()=>{ fbStatus("भेजा नहीं जा सका। इंटरनेट देखकर फिर कोशिश करें, या नीचे WhatsApp से भेजें।","bad"); })
   .then(()=>{ FB.busy=false; $("fbSendBtn").disabled=false; });
 }
+/* फसल के अनुसार आम समस्याओं के बटन। बटन दबाने पर समस्या के खाने का धुंधला उदाहरण उसी समस्या का हो जाता है; खाने में कुछ लिखा नहीं जाता।
+   हर पंक्ति: [बटन का नाम, समस्या का वाक्य, ऐप में उसकी सलाह खोजने का पैटर्न (या "herb" = खरपतवार टैब), उदाहरण का बाकी हिस्सा, पैटर्न न मिले तो "herb"] */
+const D40="फसल 40 दिन की है, एक सिंचाई हो चुकी है।", D40N="फसल 40 दिन की है।", FLW="फसल में फूल आ रहे हैं।", PODS="फसल में फलियाँ बन रही हैं।", EARS="फसल में बालियाँ आ रही हैं।", CUT2="दो कटाई हो चुकी हैं।", D80="फसल 80 दिन की है, तीन सिंचाई हो चुकी हैं।";
+const T_DIM=["दीमक","दीमक लगी है, पौधे सूख रहे हैं",/दीमक|भूमिगत/,D40], T_ROLI=["रोली","पत्तियों पर रोली आ गई है",/रोली/,D80],
+ T_MOY=["मोयला (चेपा)","मोयला (चेपा) लगा है",/मोयला|चेपा|माहू|रस चूसक/,FLW], T_CHH=["छाछ्या (सफेद चूर्ण)","पत्तियों पर सफेद चूर्ण है (छाछ्या)",/छाछ्या/,FLW],
+ T_KAND=["काली बालियाँ (कण्डवा)","बालियाँ काली निकल रही हैं (कण्डवा)",/कण्ड/,D80], T_MOL=["मोल्या","मोल्या रोग है, पौधे छोटे और पीले रह गए हैं",/मोल्या/,D40],
+ T_POD=["फली छेदक लट","लट फलियों में छेद कर रही है",/फली छेदक/,PODS], T_TUL=["तुलासिता (फफूँद)","पत्तियों पर फफूँद है (तुलासिता)",/तुलासिता/,"फसल 55 दिन की है।"],
+ T_THR=["थ्रिप्स","थ्रिप्स लगे हैं, पत्तियों पर सफेद चकत्ते हैं",/थ्रिप्स/,"फसल 60 दिन की है।"], T_PUR=["बैंगनी धब्बे (अंगमारी)","पत्तियों पर बैंगनी धब्बे हैं (अंगमारी)",/अंगमारी|झुलसा/,"फसल 80 दिन की है।"],
+ T_PB=["पेन्टेड बग, आरा मक्खी","छोटे पौधों को पेन्टेड बग या आरा मक्खी खा रही है",/पेन्टेड|आरा मक्खी/,"फसल 10 दिन की है।"], T_WR=["सफेद रोली, झुलसा","पत्तियों पर सफेद रोली या झुलसा के धब्बे हैं",/सफेद रोली|झुलसा/,"फसल 60 दिन की है।"];
+const tl=(t,rest)=>[t[0],t[1],t[2],rest,t[4]];   // वही बटन, उदाहरण का बाकी हिस्सा इस फसल के अनुसार
+const FB_TIPS={
+ "गेहूँ":[T_DIM,T_ROLI,tl(T_MOY,EARS),T_KAND,T_MOL],
+ "जौ":[T_DIM,T_ROLI,["मोयला या मकड़ी","मोयला या मकड़ी लगी है",/मोयला|मकड़ी|माइट/,EARS],T_KAND,T_MOL],
+ "चना":[["उखटा (पौधे सूख रहे हैं)","पौधे जगह-जगह सूखकर मर रहे हैं (उखटा)",/उखटा|उकठा/,D40],T_POD,["दीमक या कटवर्म","दीमक या कटवर्म से पौधे कट और सूख रहे हैं",/दीमक|कटवर्म/,"फसल 20 दिन की है।"],
+  ["झुलसा","झुलसा रोग है, पत्तियों और तनों पर धब्बे हैं",/झुलसा/,"फसल में फूल आ रहे हैं, कई दिन से बादल और बारिश है।"],["पाला","पाले से नुकसान हुआ है",/पाला/,FLW]],
+ "मसूर":[["उखटा (पौधे सूख रहे हैं)","पौधे सूखकर मर रहे हैं (उखटा)",/उखटा|कॉलर/,D40],T_POD,T_MOY,T_DIM],
+ "मटर (दाना)":[tl(T_CHH,PODS),T_POD,["लीफ माइनर","पत्तियों के अंदर सुरंगें बन रही हैं (लीफ माइनर)",/लीफ माइनर/,"फसल 45 दिन की है।"],["जड़ गलन","जड़ें गल रही हैं, पौधे सूख रहे हैं",/जड़ गलन/,"फसल 30 दिन की है, एक सिंचाई हो चुकी है।"]],
+ "सरसों / राई":[tl(T_MOY,"फसल 70 दिन की है, फूल आ रहे हैं।"),T_PB,T_WR,["तना गलन","तना गल रहा है, पौधे सूख रहे हैं",/तना गलन|तना सड़न/,"फसल 70 दिन की है, दो सिंचाई हो चुकी हैं।"],["आग्या (ओरोबंकी)","आग्या (ओरोबंकी) उग आया है",/ओरोब/,"फसल 50 दिन की है।","herb"]],
+ "तारामीरा":[tl(T_MOY,"फसल 60 दिन की है, फूल आ रहे हैं।"),T_PB,T_WR,tl(T_DIM,"फसल 40 दिन की है, सिंचाई नहीं हुई है।")],
+ "अलसी":[["उखटा (पौधे मुरझा रहे हैं)","पौधे मुरझाकर सूख रहे हैं (उखटा)",/उखटा/,D40],tl(T_ROLI,"फसल 80 दिन की है, दो सिंचाई हो चुकी हैं।"),T_CHH,["कली मक्खी","कलियों को मक्खी की लट खा रही है, दाने नहीं बन रहे",/बड फ्लाई|कली मक्खी/,"फसल में कलियाँ और फूल आ रहे हैं।"],T_DIM],
+ "जीरा":[["उखटा (पौधे मुरझा रहे हैं)","पौधे हरे ही मुरझाकर सूख रहे हैं (उखटा)",/उखटा|उकठा/,"फसल 35 दिन की है।"],["झुलसा (पौधे काले पड़ना)","झुलसा रोग है, पौधे काले पड़कर झुक रहे हैं",/झुलसा/,"फसल 50 दिन की है, तीन दिन से बादल छाए हैं।"],T_CHH,T_MOY],
+ "धनिया":[["लौंगिया (तने पर गाँठें)","तनों पर गाँठें बन रही हैं (लौंगिया)",/स्टेम गॉल|तना पिटिका/,"फसल 50 दिन की है, दो सिंचाई हो चुकी हैं।"],T_CHH,T_MOY,["झुलसा","झुलसा रोग है, पत्तियों पर धब्बे हैं",/झुलसा/,"फसल में फूल आ रहे हैं, बादल छाए हैं।"]],
+ "सौंफ":[T_MOY,T_CHH,["जड़ या तना गलन","जड़ या तना गल रहा है",/गलन/,"फसल 60 दिन की है।"]],
+ "मेथी":[tl(T_CHH,PODS),["तुलासिता (पीले धब्बे)","पत्तियों पर पीले धब्बे हैं और नीचे फफूँद है (तुलासिता)",/तुलासिता/,"फसल 50 दिन की है, दो सिंचाई हो चुकी हैं।"],T_MOY,["जड़ गलन या उखटा","जड़ें गल रही हैं, पौधे सूख रहे हैं",/जड़ गलन|उखटा/,"फसल 35 दिन की है, दो सिंचाई हो चुकी हैं।"]],
+ "ईसबगोल":[tl(T_TUL,"फसल 55 दिन की है, बालियाँ निकल रही हैं।"),tl(T_MOY,"फसल में बालियाँ निकल रही हैं।"),["उखटा (पौधे सूख रहे हैं)","पौधे सूखकर मर रहे हैं (उखटा)",/उखटा|उकठा/,D40N]],
+ "सुवा":[T_MOY,T_CHH,tl(T_DIM,D40N)],
+ "रिजका":[["अमरबेल","अमरबेल फैल रही है","herb",CUT2],tl(T_MOY,CUT2),["पत्तियों पर फफूँद","पत्तियों पर फफूँद है, पत्तियाँ खराब हो रही हैं",/डाउनी|पत्ती रोग/,CUT2],["लट","लट पत्तियाँ खा रही है",/लट/,CUT2]],
+ "बरसीम":[["लट","लट पत्तियाँ खा रही है",/लट/,"तीन कटाई हो चुकी हैं।"],["मोयला या थ्रिप्स","मोयला या थ्रिप्स लगे हैं",/मोयला|चेपा/,CUT2],["कासनी","कासनी बहुत है","herb","फसल 30 दिन की है।"]],
+ "जई (चारा)":[tl(T_MOY,"फसल 50 दिन की है, पहली कटाई होने वाली है।"),T_DIM],
+ "प्याज (रबी)":[tl(T_THR,"रोपाई को 45 दिन हुए हैं।"),tl(T_PUR,"रोपाई को 60 दिन हुए हैं।"),tl(T_TUL,"रोपाई को 60 दिन हुए हैं।"),["जड़ सड़न","जड़ें गुलाबी होकर गल रही हैं",/जड़ सड़न/,"रोपाई को 30 दिन हुए हैं।"]],
+ "लहसुन":[T_THR,T_PUR,tl(T_TUL,"फसल 70 दिन की है।")]
+};
+const FB_REST={"तारामीरा":D40N,"जीरा":D40N,"धनिया":D40N,"सौंफ":D40N,"मेथी":D40N,"ईसबगोल":D40N,"सुवा":D40N,"लहसुन":D40N,"रिजका":CUT2,"बरसीम":CUT2,"प्याज (रबी)":"रोपाई को 45 दिन हुए हैं।"};
+FB.tips=[]; FB.tipCrop="";      // दबाए हुए बटनों के नाम, और वे किस फसल के हैं
+function fbTipList(){
+ const c=$("fbCrop").value; if(S.fb.kind==="idea" || !FB_TIPS[c]) return [];
+ return FB_TIPS[c].concat([["पत्ते पीले पड़ रहे हैं","पत्ते पीले पड़ रहे हैं",null,FB_REST[c]||D40],["खरपतवार","खरपतवार बहुत हैं","herb", c==="प्याज (रबी)" ? "रोपाई को 25 दिन हुए हैं।" : "फसल 25 दिन की है।"]]);
+}
+const fbLast=()=>FB.tips.length ? fbTipList().find(t=>t[0]===FB.tips[FB.tips.length-1])||null : null;
+function fbOpen(ci,tab,name){
+ // चुनी हुई फसल की सलाह खोलता है: कीट-रोग या खरपतवार टैब, और उसी समस्या के कार्ड तक ले जाता है
+ S.crop=ci; S.picked=true; cropOpen=false; S.wt="all"; S.wtm="all"; save(); drawPickers(); setTab(tab);
+ if(document.querySelector("main").classList.contains("gate")){ window.scrollTo(0,0); return; }
+ const box=$(tab==="herb"?"result":"pestResult"), h=name ? [...box.querySelectorAll("h3")].find(x=>x.textContent===name) : null, to=h ? h.closest(".card") : box;
+ to.style.scrollMarginTop=(document.querySelector(".tabs").offsetHeight+8)+"px"; to.scrollIntoView({block:"start"});
+}
+function fbAdvice(){
+ // आखिरी दबाई हुई समस्या की सलाह ऐप में हो तो उसका रास्ता दिखाता है
+ const box=$("fbAdv"), c=$("fbCrop").value, t=fbLast(); box.textContent=""; box.hidden=true; if(!t || !t[2]) return;
+ const ci=CROPS.findIndex(x=>x.name===c); if(ci<0) return;
+ const e = t[2]==="herb" ? null : ((PEST[c]||{}).list||[]).find(x=>t[2].test(x.name));
+ if(!e && t[2]!=="herb" && t[4]!=="herb") return;
+ box.appendChild(el("span",null, e ? "इस ऐप में इसकी सलाह है: "+e.name : "इस ऐप में "+fbCropNm(c)+" के खरपतवार की सलाह है।"));
+ const b=fbBtn("mini","","सलाह देखें",()=>fbOpen(ci, e?"pest":"herb", e?e.name:"")); b.id="fbAdvBtn"; box.appendChild(b); box.hidden=false;
+}
+function fbHintUI(){
+ // धुंधला उदाहरण: आखिरी दबाए हुए बटन की समस्या का, नहीं तो फसल का सामान्य उदाहरण
+ const c=$("fbCrop").value, t=fbLast();
+ $("fbBody").placeholder = S.fb.kind==="idea" ? "जैसे: ऐप में कौन सी बात समझ नहीं आई, क्या जोड़ा जाए, कौन सी जानकारी गलत लगी"
+  : "जैसे: "+(t ? fbCropNm(c)+" में "+t[1]+"। "+t[3] : FB_EX[c] || "फसल के पत्ते पीले पड़ रहे हैं। फसल 40 दिन की है, एक सिंचाई हो चुकी है।");
+ document.querySelectorAll("#fbTips .chip").forEach(b=>b.setAttribute("aria-pressed", String(FB.tips.includes(b.dataset.k))));
+ fbAdvice();
+}
+function fbTip(k){ const i=FB.tips.indexOf(k); if(i>=0) FB.tips.splice(i,1); else FB.tips.push(k); fbHintUI(); fbStatus(""); }
+function fbCropUI(){
+ // समस्या के खाने का नाम, आम समस्याओं के बटन और धुंधला उदाहरण चुनी हुई फसल के अनुसार
+ const c=$("fbCrop").value, idea=S.fb.kind==="idea", tips=fbTipList(), box=$("fbTips");
+ if(FB.tipCrop!==c){ FB.tips=[]; FB.tipCrop=c; }
+ $("fbTextLbl").textContent = idea ? "अपना सुझाव लिखें" : FB_EX[c] ? fbCropNm(c)+" की समस्या लिखें" : "समस्या लिखें";
+ box.textContent=""; $("fbTipsFld").hidden=!tips.length;
+ if(tips.length) $("fbTipsHint").textContent=fbCropNm(c)+" की आम समस्याएँ। जो आपके खेत में है उसे दबाएँ, नीचे लिखने का उदाहरण दिखेगा।";
+ tips.forEach(t=>{ const b=el("button","chip",t[0]); b.type="button"; b.dataset.k=t[0]; b.onclick=()=>fbTip(t[0]); box.appendChild(b); });
+ fbHintUI();
+}
 function fbKind(k){
  S.fb.kind=k; save();
  document.querySelectorAll("#fbKinds .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.k===k)));
  $("fbCropFld").hidden = k==="idea";
- $("fbTextLbl").textContent = k==="idea" ? "अपना सुझाव लिखें" : "समस्या लिखें";
- $("fbBody").placeholder = k==="idea" ? "जैसे: ऐप में कौन सी बात समझ नहीं आई, क्या जोड़ा जाए, कौन सी जानकारी गलत लगी" : "जैसे: चने के पत्ते पीले पड़ रहे हैं। फसल 40 दिन की है, एक सिंचाई हो चुकी है।";
- fbStatus("");
+ fbCropUI(); fbStatus("");
 }
 function fbBuild(){
  const R=$("fbResult"); R.textContent=""; R.classList.add("fb");
@@ -1780,9 +1887,12 @@ function fbBuild(){
  const sel=el("select"); sel.id="fbCrop"; const o0=el("option",null,"फसल चुनें"); o0.value=""; sel.appendChild(o0);
  CROPS.forEach(c=>{ const o=el("option",null,c.name); o.value=c.name; sel.appendChild(o); });
  const oo=el("option",null,"कोई और फसल"); oo.value="कोई और फसल"; sel.appendChild(oo);
- fld("फसल",sel).id="fbCropFld";
+ sel.onchange=fbCropUI; fld("फसल",sel).id="fbCropFld";
 
  const ta=el("textarea"); ta.id="fbBody"; ta.rows=4; ta.maxLength=1500; const tf=fld("समस्या लिखें",ta,"fbTextLbl");
+ const tp=el("div","tipsbox"); tp.id="fbTipsFld"; tp.hidden=true; const th0=el("div","hint"); th0.id="fbTipsHint"; tp.appendChild(th0);
+ const tb=el("div","tips"); tb.id="fbTips"; tb.setAttribute("role","group"); tb.setAttribute("aria-label","इस फसल की आम समस्याएँ"); tp.appendChild(tb); tf.insertBefore(tp,ta);
+ const adv=el("div","adv"); adv.id="fbAdv"; adv.hidden=true; adv.setAttribute("role","status"); tf.appendChild(adv);
  if(FB_SR){ const row=el("div","say"); const b=fbBtn("mini",MIC,"बोलकर लिखें",fbDictate); b.id="fbDictBtn"; b.setAttribute("aria-pressed","false"); row.appendChild(b);
   row.appendChild(el("span","hint","बटन दबाकर हिंदी में बोलें, फोन अपने आप लिख देगा।")); tf.appendChild(row); }
  else tf.appendChild(el("div","hint","कीबोर्ड पर माइक का बटन दबाकर बोलकर भी लिख सकते हैं।"));
@@ -1814,7 +1924,7 @@ function fbBuild(){
 function fbRender(){
  if(!FB.built) fbBuild();
  // चुनी हुई फसल और जिला अपने आप भर जाते हैं; किसान इन्हें बदल सकता है
- if(S.picked && !$("fbCrop").value) $("fbCrop").value=CROPS[S.crop].name;
+ if(S.picked && !$("fbCrop").value){ $("fbCrop").value=CROPS[S.crop].name; fbCropUI(); } else fbAdvice();
  if(!$("fbDist").value && S.dist && typeof DISTS!=="undefined" && DISTS.some(d=>d.n===S.dist)) $("fbDist").value=S.dist;
 }
 
