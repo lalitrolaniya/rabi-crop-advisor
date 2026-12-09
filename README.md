@@ -23,9 +23,10 @@ The farmer picks the crop first and then the district. The land, tank and weathe
 
 | Area | Districts |
 |---|---|
-| Bikaner | Bikaner, Jaisalmer, Churu (Sujangarh, Ratangarh, Sardarshahar and Bidasar tehsils) |
+| Bikaner | Bikaner, Jaisalmer, western Churu (Sujangarh, Ratangarh, Sardarshahar and Bidasar tehsils) |
 | Jodhpur | Barmer, Balotra, Jodhpur (western part), Phalodi |
 | Sri Ganganagar | Sri Ganganagar, Hanumangarh |
+| Sikar | Sikar, Jhunjhunu, Nagaur, Didwana-Kuchaman, eastern Churu (Churu, Rajgarh and Taranagar tehsils) |
 | Jaipur | Jaipur, Ajmer, Tonk, Dausa, Beawar, Kotputli-Behror |
 | Udaipur | Banswara, Dungarpur, Pratapgarh, Salumber, Udaipur and Chittorgarh (south-eastern part) |
 
@@ -76,7 +77,7 @@ The sheet side is a small Google Apps Script web app, in `apps-script/Code.gs`. 
 
 - Department of Agriculture, Rajasthan: प्रमुख रबी फसलों की उन्नत कृषि विधियाँ (package of practices for rabi crops)
   - Bikaner zone 1C, 2026-27
-  - Jodhpur zone 1A, Sri Ganganagar zone 1B, Jaipur zone 3A and Udaipur zone 4B, rabi 2023-24
+  - Jodhpur zone 1A, Sri Ganganagar zone 1B, Sikar zone 2A, Jaipur zone 3A and Udaipur zone 4B, rabi 2023-24
 - Punjab Agricultural University, Ludhiana: Package of Practices for Crops of Punjab, Rabi 2025-26 (used for a few items where the Rajasthan document gives no recommendation)
 - CIB&RC, Faridabad: Major Uses of Pesticides (approved label uses)
 - ICAR institutes and state agricultural universities (the full list is at the bottom of the app)
