@@ -4,7 +4,7 @@ Free Hindi web app for farmers growing rabi crops in Rajasthan. It gives weedici
 
 **Open the app:** https://lalitrolaniya.github.io/rabi-crop-advisor/
 
-No login, no install, no cost. Works on any phone browser.
+No login, no install, no cost. Works on any phone browser. The app always opens on the sowing calendar tab, where the farmer first chooses the crop and then the district.
 
 ## What it covers
 
