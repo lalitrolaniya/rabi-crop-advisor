@@ -104,6 +104,7 @@ body.bigtext{--fs:1.2}
 .zl{flex:1;min-width:0;line-height:1.3}
 .zl b{color:var(--leaf)}
 .zl small{display:block;color:var(--muted);font-size:calc(13px*var(--fs))}
+.okb{display:block;width:100%;margin-top:12px;border:0;border-radius:10px;min-height:46px;padding:8px 12px;font-weight:700;font-size:calc(16px*var(--fs));cursor:pointer;color:var(--brand-ink);background:linear-gradient(160deg,var(--brand),var(--brand-2));box-shadow:inset 0 -3px 0 var(--accent)}
 main.gate>:not(#stepCrop):not(#stepZone):not(style){display:none!important}
 .crop{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 6px;cursor:pointer;text-align:center;font-weight:500;min-height:46px}
 .crop[aria-pressed="true"]{border-color:var(--brand);background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);font-weight:700;box-shadow:inset 0 -4px 0 var(--accent)}
@@ -130,17 +131,21 @@ main.gate>:not(#stepCrop):not(#stepZone):not(style){display:none!important}
 .area .eq{color:var(--muted);font-size:calc(14px*var(--fs))}
 </style>
 <section class="step" id="stepLand" aria-labelledby="h-land">
+ <div id="landBody">
  <div class="sh"><span class="sn">3</span><h2 id="h-land">जमीन कितनी है</h2></div>
  <div class="units" id="unitGrid" role="group" aria-label="जमीन की इकाई"></div>
  <div class="area">
   <label for="areaInput">क्षेत्रफल</label>
   <div class="stepper">
    <button type="button" id="areaMinus" aria-label="घटाएँ">−</button>
-   <input id="areaInput" type="number" inputmode="decimal" min="0.1" step="0.5" value="1">
+   <input id="areaInput" type="number" inputmode="decimal" min="0.1" step="0.5" value="1" enterkeyhint="done">
    <button type="button" id="areaPlus" aria-label="बढ़ाएँ">+</button>
   </div>
   <span class="eq num" id="areaEq"></span>
  </div>
+ <button type="button" class="okb" id="landOk">ठीक है</button>
+ </div>
+ <div class="zrow" id="landClosed" hidden></div>
 </section>
 
 <style>
@@ -155,6 +160,7 @@ main.gate>:not(#stepCrop):not(#stepZone):not(style){display:none!important}
 .tile b{font-size:calc(19px*var(--fs));font-family:var(--display);color:#ffd95e;overflow-wrap:anywhere}
 </style>
 <section class="step" id="stepTank" aria-labelledby="h-tank">
+ <div id="tankBody">
  <div class="sh"><span class="sn">4</span><h2 id="h-tank">टंकी और पानी</h2></div>
  <div class="row2">
   <div class="fld"><label id="tankLbl">टंकी का आकार</label><div class="chips" id="tankChips" role="group" aria-labelledby="tankLbl"></div></div>
@@ -171,6 +177,9 @@ main.gate>:not(#stepCrop):not(#stepZone):not(style){display:none!important}
   <div class="tile"><small>कुल पानी</small><b class="num" id="tWater"></b></div>
   <div class="tile"><small>कितनी टंकी</small><b class="num" id="tTanks"></b></div>
  </div>
+ <button type="button" class="okb" id="tankOk">ठीक है</button>
+ </div>
+ <div class="zrow" id="tankClosed" hidden></div>
 </section>
 
 <style>
@@ -190,12 +199,15 @@ main.gate>:not(#stepCrop):not(#stepZone):not(style){display:none!important}
 .wxn{font-size:calc(12.5px*var(--fs));color:var(--muted)}
 </style>
 <section class="step wx" id="wxBox" aria-labelledby="h-wx">
+ <div id="wxBody">
  <div class="sh"><span class="sn">5</span><h2 id="h-wx">आज छिड़काव के लिए मौसम</h2></div>
  <div class="wxb">
   <button type="button" class="go" id="wxGeo">मेरी जगह का मौसम देखें</button>
   <select id="wxSel" aria-label="जिला चुनें"><option value="">या जिला चुनें</option></select>
  </div>
  <div id="wxOut" aria-live="polite"></div>
+ </div>
+ <div class="zrow" id="wxClosed" hidden></div>
 </section>
 
 <style>
@@ -494,6 +506,7 @@ try{Object.assign(S, JSON.parse(localStorage.getItem("rabiDose")||"{}"));}catch(
 // picked: किसान ने फसल चुन ली है। पहले फसल, फिर जिला; उसके बाद ही बाकी विकल्प और जानकारी दिखती है।
 if(typeof S.picked!=="boolean") S.picked=!!S.dist;
 let cropOpen=!S.picked;
+let landOpen=false, tankOpen=false, wxOpen=false;   // "बदलें" या "देखें" दबाने पर चरण खुलता है; जमीन और टंकी एक बार तय होने पर बंद रहते हैं
 const CROPS = []; DATA.forEach((s,si)=>s.crops.forEach(c=>CROPS.push(Object.assign({si:si}, c))));
 if(!(S.crop>=0 && S.crop<CROPS.length)) S.crop=0;
 if(!UNITS.some(x=>x.id===S.unit)) S.unit="pb";
@@ -529,7 +542,7 @@ function drawPickers(){
  UNITS.forEach(u=>{const b=el("button","unit"); b.type="button"; b.appendChild(el("b",null,u.name)); b.appendChild(el("span",null, u.custom ? u.sub : Math.round(u.m2)+" वर्ग मी."));
   b.setAttribute("aria-pressed", String(S.unit===u.id)); b.onclick=()=>{const old=UNITS.find(x=>x.id===S.unit); if(!!old.custom!==!!u.custom){S.area=u.custom?u.def:1; $("areaInput").value=S.area;} S.unit=u.id; $("areaInput").step=u.custom?u.step:0.5; drawPickers(); calc();}; ug.appendChild(b);});
  const tc=$("tankChips"); tc.textContent="";
- TANKS.forEach(t=>{const b=el("button","chip", t+" लीटर"+(t===500?" (ट्रैक्टर)":"")); b.type="button"; b.setAttribute("aria-pressed", String(S.tank===t)); b.onclick=()=>{S.tank=t; drawPickers(); calc();}; tc.appendChild(b);});
+ TANKS.forEach(t=>{const b=el("button","chip", t+" लीटर"+(t===500?" (ट्रैक्टर)":"")); b.type="button"; b.setAttribute("aria-pressed", String(S.tank===t)); b.onclick=()=>{S.tank=t; drawPickers(); stepDone("tank");}; tc.appendChild(b);});
 }
 
 const MOIST="छिड़काव के समय जमीन की ऊपरी सतह पर नमी होना जरूरी है।";
@@ -538,6 +551,19 @@ const FLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h2v19H5zM
 function flagBox(title,text){ const d=el("div","flagbox"); const b=el("b"); b.innerHTML=FLAG; b.appendChild(document.createTextNode(title)); d.appendChild(b); if(text) d.appendChild(document.createTextNode(text)); return d; }
 function fromFlag(){ const s=el("span","tag x"); s.innerHTML=FLAG; s.appendChild(document.createTextNode("दूसरे जिले की सिफारिश")); return s; }
 function moistFlag(){ const s=el("span","tag m"); s.innerHTML=DROP; s.appendChild(document.createTextNode("नमी जरूरी")); return s; }
+function closedRow(id,n,label,val,sub,btnText,btnId,fn){
+ // बंद चरण की एक पंक्ति: नंबर, चुनी हुई बात और बदलने का बटन
+ const r=$(id), had=document.activeElement && document.activeElement.id===btnId; r.textContent=""; r.appendChild(el("span","sn",n));
+ const l=el("div","zl"); l.appendChild(document.createTextNode(label)); if(val) l.appendChild(el("b",null,val)); if(sub) l.appendChild(el("small",null,sub)); r.appendChild(l);
+ const b=el("button","mini",btnText); b.type="button"; b.id=btnId; b.onclick=fn; r.appendChild(b); if(had) b.focus({preventScroll:true});
+}
+function stepShut(sec,body,closed,shut){ $(sec).classList.toggle("zc",shut); $(body).hidden=shut; $(closed).hidden=!shut; }
+function stepDone(which){
+ // जमीन या टंकी तय हुई: चरण छोटा होकर एक पंक्ति रह जाता है
+ if(which==="land"){ if(!(S.area>0)){ $("areaEq").textContent="पहले क्षेत्रफल लिखें।"; $("areaInput").focus(); return; } S.landOk=true; landOpen=false; }
+ else { S.tankOk=true; tankOpen=false; }
+ calc(); const b=$(which==="land"?"landChange":"tankChange"); if(b) b.focus({preventScroll:true});
+}
 function calc(){
  gateUI();
  const u = UNITS.find(x=>x.id===S.unit), c = CROPS[S.crop];
@@ -547,7 +573,13 @@ function calc(){
  $("tArea").textContent = num(area)+" "+u.name;
  $("tWater").textContent = num(water)+" लीटर";
  const full=Math.floor(tanks+1e-6); let remW=water-full*S.tank; if(remW<0.5) remW=0;
- $("tTanks").textContent = full<1 ? "1 टंकी से कम" : remW>0 ? full+" टंकी + "+num(remW)+" लीटर" : full+" टंकी";
+ const tkTxt = full<1 ? "1 टंकी से कम" : remW>0 ? full+" टंकी + "+num(remW)+" लीटर" : full+" टंकी";
+ $("tTanks").textContent = tkTxt;
+ const landShut=!!S.landOk && !landOpen, tankShut=!!S.tankOk && !tankOpen;
+ stepShut("stepLand","landBody","landClosed",landShut); stepShut("stepTank","tankBody","tankClosed",tankShut); stepShut("wxBox","wxBody","wxClosed",!wxOpen);
+ if(landShut) closedRow("landClosed","3","जमीन: ",num(area)+" "+u.name,num(m2)+" वर्ग मी. = "+num2(ha)+" हेक्टेयर","बदलें","landChange",()=>{ landOpen=true; calc(); const f=document.querySelector('#unitGrid .unit[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); });
+ if(tankShut) closedRow("tankClosed","4","टंकी: ",S.tank+" लीटर","कुल पानी "+num(water)+" लीटर · "+tkTxt,"बदलें","tankChange",()=>{ tankOpen=true; calc(); const f=document.querySelector('#tankChips .chip[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); });
+ if(!wxOpen) closedRow("wxClosed","5","आज छिड़काव के लिए मौसम","","","देखें","wxOpenBtn",()=>{ wxOpen=true; calc(); $("wxGeo").focus({preventScroll:true}); });
  const R=$("result"); R.textContent="";
  R.appendChild(el("h2",null,c.name+": दवा और मात्रा"));
  R.appendChild(el("p","intro",c.intro));
@@ -609,6 +641,8 @@ $("areaInput").step=stepNow();
 $("areaMinus").onclick=()=>{const st=stepNow(); S.area=Math.max(st, Math.round((S.area-st)*100)/100); $("areaInput").value=S.area; calc();};
 $("areaPlus").onclick=()=>{const st=stepNow(); S.area=Math.round((S.area+st)*100)/100; $("areaInput").value=S.area; calc();};
 $("waterSel").addEventListener("change",e=>{S.water=parseInt(e.target.value,10); calc();});
+$("landOk").onclick=()=>stepDone("land"); $("tankOk").onclick=()=>stepDone("tank");
+$("areaInput").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); stepDone("land"); } });
 SOURCES.concat(["प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
 
 /* ---------- Fertilizer advisor ---------- */

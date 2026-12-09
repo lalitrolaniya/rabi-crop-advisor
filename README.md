@@ -19,7 +19,7 @@ No login, no install, no cost. Works on any phone browser.
 
 ## District-wise recommendations
 
-The farmer picks the crop first and then the district. The land, tank and weather steps and the recommendations appear after that, for that crop and district. Both choices are remembered for the next visit.
+The farmer picks the crop first and then the district. The land, tank and weather steps and the recommendations appear after that, for that crop and district. Both choices are remembered for the next visit. Each step closes to a single line once it is chosen (land and tank after "ठीक है" or a tank tap; the weather check opens with "देखें"), with a "बदलें" button to change it, so the recommendation sits right under five short lines.
 
 | Area | Districts |
 |---|---|
