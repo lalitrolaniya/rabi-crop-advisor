@@ -12,6 +12,10 @@ const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 3 * 1024 * 1024;   // one photo, after the app has shrunk it
 const MAX_AUDIO_BYTES = 4 * 1024 * 1024;   // one voice recording of up to 2 minutes
 const MAX_PER_HOUR = 120;                  // stops a flood of junk from filling the sheet
+const USAGE_SHEET = 'Usage';                // one row per day, district and crop: how many phones opened the app
+const GALLERY_NAME = 'Rabi app photo gallery';   // photos put in its two folders show in the app
+const GALLERY_KINDS = { weed: 'खरपतवार', pest: 'कीट-रोग' };
+const MAX_VISITS_PER_HOUR = 3000;
 const NOTIFY_ALSO = '';                    // optional: more email addresses to be told of each message, separated by commas
 const MAX_MAILS_PER_DAY = 60;              // after this many mails in one day the sheet still fills, but no more mail is sent that day
 // How each recording format is stored. Phone browsers record WebM or MP4; WebM is saved as a video type so Drive can play it.
@@ -28,6 +32,8 @@ const AUDIO_TYPES = {
 function setup() {
   sheet_();
   folder_();
+  usage_();
+  gallery_();
   notify_(new Date(), {
     kind: 'जाँच', crop: '', district: '', name: '', village: '', mobile: '', photos: [], voice: '', blobs: [],
     text: 'ईमेल सूचना चालू हो गई है। अब किसान का हर नया संदेश इसी तरह ईमेल से आएगा।'
@@ -38,9 +44,10 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
-    if (tooMany_()) return out_({ ok: false, error: 'busy' });
     const d = JSON.parse(e.postData.contents);
     if (!d || d.app !== 'rabi') return out_({ ok: false, error: 'bad request' });
+    if (d.type === 'visit') return out_({ ok: visit_(d) });
+    if (tooMany_('n', MAX_PER_HOUR)) return out_({ ok: false, error: 'busy' });
     const text = clean_(d.text, 1500);
     const photos = Array.isArray(d.photos) ? d.photos.slice(0, MAX_PHOTOS) : [];
     const am = /^data:audio\/(webm|ogg|mp4|x-m4a|aac|mpeg|wav)(?:;[\w=.,\-" ]+)*;base64,([A-Za-z0-9+\/=]+)$/.exec(String(d.audio || ''));
@@ -75,7 +82,7 @@ function doPost(e) {
       kind: clean_(d.kind, 40), crop: clean_(d.crop, 40), text: text, photos: links, voice: voice, blobs: blobs,
       name: clean_(d.name, 60), village: clean_(d.village, 80), district: clean_(d.district, 40), mobile: clean_(d.mobile, 14)
     };
-    sheet_().appendRow([now, row.kind, row.crop, row.text, links.join('\n'), row.name, row.village, row.district, row.mobile, voice]);
+    sheet_().appendRow([now, row.kind, row.crop, row.text, links.join('\n'), row.name, row.village, row.district, row.mobile, voice, 'New']);
     notify_(now, row);
     return out_({ ok: true, photos: links.length, audio: !!voice });
   } catch (err) {
@@ -142,8 +149,82 @@ function esc_(v) {
 }
 
 /** Opening the web app address in a browser shows this, as a quick check that it is live. */
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.list === 'photos') return out_({ ok: true, photos: photos_() });
   return out_({ ok: true, info: 'Rabi Crop Advisor: farmer message endpoint' });
+}
+
+/** Counts one opening of the app for today, by district and crop. No personal detail is received or kept. */
+function visit_(d) {
+  if (tooMany_('v', MAX_VISITS_PER_HOUR)) return false;
+  const sh = usage_();
+  const day = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
+  const dist = clean_(d.district, 40) || '-', crop = clean_(d.crop, 40) || '-';
+  const last = sh.getLastRow();
+  const from = Math.max(2, last - 799);
+  const rows = last >= from ? sh.getRange(from, 1, last - from + 1, 4).getDisplayValues() : [];
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (rows[i][0] === day && rows[i][1] === dist && rows[i][2] === crop) {
+      sh.getRange(from + i, 4).setValue(Number(rows[i][3] || 0) + 1);
+      return true;
+    }
+  }
+  sh.appendRow([day, dist, crop, 1]);
+  return true;
+}
+
+function usage_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(USAGE_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(USAGE_SHEET);
+    sh.appendRow(['Date', 'District', 'Crop', 'Opens']);
+    sh.setFrozenRows(1);
+    sh.getRange('A:A').setNumberFormat('@');
+  }
+  return sh;
+}
+
+/** The gallery folder with one folder for weed photos and one for insect and disease photos. */
+function gallery_() {
+  const props = PropertiesService.getScriptProperties();
+  let root = null;
+  const id = props.getProperty('galleryId');
+  if (id) { try { root = DriveApp.getFolderById(id); } catch (x) {} }
+  if (!root) { root = DriveApp.createFolder(GALLERY_NAME); props.setProperty('galleryId', root.getId()); }
+  const out = {};
+  Object.keys(GALLERY_KINDS).forEach(function (k) {
+    const it = root.getFoldersByName(GALLERY_KINDS[k]);
+    out[k] = it.hasNext() ? it.next() : root.createFolder(GALLERY_KINDS[k]);
+  });
+  return out;
+}
+
+/**
+ * The photos in the gallery folders, for the app: kind, name (the file name without its ending) and file id.
+ * Each photo is made viewable by anyone with its link, because the app shows it to every farmer.
+ */
+function photos_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('photos');
+  if (hit) return JSON.parse(hit);
+  const list = [];
+  const folders = gallery_();
+  Object.keys(folders).forEach(function (k) {
+    const files = folders[k].getFiles();
+    while (files.hasNext() && list.length < 300) {
+      const f = files.next();
+      if (String(f.getMimeType()).indexOf('image/') !== 0) continue;
+      try {
+        if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      } catch (x) { continue; }
+      list.push({ k: k, n: f.getName().replace(/\.[A-Za-z0-9]{2,5}$/, '').trim().slice(0, 80), id: f.getId() });
+    }
+  });
+  list.sort(function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : 0; });
+  const json = JSON.stringify(list);
+  if (json.length < 90000) cache.put('photos', json, 600);
+  return list;
 }
 
 function sheet_() {
@@ -153,6 +234,12 @@ function sheet_() {
   if (sh.getLastRow() === 0) {
     sh.appendRow(['Time', 'Type', 'Crop', 'Problem or suggestion', 'Photos', 'Name', 'Village and tehsil', 'District', 'Mobile', 'Voice']);
     sh.setFrozenRows(1);
+  }
+  if (!sh.getRange(1, 11).getValue()) {   // reply tracking: you fill these three columns
+    sh.getRange(1, 11, 1, 3).setValues([['Status', 'Reply given', 'Replied on']]);
+    const rule = SpreadsheetApp.newDataValidation().requireValueInList(['New', 'Answered', 'No reply needed'], true).setAllowInvalid(true).build();
+    sh.getRange('K2:K').setDataValidation(rule);
+    if (sh.getLastRow() > 1) sh.getRange(2, 11, sh.getLastRow() - 1, 1).setValue('New');
   }
   if (!sh.getRange(1, 10).getValue()) sh.getRange(1, 10).setValue('Voice');   // sheets made before voice was added
   return sh;
@@ -176,11 +263,11 @@ function clean_(v, max) {
   return s;
 }
 
-function tooMany_() {
+function tooMany_(prefix, max) {
   const cache = CacheService.getScriptCache();
-  const key = 'n' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMddHH');
+  const key = prefix + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMddHH');
   const n = Number(cache.get(key) || 0);
-  if (n >= MAX_PER_HOUR) return true;
+  if (n >= max) return true;
   cache.put(key, String(n + 1), 3700);
   return false;
 }

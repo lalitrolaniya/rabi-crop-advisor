@@ -337,6 +337,7 @@ body.hasbar .wrap{padding-bottom:96px}
 .today .terr{font-size:calc(14px*var(--fs));color:#ffe08a;margin-top:6px}
 .today .terr:empty{display:none}
 </style>
+<section id="galBox" hidden></section>
 <section class="today" id="todayBox" aria-label="आज का काम" hidden></section>
 <section class="res" id="sowResult" hidden></section>
 <section class="res" id="result" aria-live="polite"></section>
@@ -458,6 +459,14 @@ details ol{padding-left:22px;margin:8px 0 2px}
 details li{margin:4px 0}
 .src{font-size:calc(13.5px*var(--fs));color:var(--muted)}
 .disc{font-size:calc(14px*var(--fs));border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 12px}
+#galBox{margin-top:14px}
+details.galx .galg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+details.galx figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+details.galx figure.big{grid-column:1/-1}
+details.galx img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:pointer;background:var(--tint)}
+details.galx figure.big img{aspect-ratio:auto;object-fit:contain;max-height:80vh}
+details.galx figcaption{padding:5px 8px;font-size:calc(14px*var(--fs));font-weight:700;line-height:1.3}
+details.galx .hint{font-size:calc(13px*var(--fs));color:var(--muted);margin-top:8px}
 .helpbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:12px;padding:10px 14px;line-height:1.35;box-shadow:var(--shadow)}
 .helpbar b{font-family:var(--display);font-size:calc(17px*var(--fs));color:var(--leaf)}
 .helpbar span{flex:1;min-width:180px;font-size:calc(13.5px*var(--fs));color:var(--muted)}
@@ -546,7 +555,7 @@ footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;borde
  <ol class="src" id="srcList"></ol>
 </details>
 <div class="helpbar"><b>किसान कॉल सेंटर: 1800-180-1551</b><span>भारत सरकार की निःशुल्क हेल्पलाइन, सुबह 6 से रात 10 बजे तक।</span><a class="mini" href="tel:18001801551">कॉल करें</a></div>
-<footer><b style="display:block;font-size:calc(14.5px*var(--fs));color:var(--ink);margin-bottom:4px">संकलन: डॉ. ललित कुमार रोलानिया और डॉ. राम लाल जाट</b>1 पक्का बीघा = 2500 वर्ग मी. · 1 कच्चा बीघा = 1000 वर्ग मी. · 1 एकड़ = 4047 वर्ग मी. · 1 हेक्टेयर = 10000 वर्ग मी. · 1 वर्ग मी. = 10.76 वर्ग फुट</footer>
+<footer><b style="display:block;font-size:calc(14.5px*var(--fs));color:var(--ink);margin-bottom:4px">संकलन: डॉ. ललित कुमार रोलानिया और डॉ. राम लाल जाट</b>1 पक्का बीघा = 2500 वर्ग मी. · 1 कच्चा बीघा = 1000 वर्ग मी. · 1 एकड़ = 4047 वर्ग मी. · 1 हेक्टेयर = 10000 वर्ग मी. · 1 वर्ग मी. = 10.76 वर्ग फुट<br>गिनती के लिए ऐप दिन में एक बार केवल चुनी हुई फसल और जिले का नाम भेजता है; नाम, नंबर या जगह नहीं।</footer>
 </main>
 <div id="slipBar" hidden><div class="in"><span id="slipCount"></span><a href="#slipBox">पर्ची देखें</a></div></div>
 
@@ -959,7 +968,7 @@ function defRender(){
  R.appendChild(el("div","tip","पीलापन रोग, खारे पानी, जलभराव या पाले से भी हो सकता है। पक्की पहचान के लिए मिट्टी की जाँच कराएँ और कृषि विज्ञान केंद्र को पौधा दिखाएँ।"));
 }
 
-function renderExtra(){ if(S.tab==="fert") fertRender(); if(S.tab==="pest") pestRender(); if(S.tab==="sow") sowRender(); todayRender(); }
+function renderExtra(){ if(S.tab==="fert") fertRender(); if(S.tab==="pest") pestRender(); if(S.tab==="sow") sowRender(); todayRender(); galRender(); usagePing(); }
 function setTab(t){
  S.tab=t;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===t)));
@@ -2166,6 +2175,36 @@ function fbRender(){
  // चुनी हुई फसल और जिला अपने आप भर जाते हैं; किसान इन्हें बदल सकता है
  if(S.picked && !$("fbCrop").value){ $("fbCrop").value=CROPS[S.crop].name; fbCropUI(); } else fbAdvice();
  if(!$("fbDistSel").value && S.dist && TEH[S.dist]){ $("fbDistSel").value=S.dist; fbPlaceUI(""); }
+}
+
+/* ---- ऐप कितना खुलता है: दिन में एक बार केवल चुनी हुई फसल और जिले का नाम गिनती के लिए जाता है; कोई निजी जानकारी नहीं ---- */
+function usagePing(){
+ if(!FB_URL || !ready()) return;
+ const key=new Date().toISOString().slice(0,10)+"|"+CROPS[S.crop].name+"|"+(S.dist||"");
+ try{ if(localStorage.getItem("rabiPing")===key) return; localStorage.setItem("rabiPing",key); }catch(e){ return; }
+ try{ fetch(FB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({app:"rabi",type:"visit",crop:CROPS[S.crop].name,district:S.dist||""}),keepalive:true}).catch(()=>{}); }catch(e){}
+}
+/* ---- पहचान के फोटो: संकलनकर्ता के Drive फोल्डर से। खरपतवार टैब में खरपतवार के, कीट-रोग टैब में कीट और रोग के। ---- */
+const GAL={list:null, asked:false};
+try{ GAL.list=JSON.parse(localStorage.getItem("rabiGal")||"null"); }catch(e){}
+function galLoad(){
+ if(GAL.asked || !FB_URL) return; GAL.asked=true;
+ fetch(FB_URL+"?list=photos").then(r=>r.json()).then(j=>{ if(j && j.ok && Array.isArray(j.photos)){ GAL.list=j.photos.filter(p=>p && p.id && /^[\w-]{10,}$/.test(p.id)).slice(0,300); try{ localStorage.setItem("rabiGal",JSON.stringify(GAL.list)); }catch(e){} galRender(); } }).catch(()=>{});
+}
+function galRender(){
+ const box=$("galBox"), kind=S.tab==="herb"?"weed":S.tab==="pest"?"pest":""; box.textContent="";
+ if(kind) galLoad();
+ const crop=CROPS[S.crop].name, short=fbCropNm(crop);
+ // फोटो का नाम "फसल - नाम" हो तो वह केवल उसी फसल में दिखता है
+ const items=(GAL.list||[]).filter(p=>p.k===kind).map(p=>{ const m=/^(.+?)\s+-\s+(.+)$/.exec(p.n); return {id:p.id, crop:m?m[1].trim():"", name:m?m[2].trim():p.n}; })
+  .filter(p=>!p.crop || crop.indexOf(p.crop)===0 || p.crop===short);
+ box.hidden = !kind || !items.length || !ready(); if(box.hidden) return;
+ const d=el("details","galx"); d.open=!!GAL.open; d.addEventListener("toggle",()=>{ GAL.open=d.open; });
+ d.appendChild(el("summary",null,(kind==="weed"?"खरपतवार":"कीट और रोग")+" के फोटो से पहचानें ("+items.length+")"));
+ const g=el("div","galg");
+ items.forEach(p=>{ const f=el("figure"); const im=el("img"); im.loading="lazy"; im.alt=p.name; im.referrerPolicy="no-referrer"; im.src="https://drive.google.com/thumbnail?id="+encodeURIComponent(p.id)+"&sz=w800";
+  im.onerror=()=>{ f.hidden=true; }; im.onclick=()=>f.classList.toggle("big"); f.appendChild(im); f.appendChild(el("figcaption",null,p.name)); g.appendChild(f); });
+ d.appendChild(g); d.appendChild(el("div","hint","फोटो बड़ा देखने के लिए उसे दबाएँ। फोटो देखने के लिए इंटरनेट चाहिए।")); box.appendChild(d);
 }
 
 /* ================= कृषि खण्ड (जोन) ================= */
