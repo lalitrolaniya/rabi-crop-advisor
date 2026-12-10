@@ -35,6 +35,19 @@ The farmer picks the crop first and then the district. The land, tank and weathe
 - The sowing-date picker accepts dates from 15 days before to 15 days after the recommended sowing time (wheat and barley: 1 October to 31 December).
 - Every pre-emergence herbicide carries a flag that the soil surface must be moist at the time of spray.
 
+## Recommended varieties
+
+The sowing calendar tab has a card "उन्नत किस्में" for the chosen crop and district.
+
+- 643 variety entries, taken from the same six state recommendations as the rest of the district-wise data: Bikaner 107, Jodhpur 95, Sri Ganganagar 68, Sikar 123, Jaipur 106, Udaipur 144.
+- Each entry gives the release year, the field or sowing condition it suits, days to maturity and yield, as far as the recommendation states them.
+- Yield is shown in quintal per hectare, per pakka bigha (2500 sq m) and per kaccha bigha (1000 sq m), and as a total for the land the farmer has entered, in any unit.
+- Filters: timely sowing, late sowing, rainfed or low water, saline or alkaline, kabuli chickpea, durum wheat.
+- If a district's recommendation names no variety for a crop, the card shows the list of the nearest districts and says so.
+- The same variety often carries different days or yield in different recommendations (87 of the 144 varieties that appear in more than one). Each district shows its own figure.
+- Corrections made after comparing the recommendations: in the Sikar list the descriptions of RGN 236 and RGN 298 mustard, and of RH 0406 and RH 0749 mustard, are printed under each other's names; the app follows the other lists. The Bikaner list prints GNG 2161 (Keshav) chickpea; the app shows GNG 2261.
+- Left out as doubtful: the yield of Laxmi mustard in the Sikar and Jaipur lists (20-40 q/ha), the maturity of PBW 590 wheat in the Jodhpur list (80-85 days), and a second RF 290 fennel entry in the Bikaner list.
+
 ## Farmer's problem and suggestion tab
 
 - The farmer can type the problem, tap "बोलकर लिखें" to speak it into text (Hindi), or record a voice message of up to 2 minutes.
