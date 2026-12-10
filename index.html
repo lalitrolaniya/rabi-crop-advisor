@@ -1930,15 +1930,65 @@ function fbRecStart(){
 }
 function fbRecStop(){ if(VO.rec && VO.rec.state!=="inactive"){ try{ VO.rec.stop(); }catch(e){} } }
 function fbBlobData(b){ return new Promise((ok,bad)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=()=>bad(new Error("read")); r.readAsDataURL(b); }); }
+/* जिले की तहसीलें (स्रोत: राजस्थान की तहसीलों की सूची, 22 जनवरी 2026 की स्थिति)। सूची में न हो तो किसान "कोई और" चुनकर खुद लिखता है। */
+const CHURU_T="भानीपुरा, बीदासर, चूरू, राजलदेसर, राजगढ़, रतनगढ़, सरदारशहर, सिद्धमुख, सुजानगढ़, तारानगर";
+const TEH={
+ "अजमेर":"अजमेर, अराईं, किशनगढ़, नसीराबाद, पीसांगन, पुष्कर, रूपनगढ़, भिनाय, केकड़ी, सरवाड़, सावर, टांटोटी",
+ "बालोतरा":"बायतु, गिड़ा, कल्याणपुर, पचपदरा, पाटोदी, समदड़ी, सिणधरी, सिवाना",
+ "बांसवाड़ा":"आबापुरा, आनंदपुरी, अरथूना, बागीदौरा, बांसवाड़ा, छोटी सरवन, गांगड़तलाई, गनोड़ा, गढ़ी, घाटोल, कुशलगढ़, सज्जनगढ़",
+ "बाड़मेर":"बाड़मेर, बाड़मेर ग्रामीण, बाटाडू, चौहटन, धनाऊ, धोरीमन्ना, गडरारोड, गुड़ामालानी, नोखड़ा, रामसर, सेड़वा, शिव",
+ "ब्यावर":"बदनोर, ब्यावर, जैतारण, मसूदा, रायपुर, टॉडगढ़, बिजयनगर",
+ "बीकानेर":"बज्जू, बीकानेर, छतरगढ़, हदां, जसरासर, खाजूवाला, कोलायत, लूणकरणसर, नोखा, पूगल, श्रीडूंगरगढ़",
+ "चित्तौड़गढ़":"बड़ी सादड़ी, बस्सी, बेगूं, भदेसर, भूपालसागर, चित्तौड़गढ़, डूंगला, गंगरार, कपासन, निम्बाहेड़ा, राशमी, रावतभाटा",
+ "चूरू (पश्चिमी)":CHURU_T, "चूरू (पूर्वी)":CHURU_T,
+ "दौसा":"बहरावण्डा, बैजूपाड़ा, बांदीकुई, बसवा, भांडारेज, दौसा, कुण्डल, लालसोट, लवाण, महवा, मण्डावर, नांगल राजावतान, निर्झरना, पापड़दा, राहुवास, रामगढ़ पचवारा, सैंथल, सिकराय",
+ "डीडवाना-कुचामन":"छोटी खाटू, डीडवाना, कुचामन सिटी, लाडनूं, मकराना, मौलासर, नावां, परबतसर",
+ "डूंगरपुर":"आसपुर, बिछीवाड़ा, चीखली, दोवड़ा, डूंगरपुर, गलियाकोट, गामड़ी अहाड़ा, झोंथरीपाल, ओबरी, पालदेवल, साबला, सागवाड़ा, सीमलवाड़ा",
+ "हनुमानगढ़":"भादरा, हनुमानगढ़, नोहर, पल्लू, पीलीबंगा, रावतसर, संगरिया, टिब्बी",
+ "जयपुर":"दूदू, मौजमाबाद, फागी, आमेर, जयपुर, कालवाड़, सांगानेर, आंधी, बस्सी, चाकसू, चौमूं, जालसू, जमवारामगढ़, जोबनेर, किशनगढ़ रेनवाल, कोटखावदा, माधोराजपुरा, फुलेरा (सांभर), रामपुरा डाबड़ी, शाहपुरा, तूंगा",
+ "जैसलमेर":"भणियाणा, फतेहगढ़, जैसलमेर, फलसूंड, पोकरण, रामगढ़, सम",
+ "झुंझुनूं":"बिसाऊ, बुहाना, चिड़ावा, गुढ़ागौड़जी, झुंझुनूं, मलसीसर, मण्डावा, नवलगढ़, पिलानी, सूरजगढ़, खेतड़ी, उदयपुरवाटी",
+ "जोधपुर":"जोधपुर, बालेसर, बावड़ी, भोपालगढ़, बिलाड़ा, चामू, झंवर, कुड़ी भगतासनी, लूणी, ओसियां, पीपाड़ शहर, सेखाला, शेरगढ़, तिंवरी",
+ "कोटपूतली-बहरोड़":"बानसूर, बहरोड़, कोटपूतली, मांढण, नारायणपुर, नीमराना, पावटा, विराटनगर",
+ "नागौर":"डेगाना, डेह, जायल, खींवसर, मेड़ता, मूण्डवा, नागौर, रियां बड़ी, सांजू",
+ "फलौदी":"आऊ, बाप, बापिणी, देचू, घंटियाली, लोहावट, फलौदी, सेतरावा",
+ "प्रतापगढ़":"अरनोद, छोटी सादड़ी, दलोट, धरियावद, पीपलखूंट, प्रतापगढ़, सुहागपुरा",
+ "सलूम्बर":"झल्लारा, लसाड़िया, सलूम्बर, सराड़ा, सेमारी",
+ "सीकर":"नीम का थाना, पाटन, श्रीमाधोपुर, दांतारामगढ़, धोद, फतेहपुर, खण्डेला, लक्ष्मणगढ़, नेछवा, रामगढ़ शेखावाटी, रींगस, सीकर, सीकर ग्रामीण",
+ "श्रीगंगानगर":"अनूपगढ़, गजसिंहपुर, श्रीगंगानगर, घड़साना, करणपुर, पदमपुर, रायसिंहनगर, रावला, सादुलशहर, सूरतगढ़, श्रीविजयनगर",
+ "टोंक":"टोडारायसिंह, अलीगढ़, देवली, दूनी, मालपुरा, नगरफोर्ट, निवाई, पीपलू, टोंक, उनियारा",
+ "उदयपुर":"बड़गाँव, बारापाल, भींडर, घासा, गिर्वा, गोगुन्दा, झाड़ोल, कानोड़, खेरवाड़ा, कोटड़ा, कुराबड़, मावली, नयागाँव, फलासिया, ऋषभदेव, सायरा, वल्लभनगर"
+};
+const FB_O="__o";   // "कोई और": किसान खुद लिखता है
+const fbPick=(sel,txt)=>$(sel).value===FB_O ? $(txt).value.trim() : $(sel).value;
+function fbOpts(sel,first,list,other,val){
+ // ड्रॉपडाउन भरता है; पहले से सहेजा हुआ नाम सूची में न हो तो "कोई और" चुनकर लिखने का खाना दिखाता है
+ sel.textContent=""; const o0=el("option",null,first); o0.value=""; sel.appendChild(o0);
+ list.forEach(n=>{ const o=el("option",null,n); o.value=n; sel.appendChild(o); });
+ const oo=el("option",null,other); oo.value=FB_O; sel.appendChild(oo);
+ sel.value = !val ? "" : list.includes(val) ? val : FB_O;
+}
+function fbPlaceUI(keepTeh){
+ // जिला बदलने पर उसी जिले की तहसीलें; "कोई और" पर लिखने का खाना
+ const d=$("fbDistSel").value, list=(TEH[d]||"").split(", ").filter(x=>x).sort((a,b)=>a.localeCompare(b,"hi"));
+ $("fbDistTxt").hidden = d!==FB_O;
+ const prev = keepTeh!==undefined ? keepTeh : fbPick("fbTehSel","fbTehTxt");
+ fbOpts($("fbTehSel"), list.length ? "तहसील चुनें" : "पहले जिला चुनें", list, "कोई और तहसील (खुद लिखें)", list.length ? prev : (d===FB_O ? prev : ""));
+ if(d===FB_O) $("fbTehSel").value=FB_O;
+ $("fbTehSel").hidden = d===FB_O; if($("fbTehSel").value===FB_O && !$("fbTehTxt").value) $("fbTehTxt").value = list.includes(prev) ? "" : (prev||"");
+ $("fbTehTxt").hidden = $("fbTehSel").value!==FB_O;
+}
 function fbRead(){
  const v=id=>$(id).value.trim();
- const d={app:"rabi", kind:S.fb.kind==="idea"?"सुझाव":"फसल की समस्या", crop:S.fb.kind==="idea"?"":v("fbCrop"), text:v("fbBody"), name:v("fbName"), village:v("fbVillage"), district:v("fbDist"), mobile:v("fbMobile").replace(/\D/g,"")};
+ const d={app:"rabi", kind:S.fb.kind==="idea"?"सुझाव":"फसल की समस्या", crop:S.fb.kind==="idea"?"":v("fbCrop"), text:v("fbBody"), name:v("fbName"), village:v("fbVillage"), district:fbPick("fbDistSel","fbDistTxt"), mobile:v("fbMobile").replace(/\D/g,"")};
  d.picks = S.fb.kind==="idea" || d.crop!==FB.tipCrop ? [] : FB.tips.slice();
  if(VO.rec){ fbStatus("पहले आवाज की रिकॉर्डिंग रोकें।","bad"); return null; }
  if(d.text.length<5 && !FB.photos.length && !VO.blob && !d.picks.length){ fbStatus(S.fb.kind==="idea" ? "पहले अपना सुझाव लिखें या बोलें।" : "पहले समस्या लिखें, बोलें या फोटो जोड़ें।","bad"); $("fbBody").focus(); return null; }
  if(d.mobile && !/^[6-9]\d{9}$/.test(d.mobile.slice(-10))){ fbStatus("मोबाइल नंबर 10 अंकों का लिखें, या खाली छोड़ दें।","bad"); $("fbMobile").focus(); return null; }
  if(d.mobile) d.mobile=d.mobile.slice(-10);
- S.fb.name=d.name; S.fb.village=d.village; S.fb.dist=d.district; S.fb.mobile=d.mobile; save();
+ const teh=fbPick("fbTehSel","fbTehTxt");
+ S.fb.name=d.name; S.fb.village=d.village; S.fb.teh=teh; S.fb.dist=d.district; S.fb.mobile=d.mobile; save();
+ if(teh) d.village=(d.village ? d.village+", " : "")+"तहसील "+teh;   // शीट का खाना "गाँव और तहसील" वही रहता है
  return d;
 }
 function fbText(d){
@@ -2094,8 +2144,12 @@ function fbBuild(){
  const th=el("div","thumbs"); th.id="fbThumbs"; pf.appendChild(th); const cnt=el("div","hint"); cnt.id="fbCount"; pf.appendChild(cnt); card.appendChild(pf);
 
  fld("आपका नाम",inp("fbName","text","",S.fb.name,{maxLength:60,autocomplete:"name"}));
- fld("गाँव और तहसील",inp("fbVillage","text","",S.fb.village,{maxLength:80}));
- fld("जिला",inp("fbDist","text","",S.fb.dist,{maxLength:40}));
+ const dnames=(typeof DISTS!=="undefined" ? DISTS.map(d=>d.n) : Object.keys(TEH)).filter(n=>TEH[n]).sort((a,b)=>a.localeCompare(b,"hi"));
+ const ds=el("select"); ds.id="fbDistSel"; fbOpts(ds,"जिला चुनें",dnames,"कोई और जिला (खुद लिखें)",S.fb.dist);
+ const df=fld("जिला",ds); const dt=inp("fbDistTxt","text","जिले का नाम लिखें",dnames.includes(S.fb.dist)?"":(S.fb.dist||""),{maxLength:40}); dt.setAttribute("aria-label","जिले का नाम"); dt.style.marginTop="6px"; df.appendChild(dt);
+ const ts=el("select"); ts.id="fbTehSel"; const tf2=fld("तहसील",ts); const tt=inp("fbTehTxt","text","तहसील का नाम लिखें","",{maxLength:40}); tt.setAttribute("aria-label","तहसील का नाम"); tt.style.marginTop="6px"; tf2.appendChild(tt);
+ ds.onchange=()=>{ $("fbTehTxt").value=""; fbPlaceUI(""); if(ds.value===FB_O) $("fbDistTxt").focus(); }; ts.onchange=()=>{ $("fbTehTxt").hidden = ts.value!==FB_O; if(ts.value===FB_O) $("fbTehTxt").focus(); };
+ fld("गाँव",inp("fbVillage","text","गाँव का नाम लिखें",S.fb.village,{maxLength:80}));
  fld("मोबाइल नंबर (जवाब के लिए)",inp("fbMobile","tel","10 अंक",S.fb.mobile,{maxLength:14,inputMode:"numeric",autocomplete:"tel"}));
 
  const send=el("div","send");
@@ -2105,13 +2159,13 @@ function fbBuild(){
  const st=el("div","st"); st.id="fbMsg"; st.setAttribute("role","status"); st.setAttribute("aria-live","polite"); card.appendChild(st);
  R.appendChild(card);
  R.appendChild(el("div","tip plain","नाम, गाँव और मोबाइल नंबर लिखना जरूरी नहीं है। जो जानकारी आप भेजते हैं वह सलाह देने और ऐप सुधारने के लिए संकलनकर्ताओं के पास जाती है।"));
- FB.built=true; fbKind(S.fb.kind==="idea"?"idea":"prob"); fbThumbs(); fbVoiceUI();
+ FB.built=true; fbPlaceUI(S.fb.teh||""); fbKind(S.fb.kind==="idea"?"idea":"prob"); fbThumbs(); fbVoiceUI();
 }
 function fbRender(){
  if(!FB.built) fbBuild();
  // चुनी हुई फसल और जिला अपने आप भर जाते हैं; किसान इन्हें बदल सकता है
  if(S.picked && !$("fbCrop").value){ $("fbCrop").value=CROPS[S.crop].name; fbCropUI(); } else fbAdvice();
- if(!$("fbDist").value && S.dist && typeof DISTS!=="undefined" && DISTS.some(d=>d.n===S.dist)) $("fbDist").value=S.dist;
+ if(!$("fbDistSel").value && S.dist && TEH[S.dist]){ $("fbDistSel").value=S.dist; fbPlaceUI(""); }
 }
 
 /* ================= कृषि खण्ड (जोन) ================= */

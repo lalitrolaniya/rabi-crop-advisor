@@ -38,6 +38,8 @@ The farmer picks the crop first and then the district. The land, tank and weathe
 ## Farmer's problem and suggestion tab
 
 - The farmer can type the problem, tap "बोलकर लिखें" to speak it into text (Hindi), or record a voice message of up to 2 minutes.
+- District and tehsil are chosen from dropdowns (the tehsil list follows the district); the village is typed.
+- The Google script emails the owner of the sheet for every new message, with the photos attached. After replacing the script code, run `setup` once (it sends a test mail) and publish a new deployment version.
 - Once a crop is chosen, the box is headed with that crop and shows its common problems as tap buttons. Tapping a button changes the grey example inside the box to that problem; nothing is typed for the farmer. The tapped problems go with the message, and if the app has advice on that problem for the farmer's district, a "सलाह देखें" button opens it.
 - Up to 3 photos can be added from the camera or the gallery. The app shrinks each photo before sending.
 - "भेजें" stores the message as one row in the compilers' Google Sheet, and the photos and the recording in a Google Drive folder.
