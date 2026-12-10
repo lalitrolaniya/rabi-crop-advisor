@@ -70,6 +70,8 @@ The sheet side is a small Google Apps Script web app, in `apps-script/Code.gs`. 
 - Price links: opens an online search for the chemical's price; the farmer then types the price to get the cost
 - Today's work card: once the sowing date is entered, every crop tab shows the crop's age, the work due now and the next work with its date
 - Spray weather check: one tap shows the wind and rain forecast for the chosen district; the phone's location or another district can also be used (data from Open-Meteo.com)
+- Spray weather rules: a "can spray" verdict needs daylight (sunrise and sunset from the forecast), wind of 3 to 15 km/h and less than 40% chance of rain in the next 6 hours. Good hours are listed for daylight only.
+- On the weed tab, post-emergence herbicide also needs a day temperature of 16°C or more (60 °F; NDSU Extension, "Temperature and Herbicide Application Questions"), and a frost caution shows when the forecast falls to 4°C or below in the next 24 hours (SDSU Extension advises not to spray when severe frost is forecast; the 4°C cutoff is the app's own). The pest tab instead reminds the farmer to spray insecticide on a flowering crop in the evening, before dark.
 - Wheat fertilizer levels are shown for the farmer's own district where the state gives them district-wise (Sikar and Jaipur areas)
 - Crop pictures on the crop buttons (original line drawings made for this app)
 - Share button to send the app to other farmers, and the Kisan Call Centre number (1800-180-1551) with a call button

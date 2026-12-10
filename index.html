@@ -995,7 +995,7 @@ function setTab(t){
  S.tab=t;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===t)));
  $("stepCrop").hidden = noCrop(t); $("stepLand").hidden = noCrop(t); $("stepTank").hidden = !(t==="herb"||t==="pest"); $("pestResult").hidden = t!=="pest";
- $("wxBox").hidden = !(t==="herb"||t==="pest"); $("sowResult").hidden = t!=="sow"; $("discSow").hidden = t!=="sow";
+ $("wxBox").hidden = !(t==="herb"||t==="pest"); if(window.WXLAST && (t==="herb"||t==="pest") && $("wxOut").childNodes.length>1) wxShow(window.WXLAST.j,window.WXLAST.label); $("sowResult").hidden = t!=="sow"; $("discSow").hidden = t!=="sow";
  $("result").hidden = t!=="herb"; $("fertResult").hidden = t!=="fert"; $("defResult").hidden = t!=="def"; $("fbResult").hidden = t!=="fb";
  $("rulesBox").hidden = t!=="herb"; $("discChem").hidden = !(t==="herb"||t==="pest"); $("discFert").hidden = t!=="fert"; $("discDef").hidden = t!=="def"; $("pestRules").hidden = t!=="pest"; $("fertRules").hidden = t!=="fert"; $("defRules").hidden = t!=="def"; $("restrictBox").hidden = !(t==="herb"||t==="pest"); $("gradeBox").hidden = t!=="fert";
  if(t==="def") defRender();
@@ -1830,6 +1830,9 @@ const DIST=[["अजमेर",26.45,74.64],["अलवर",27.55,76.6],["उद
 const WXD={"बीकानेर":[28.02,73.31],"जैसलमेर":[26.92,70.91],"चूरू (पश्चिमी)":[28.08,74.62,"रतनगढ़ (चूरू)"],"चूरू (पूर्वी)":[28.3,74.97,"चूरू"],"सीकर":[27.61,75.14],"झुंझुनूं":[28.13,75.4],"नागौर":[27.2,73.73],"डीडवाना-कुचामन":[27.4,74.57,"डीडवाना"],
  "बाड़मेर":[25.75,71.39],"बालोतरा":[25.83,72.24],"जोधपुर":[26.24,73.02],"फलौदी":[27.13,72.37],"श्रीगंगानगर":[29.9,73.88],"हनुमानगढ़":[29.58,74.33],"जयपुर":[26.91,75.79],"अजमेर":[26.45,74.64],"टोंक":[26.17,75.79],"दौसा":[26.89,76.34],"ब्यावर":[26.1,74.32],"कोटपूतली-बहरोड़":[27.7,76.2,"कोटपूतली"],
  "बांसवाड़ा":[23.55,74.44],"डूंगरपुर":[23.84,73.71],"प्रतापगढ़":[24.03,74.78],"सलूम्बर":[24.14,74.04],"उदयपुर":[24.58,73.71],"चित्तौड़गढ़":[24.88,74.63]};
+/* खड़ी फसल वाली (उगने के बाद की) खरपतवारनाशी: दिन का तापमान कम से कम 60°F यानी लगभग 16°C (NDSU Extension, "Temperature and Herbicide Application Questions");
+   पाले की आशंका में न छिड़कें (SDSU Extension, "Temperature and Herbicide Performance")। पाले के लिए 4°C की सीमा ऐप की अपनी सावधानी है। */
+const WX_POST_MIN=16, WX_FROST=4;
 function wxAuto(){
  // "देखें" दबाने पर: पहले से दी हुई अपनी जगह, नहीं तो चुना हुआ जिला। दोनों न हों तो किसान खुद चुनता है।
  if(S.wx && S.wx.label==="आपकी जगह"){ wxLoad(S.wx.lat,S.wx.lon,"आपकी जगह"); return true; }
@@ -1844,32 +1847,52 @@ function wxJudge(H,i){
  if(wind>15){ s="bad"; why.push("हवा तेज है"); }
  if(rp>=40 || rs>=0.3){ s="bad"; why.push("अगले 6 घंटे में बारिश की संभावना है"); }
  if(s==="good"){ if(wind<3){ s="warn"; why.push("हवा बिल्कुल शांत है, दवा की फुहार हवा में ठहर सकती है"); } if(temp>=30){ s="warn"; why.push("गर्मी अधिक है"); } }
- return {s:s, why:why, wind:wind, temp:temp, rp:rp};
+ // दिन का उजाला: घंटे की शुरुआत और अंत दोनों पर सूरज हो (आँकड़ा न मिले तो सुबह 8 से शाम 5)
+ const h=+H.time[i].slice(11,13), D=H.is_day; const day = D && D[i]!=null ? !!(D[i] && (i+1>=D.length || D[i+1])) : (h>=8 && h<=16);
+ const lit = D && D[i]!=null ? !!D[i] : (h>=7 && h<=17);
+ return {s:s, why:why, wind:wind, temp:temp, rp:rp, day:day, lit:lit};
 }
 function wxShow(j,label){
+ window.WXLAST={j:j,label:label};
+ const herb = S.tab!=="pest";   // खरपतवार टैब: खरपतवारनाशी; कीट-रोग टैब: कीटनाशी और फफूंदनाशी
  const out=$("wxOut"); out.textContent="";
  const H=j.hourly, nowKey=new Date(Date.now()+j.utc_offset_seconds*1000).toISOString().slice(0,13);
  let i0=H.time.findIndex(t=>t.slice(0,13)===nowKey); if(i0<0) i0=0;
  const J=wxJudge(H,i0);
- const v=el("div","wxv "+J.s); v.appendChild(el("b",null, J.s==="good" ? "अभी छिड़काव कर सकते हैं" : J.s==="warn" ? "अभी छिड़काव सावधानी से करें" : "अभी छिड़काव न करें"));
- if(J.why.length) v.appendChild(el("small",null,J.why.join("; ")+"।"));
+ const v=el("div","wxv "+(J.day ? J.s : (J.lit && !herb && J.s!=="bad") ? "warn" : "bad"));
+ if(!J.day){
+  const dusk=J.lit;   // अभी उजाला है, पर इसी घंटे में दिन ढल जाएगा
+  v.appendChild(el("b",null, dusk ? (herb ? "दिन ढलने वाला है, खरपतवारनाशी कल दिन में छिड़कें" : "दिन ढलने वाला है, उजाला रहते पूरा हो तभी छिड़कें") : (herb ? "अभी अँधेरा है, खरपतवारनाशी अभी न छिड़कें" : "अभी अँधेरा है, छिड़काव अभी न करें")));
+  v.appendChild(el("small",null, herb ? "खरपतवारनाशी दिन के उजाले में और साफ मौसम में छिड़कें, ताकि पूरा खेत बराबर भीगे। खड़ी फसल में छिड़की जाने वाली दवा रात में बिल्कुल न छिड़कें। दिन का अच्छा समय नीचे लिखा है।" : "छिड़काव दिन के उजाले में करें। फूल वाली फसल में कीटनाशी शाम को, दिन ढलने से पहले छिड़कें। दिन का अच्छा समय नीचे लिखा है।"));
+ } else {
+  const cold = herb && J.s!=="bad" && J.temp<WX_POST_MIN;
+  if(cold){ v.className="wxv warn";
+   v.appendChild(el("b",null,"खड़ी फसल वाली खरपतवारनाशी के लिए अभी ठंड है"));
+   v.appendChild(el("small",null,"अभी तापमान "+Math.round(J.temp)+"°C है। उगे हुए खरपतवार पर छिड़की जाने वाली दवा तब छिड़कें जब दिन का तापमान "+WX_POST_MIN+"°C से ऊपर हो; ठंड में खरपतवार धीरे मरते हैं। बुवाई के तुरंत बाद मिट्टी पर छिड़की जाने वाली दवा अभी छिड़क सकते हैं।"+(J.why.length?" "+J.why.join("; ")+"।":"")));
+  } else {
+   v.appendChild(el("b",null, J.s==="good" ? "अभी छिड़काव कर सकते हैं" : J.s==="warn" ? "अभी छिड़काव सावधानी से करें" : "अभी छिड़काव न करें"));
+   if(J.why.length) v.appendChild(el("small",null,J.why.join("; ")+"।"));
+  }
+ }
  out.appendChild(v);
  const t=el("div","sum wxs");
  [["हवा",num(J.wind)+" किमी/घंटा"],["6 घंटे में बारिश",Math.round(J.rp)+"% संभावना"],["तापमान",Math.round(J.temp)+"°C"]].forEach(x=>{ const d=el("div","tile"); d.appendChild(el("small",null,x[0])); d.appendChild(el("b","num",x[1])); t.appendChild(d); });
  out.appendChild(t);
- const days={}; const order=[];
- for(let i=i0;i<H.time.length;i++){ const day=H.time[i].slice(0,10), h=+H.time[i].slice(11,13); if(h<7||h>17) continue; if(!days[day]){ days[day]=[]; order.push(day); } if(wxJudge(H,i).s==="good") days[day].push(h); }
+ const days={}, post={}; const order=[];
+ for(let i=i0;i<H.time.length;i++){ const day=H.time[i].slice(0,10), h=+H.time[i].slice(11,13); if(!days[day]){ days[day]=[]; post[day]=[]; order.push(day); } const q=wxJudge(H,i); if(q.day && q.s==="good"){ days[day].push(h); if(q.temp>=WX_POST_MIN) post[day].push(h); } }
  const today=H.time[i0].slice(0,10);
- order.slice(0,2).forEach((day,n)=>{ const hs=days[day], rg=[]; let a=null,p=null;
-  hs.forEach(h=>{ if(a==null){a=h;p=h;} else if(h===p+1){p=h;} else { rg.push([a,p]); a=h;p=h; } }); if(a!=null) rg.push([a,p]);
-  const txt = rg.length ? rg.map(r=>hourTxt(r[0])+" से "+hourTxt(r[1]+1)+" बजे").join(", ") : "दिन में कोई अच्छा समय नहीं दिख रहा";
-  const d=el("div","wxd"); d.appendChild(el("b",null,(day===today?"आज":"कल")+" छिड़काव का अच्छा समय: ")); d.appendChild(document.createTextNode(txt)); out.appendChild(d); });
- out.appendChild(el("div","wxn",label.replace(/ जिला$/," जिले")+" का पूर्वानुमान। नियम: हवा 3 से 15 किमी/घंटा हो और अगले 6 घंटे में बारिश की संभावना 40% से कम हो। दवा का लेबल बारिश के बारे में जो कहे वही मानें। फूल वाली फसल में कीटनाशी शाम को ही छिड़कें। मौसम के आँकड़े: Open-Meteo.com"));
+ const rtxt=hs=>{ const rg=[]; let a=null,p=null; hs.forEach(h=>{ if(a==null){a=h;p=h;} else if(h===p+1){p=h;} else { rg.push([a,p]); a=h;p=h; } }); if(a!=null) rg.push([a,p]); return rg.map(r=>hourTxt(r[0])+" से "+hourTxt(r[1]+1)+" बजे").join(", "); };
+ order.slice(0,2).forEach(day=>{ const g=rtxt(days[day]), nm=(day===today?"आज":"कल");
+  const d=el("div","wxd"); d.appendChild(el("b",null,nm+" छिड़काव का अच्छा समय: ")); d.appendChild(document.createTextNode(g || (day===today ? "आज दिन का कोई अच्छा समय नहीं बचा" : "दिन में कोई अच्छा समय नहीं दिख रहा"))); out.appendChild(d);
+  if(herb && g){ const pt=rtxt(post[day]); if(pt!==g){ const e=el("div","wxd"); e.appendChild(el("b",null,nm+" खड़ी फसल वाली दवा के लिए ("+WX_POST_MIN+"°C से ऊपर): ")); e.appendChild(document.createTextNode(pt || "तापमान "+WX_POST_MIN+"°C से ऊपर नहीं दिख रहा")); out.appendChild(e); } } });
+ if(herb){ let mn=99; for(let i=i0;i<Math.min(i0+24,H.time.length);i++) mn=Math.min(mn,H.temperature_2m[i]);
+  if(mn<=WX_FROST){ const f=el("div","wxv warn"); f.appendChild(el("b",null,"पाले का खतरा")); f.appendChild(el("small",null,"अगले 24 घंटे में तापमान "+Math.round(mn)+"°C तक गिर सकता है। पाला पड़ने की आशंका हो तो खड़ी फसल में खरपतवारनाशी न छिड़कें।")); out.appendChild(f); } }
+ out.appendChild(el("div","wxn",label.replace(/ जिला$/," जिले")+" का पूर्वानुमान। नियम: दिन का उजाला हो, हवा 3 से 15 किमी/घंटा हो और अगले 6 घंटे में बारिश की संभावना 40% से कम हो। दवा का लेबल बारिश के बारे में जो कहे वही मानें। "+(herb ? "खरपतवारनाशी साफ मौसम में, दिन में ही छिड़कें। खड़ी फसल में छिड़की जाने वाली दवा के लिए दिन का तापमान "+WX_POST_MIN+"°C से ऊपर हो।" : "फूल वाली फसल में कीटनाशी शाम को, दिन ढलने से पहले छिड़कें।")+" मौसम के आँकड़े: Open-Meteo.com"));
 }
 function wxLoad(lat,lon,label){
  const out=$("wxOut"); out.textContent="मौसम देखा जा रहा है...";
- const url="https://api.open-meteo.com/v1/forecast?latitude="+lat.toFixed(1)+"&longitude="+lon.toFixed(1)+"&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m&forecast_days=2&timezone=auto";
- fetch(url).then(r=>{ if(!r.ok) throw new Error("x"); return r.json(); }).then(j=>{ S.wx={lat:+lat.toFixed(1),lon:+lon.toFixed(1),label:label}; save(); wxShow(j,label); })
+ const url="https://api.open-meteo.com/v1/forecast?latitude="+lat.toFixed(1)+"&longitude="+lon.toFixed(1)+"&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m,is_day&forecast_days=2&timezone=auto";
+ fetch(url).then(r=>{ if(!r.ok) throw new Error("x"); return r.json(); }).then(j=>{ S.wx={lat:+lat.toFixed(1),lon:+lon.toFixed(1),label:label}; save(); const si=DIST.findIndex(d=>d[0]+" जिला"===label); $("wxSel").value = si>=0 ? String(si) : ""; wxShow(j,label); })
   .catch(()=>{ out.textContent="मौसम की जानकारी नहीं मिल सकी। इंटरनेट चालू करके फिर कोशिश करें।"; });
 }
 (function(){
