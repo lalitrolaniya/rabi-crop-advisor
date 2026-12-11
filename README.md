@@ -37,21 +37,43 @@ The farmer picks the crop first and then the district. The land, tank and weathe
 
 ## Recommended varieties
 
-The sowing calendar tab has a card "उन्नत किस्में" for the chosen crop and district.
+The "किस्में" tab lists the recommended varieties for the chosen crop and district. The sowing calendar tab has a button that opens it.
 
 - 643 variety entries, taken from the same six state recommendations as the rest of the district-wise data: Bikaner 107, Jodhpur 95, Sri Ganganagar 68, Sikar 123, Jaipur 106, Udaipur 144.
 - Each entry gives the release year, the field or sowing condition it suits, days to maturity and yield, as far as the recommendation states them.
-- Yield is shown in quintal per hectare, per pakka bigha (2500 sq m) and per kaccha bigha (1000 sq m), and as a total for the land the farmer has entered, in any unit.
+- Yield is shown in quintal per hectare and per bigha of the farmer's district, and as a total for the land the farmer has entered, in any unit.
+- Weight of 100 seeds is shown for 266 of the 643 varieties, wherever the recommendation prints a seed weight. A printed 1000-seed weight is divided by 10. Two misprints were read as follows: RRN 573 mustard (Jaipur list, printed 44 g per 1000) as 4.4 g per 1000, and Sapna lentil (Jaipur list, printed about 27 g per 100) as 27 g per 1000.
 - Filters: timely sowing, late sowing, rainfed or low water, saline or alkaline, kabuli chickpea, durum wheat.
 - If a district's recommendation names no variety for a crop, the card shows the list of the nearest districts and says so.
 - The same variety often carries different days or yield in different recommendations (87 of the 144 varieties that appear in more than one). Each district shows its own figure.
 - Corrections made after comparing the recommendations: in the Sikar list the descriptions of RGN 236 and RGN 298 mustard, and of RH 0406 and RH 0749 mustard, are printed under each other's names; the app follows the other lists. The Bikaner list prints GNG 2161 (Keshav) chickpea; the app shows GNG 2261.
 - Left out as doubtful: the yield of Laxmi mustard in the Sikar and Jaipur lists (20-40 q/ha), the maturity of PBW 590 wheat in the Jodhpur list (80-85 days), and a second RF 290 fennel entry in the Bikaner list.
 
+## Seed treatment tab
+
+The "बीज उपचार" tab walks the farmer through seed treatment in the order fungicide (F), insecticide (I), then Rhizobium or other culture (R).
+
+- Five illustrated steps show the working procedure. Their wording is general practice written for the app, not taken from the state recommendations.
+- The farmer picks one option in each of three dropdowns. The options and doses are read from the seed treatment text of his district's recommendation (or the product label), the same text shown in full under each choice.
+- The seed quantity is pre-filled from his land and the seed rate, and the app works out the amount of each product for that seed. Culture is shown as packets for his land.
+- Three mixed doses are shown as text only, without a calculated amount: carboxin + thiram (1 g + 1 g) in barley (Sikar), carboxin and thiram in equal parts 3 g in cumin (Udaipur), carbendazim and mancozeb (1:5) 2 g in fenugreek (Jaipur).
+
+## Yield estimate tab
+
+The "उपज का अंदाजा" tab estimates yield from counts in the standing crop, for all 19 crops.
+
+- Cereals: ears per square metre x grains per ear x seed weight. Pulses, oilseeds and seed spices: plants x pods (or umbels) x seeds x seed weight. Onion and garlic: plants x bulb weight. Fodder: green weight per square metre per cut x cuts.
+- Counts can be entered for up to five spots and are averaged. For grain crops a second figure takes off 5 to 10% for harvest and threshing loss. The estimate is described as 10 to 20% above or below the real yield, and best close to maturity.
+- Method and loss figure: Agriculture Victoria, "A brief guide to estimating crop yields"; advice not to count only large heads: DPIRD Western Australia; error range: Kosmowski et al. 2021.
+- The farmer does not weigh seed. He picks his variety and says whether the grain is normal, shrivelled or bold. The 100-seed weight comes from the variety's printed weight; if none is printed, from the middle value of the district's printed weights for that crop, or the app's own figure for the crop.
+- The app's own figures, not from any document: the count limits for each crop, the default seed weights, minus 15% for shrivelled grain and plus 10% for bold grain.
+- The result is compared with the yields of the district's recommended varieties.
+
 ## Farmer's problem and suggestion tab
 
 - The farmer can type the problem, tap "बोलकर लिखें" to speak it into text (Hindi), or record a voice message of up to 2 minutes.
 - District and tehsil are chosen from dropdowns (the tehsil list follows the district); the village is typed.
+- For a problem (not for a suggestion) the form also asks, all optional: the crops grown in this field in the last four seasons; the source of irrigation water and, for groundwater, whether it is sweet or saline with TDS or EC if tested; and the soil, either from a soil test report (texture, pH, EC) or as judged by look and feel, or in the farmer's own words. These go inside the message text, so the Google script needs no change.
 - The Google script emails the owner of the sheet for every new message, with the photos attached. After replacing the script code, run `setup` once (it sends a test mail) and publish a new deployment version.
 - Reply tracking: each message row has Status (starts as New), Reply given and Replied on columns for the compiler to fill.
 - Usage count: once a day per crop and district, the app sends only the crop and district name. The script adds it to a "Usage" sheet (Date, District, Crop, Opens). No name, number or location is sent.
@@ -94,7 +116,8 @@ The sheet side is a small Google Apps Script web app, in `apps-script/Code.gs`. 
 
 ## Dose units
 
-- Land: pakka bigha (2500 m²), kachha bigha (1000 m²), acre, hectare, or any area typed in m² or sq ft
+- Land: bigha of the farmer's district, acre, hectare, or any area typed in m² or sq ft
+- The bigha changes with the district, following the chain lengths in Appendix I of the Rajasthan Land Revenue (Land Records) Rules, 1957 (one chain x one chain = one bigha): 165 ft (2529 m²), 132 ft (1619 m²), 127.5 ft (1510 m²), 152.5 ft (2161 m²), 150 ft (2090 m²) and 110 ft (1124 m²). Where the Appendix gives more than one chain for a district, the app opens on the first and offers the others. Districts formed after 1957 use their parent district's entry. Ajmer and Beawar are not in the Appendix, so the two common sizes are offered. The Chittorgarh entry printed as 152¼ ft is taken as 152.5 ft.
 - Spray tank: 15, 16, 20 or 500 litre
 - Each chemical is shown as the total for the field, per tank and per litre of water
 
