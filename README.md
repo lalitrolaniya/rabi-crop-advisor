@@ -49,6 +49,14 @@ The "किस्में" tab lists the recommended varieties for the chosen c
 - Corrections made after comparing the recommendations: in the Sikar list the descriptions of RGN 236 and RGN 298 mustard, and of RH 0406 and RH 0749 mustard, are printed under each other's names; the app follows the other lists. The Bikaner list prints GNG 2161 (Keshav) chickpea; the app shows GNG 2261.
 - Left out as doubtful: the yield of Laxmi mustard in the Sikar and Jaipur lists (20-40 q/ha), the maturity of PBW 590 wheat in the Jodhpur list (80-85 days), and a second RF 290 fennel entry in the Bikaner list.
 
+## Tabs
+
+In order: बुवाई कैलेंडर, किस्में, बीज उपचार, खेत की तैयारी, खरपतवार, खाद-उर्वरक, सिंचाई, कटाई-गहाई, कीट-रोग, कमी के लक्षण, उपज का अंदाजा, समस्या या सुझाव.
+
+- सिंचाई lists each irrigation with its stage, days after sowing, and dates once the farmer has entered a sowing date. It uses the same schedule as the sowing calendar.
+- खेत की तैयारी (soil, ploughing, palewa) and कटाई-गहाई (maturity signs, cutting, drying, threshing, storage) are written in plain Hindi from the field preparation and harvesting sections of the state recommendations. So far only the Bikaner, Jodhpur and Sri Ganganagar documents are read; the Sikar, Jaipur and Udaipur documents are pending. Where a district has no text of its own, another district's text is shown with a warning naming the districts it comes from. Soil insecticide doses are not repeated in the tillage tab.
+- The "सुनें" button reads a card aloud in Hindi. It picks a male Hindi voice by name when the phone or computer has one; otherwise it uses the device's Hindi voice at a lower pitch. Symbols and short forms are spoken as words (for example "2-3" as "2 से 3").
+
 ## Seed treatment tab
 
 The "बीज उपचार" tab walks the farmer through seed treatment in the order fungicide (F), insecticide (I), then Rhizobium or other culture (R).
