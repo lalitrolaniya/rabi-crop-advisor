@@ -65,6 +65,7 @@ The "बीज उपचार" tab walks the farmer through seed treatment in t
 - Five illustrated steps show the working procedure. Their wording is general practice written for the app, not taken from the state recommendations.
 - The farmer picks one option in each of three dropdowns. The options and doses are read from the seed treatment text of his district's recommendation (or the product label), the same text shown in full under each choice.
 - The seed quantity is pre-filled from his land and the seed rate, and the app works out the amount of each product for that seed. Culture is shown as packets for his land.
+- A moving demo at the top of the tab plays the steps one after another (preparation, F, I, R, drying and sowing) as simple animated drawings, and reads each step aloud. It names the medicine the farmer picked and the amount for his seed; if he has not picked one, the first recommended medicine is shown as an example. Only the steps his district recommends appear, and the demo is hidden where the recommendation has no seed treatment. It speaks in the app's own male voice; if that voice is not yet on the phone, the farmer is asked first, as with the सुनें button, and can choose the phone's voice instead. The wording of the demo is general practice written for the app.
 - Three mixed doses are shown as text only, without a calculated amount: carboxin + thiram (1 g + 1 g) in barley (Sikar), carboxin and thiram in equal parts 3 g in cumin (Udaipur), carbendazim and mancozeb (1:5) 2 g in fenugreek (Jaipur).
 
 ## Yield estimate tab
