@@ -430,7 +430,7 @@ details.pd>.pb{padding:2px 14px 12px}
 .sdst{position:relative;margin-top:6px;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:#eaf3e1}
 .sdst>svg{display:block;width:100%;height:auto}
 .sdst .sc{display:none}
-.sdst[data-s="prep"] .sc[data-k="prep"],.sdst[data-s="F"] .sc[data-k="F"],.sdst[data-s="I"] .sc[data-k="I"],.sdst[data-s="R"] .sc[data-k="R"],.sdst[data-s="dry"] .sc[data-k="dry"]{display:inline}
+.sdst .sc.on{display:inline}
 .sdst [class*="a-"]{transform-box:fill-box}
 .sdst .lb{font-size:calc(12px*var(--fs));font-weight:700;fill:#1d3324;text-anchor:middle}
 .sdst .hp{color:var(--c1,#d6ae5a)}
@@ -460,6 +460,38 @@ details.pd>.pb{padding:2px 14px 12px}
 @keyframes sdFlame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.65)}}
 @keyframes sdSteam{0%{opacity:0;transform:translateY(0)}40%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
 @keyframes sdOut{to{opacity:0;visibility:hidden}}
+.sdst .lb.st{text-anchor:start}.sdst .lb.big{font-size:calc(15px*var(--fs))}
+.hdst .run .a-fall{animation-iteration-count:2}
+.hdst[data-t="pre"] .vpost,.hdst[data-t="post"] .vpre{display:none}
+.hdst[data-d="d"] .nod,.hdst:not([data-d="d"]) .d24,.hdst:not([data-d="d"]) .dclk{display:none}
+.hdst .a-walk{transform:translateX(var(--dx,0px))}
+.hdst .run .a-walk{animation:hdWalk var(--du,8s) var(--d,.6s) linear both}
+.hdst .a-band{transform-origin:0 50%}
+.hdst .run .a-band{animation:hdBand var(--du,8s) var(--d,.6s) linear both}
+.hdst .a-legA,.hdst .a-legB{transform-origin:50% 0}
+.hdst .run .a-legA{animation:hdLeg .5s .6s 16 alternate both}.hdst .run .a-legB{animation:hdLeg2 .5s .6s 16 alternate both}
+.hdst .run .a-bob{animation:hdBob .5s .6s 16 alternate both}
+.hdst .run .a-spray{animation:hdSpray .3s 0s infinite alternate}
+.hdst .a-fill{transform-origin:50% 100%;transform:scaleY(.95);fill:#cfe9bf}
+.hdst .run .a-fill{animation:hdFill 6.4s .2s both}
+.hdst .a-stir{transform-origin:50% 0}
+.hdst .run .a-stir{animation:hdStir .8s var(--d,0s) 4 alternate both}
+@keyframes hdWalk{from{transform:translateX(0)}to{transform:translateX(var(--dx,0px))}}
+@keyframes hdBand{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hdLeg{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+@keyframes hdLeg2{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+@keyframes hdBob{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+@keyframes hdSpray{from{opacity:.5}to{opacity:1}}
+@keyframes hdFill{0%{transform:scaleY(0);fill:#bfe3f7}22%{transform:scaleY(.5);fill:#bfe3f7}78%{transform:scaleY(.5);fill:#bfe3f7}82%{fill:#cfe9bf}100%{transform:scaleY(.95);fill:#cfe9bf}}
+@keyframes hdStir{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.hdst .a-sink{opacity:0}
+.hdst .run .a-sink{animation:hdSink 1.4s var(--d,0s) both}
+@keyframes hdSink{0%{opacity:0;transform:translateY(-22px)}20%{opacity:1}60%{opacity:1;transform:translateY(4px)}100%{opacity:0;transform:translateY(14px)}}
+.hdpick{margin:4px 0 8px}
+details.tclean{box-shadow:none;border:1.5px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:8px 12px;margin-top:10px;background:var(--surface)}
+details.tclean>summary{font-family:var(--body);font-size:calc(15.5px*var(--fs));font-weight:700;color:var(--warn);min-height:30px}
+details.tclean ol{padding-left:20px;margin:8px 0 4px}details.tclean li{margin:5px 0;line-height:1.45}
+.tcn{font-size:calc(13.5px*var(--fs));color:var(--muted);margin:4px 0 2px}
 .sdplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--brand-ink);border:2px solid #fff;border-radius:999px;padding:11px 22px 11px 16px;font:inherit;font-weight:700;font-size:calc(18px*var(--fs));box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
 .sdplay svg{width:26px;height:26px;fill:currentColor}
 .sdplay[hidden]{display:none}
@@ -619,18 +651,19 @@ footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;borde
   <li><b>नाप:</b> दवा सीरिंज, नपने या तराजू से नापकर डालें, अंदाज से नहीं।</li>
   <li><b>एकसार छिड़काव:</b> एक ही जगह दोबारा छिड़काव न हो। दोहरा छिड़काव फसल को नुकसान करता है।</li>
   <li><b>पीछे चलते हुए:</b> बुवाई के बाद वाली दवा छिड़कते समय पीछे की ओर चलें।</li>
-  <li><b>टंकी की धुलाई:</b> छिड़काव के बाद टंकी को साफ पानी से, फिर कपड़े धोने के सोडे के घोल (15 लीटर में 75 ग्राम) से धोएँ।</li>
-  <li><b>अलग टंकी:</b> 2,4-D वाली टंकी सरसों, चना, जीरा या सब्जी में कभी न चलाएँ।</li>
+  <li><b>टंकी की धुलाई:</b> छिड़काव के बाद टंकी को दो बार साफ पानी से, फिर कपड़े धोने के सोडे के घोल (15 लीटर में 75 ग्राम) से और आखिर में फिर साफ पानी से धोएँ।</li>
+  <li><b>2,4-D और ग्लाइफोसेट:</b> इनकी टंकी अलग रखें। वही टंकी सरसों, चना, जीरा या सब्जी पर चलानी हो तो पहले नीचे बताए तरीके से अच्छी तरह साफ करें।</li>
   <li><b>सुरक्षा:</b> दस्ताने, मास्क, चश्मा और पूरी बाँह के कपड़े पहनें।</li>
   <li><b>दवा अकेली काफी नहीं:</b> दवा के 30-45 दिन बाद एक निराई-गुड़ाई जरूर करें।</li>
  </ol>
+ <div data-tc></div>
 </details>
 <details id="gradeBox" hidden>
  <summary>उर्वरकों में पोषक तत्व (ग्रेड)</summary>
  <div class="scroll"><table class="gr"><thead><tr><th>उर्वरक</th><th class="n">N %</th><th class="n">P₂O₅ %</th><th class="n">K₂O %</th><th>अन्य</th></tr></thead><tbody id="gradeRows"></tbody></table></div>
 </details>
 <details open id="pestRules" hidden>
- <summary>कीटनाशी और फफूँदनाशी छिड़काव के 10 जरूरी नियम</summary>
+ <summary>कीटनाशी और फफूँदनाशी छिड़काव के 11 जरूरी नियम</summary>
  <ol>
   <li><b>पहले पहचान:</b> कीट या रोग की पहचान करके ही दवा लें। कीट की संख्या कम हो और मित्र कीट (लेडी बर्ड बीटल आदि) दिखें तो छिड़काव टालें।</li>
   <li><b>सही नोजल:</b> कीटनाशी और फफूँदनाशी के लिए खोखला शंकु (हॉलो कोन) नोजल लगाएँ। खरपतवारनाशी वाला फ्लैट फैन नोजल नहीं।</li>
@@ -642,7 +675,9 @@ footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;borde
   <li><b>बीज उपचार का क्रम:</b> पहले फफूँदनाशी, फिर कीटनाशी, और सबसे बाद में राइजोबियम कल्चर लगाएँ।</li>
   <li><b>सुरक्षा:</b> दस्ताने, मास्क, चश्मा और पूरी बाँह के कपड़े पहनें। हवा की दिशा में चलकर छिड़कें। छिड़काव के समय खाना, पीना, बीड़ी-तंबाकू नहीं।</li>
   <li><b>जहर लगने पर:</b> चक्कर, उल्टी या आँखों में जलन हो तो तुरंत काम रोकें, साबुन से नहाएँ और दवा का डिब्बा साथ लेकर डॉक्टर के पास जाएँ। खाली डिब्बे दोबारा काम में न लें।</li>
+  <li><b>टंकी साफ हो:</b> जिस टंकी में 2,4-D या ग्लाइफोसेट डाली हो, उससे सरसों, चना, जीरा या सब्जी पर छिड़काव से पहले उसे नीचे बताए तरीके से धोएँ। सरसों इन दवाओं की थोड़ी सी मात्रा से भी जल जाती है।</li>
  </ol>
+ <div data-tc></div>
 </details>
 <details open id="fertRules" hidden>
  <summary>खाद देते समय ध्यान रखें</summary>
@@ -654,8 +689,10 @@ footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;borde
   <li><b>गोबर की खाद:</b> अच्छी सड़ी खाद देने पर उर्वरक घटा सकते हैं। 1 टन सड़ी गोबर की खाद लगभग 4 किलो यूरिया, 10 किलो सिंगल सुपर फॉस्फेट और 6 किलो म्यूरेट ऑफ पोटाश के बराबर है।</li>
   <li><b>गंधक:</b> DAP की जगह सिंगल सुपर फॉस्फेट लेने पर गंधक साथ में मिलती है। सरसों और चने में गंधक देने की सिफारिश है।</li>
   <li><b>दलहन:</b> चना, मसूर, रिजका और बरसीम के बीज को राइजोबियम कल्चर से उपचारित करें।</li>
+  <li><b>छिड़काव की टंकी:</b> घोल छिड़कना हो और टंकी में पहले 2,4-D या ग्लाइफोसेट डाली हो, तो उसे नीचे बताए तरीके से धोकर ही काम में लें।</li>
   <li><b>बोरी का वजन:</b> यूरिया की बोरी 45 किलो की और DAP, SSP, MOP, NPK की बोरी 50 किलो की मानी गई है।</li>
  </ol>
+ <div data-tc></div>
 </details>
 <details open id="defRules" hidden>
  <summary>सूक्ष्म तत्वों के छिड़काव में ध्यान रखें</summary>
@@ -665,7 +702,9 @@ footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;borde
   <li><b>समय:</b> छिड़काव साफ मौसम में करें। मैंगनीज का छिड़काव धूप वाले दिन करें।</li>
   <li><b>पहचान पक्की करें:</b> पीलापन रोग, खारे पानी, जलभराव या पाले से भी होता है। शक हो तो मिट्टी की जाँच कराएँ।</li>
   <li><b>मिलावट नहीं:</b> सूक्ष्म तत्व के घोल में खरपतवारनाशी या कीटनाशी बिना सलाह के न मिलाएँ।</li>
+  <li><b>टंकी साफ हो:</b> जिस टंकी में 2,4-D या ग्लाइफोसेट डाली हो, उसे नीचे बताए तरीके से धोकर ही काम में लें।</li>
  </ol>
+ <div data-tc></div>
 </details>
 <details id="restrictBox">
  <summary>प्रतिबंधित और सीमित दवाएँ</summary>
@@ -815,9 +854,12 @@ function calc(){
  if(landShut) closedRow("landClosed","3","जमीन: ",num(area)+" "+u.name,num(m2)+" वर्ग मी. = "+num2(ha)+" हेक्टेयर","बदलें","landChange",()=>{ landOpen=true; calc(); const f=document.querySelector('#unitGrid .unit[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); });
  if(tankShut) closedRow("tankClosed","4","टंकी: ",S.tank+" लीटर","कुल पानी "+num(water)+" लीटर · "+tkTxt,"बदलें","tankChange",()=>{ tankOpen=true; calc(); const f=document.querySelector('#tankChips .chip[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); });
  if(!wxOpen) closedRow("wxClosed","5","आज छिड़काव के लिए मौसम","","","देखें","wxOpenBtn",()=>{ wxOpen=true; calc(); wxAuto(); $("wxGeo").focus({preventScroll:true}); });
- const R=$("result"); R.textContent="";
- R.appendChild(el("h2",null,c.name+": दवा और मात्रा"));
- R.appendChild(el("p","intro",c.intro));
+ const R=$("result"), hd=(typeof hdCard==="function") ? hdCard(c) : null;   // छिड़काव का डेमो हर बार नया नहीं बनता, ताकि चलता डेमो न रुके
+ [...R.childNodes].forEach(n=>{ if(n!==hd) R.removeChild(n); });
+ const hdKeep = hd && hd.parentNode===R ? hd : null;
+ R.insertBefore(el("h2",null,c.name+": दवा और मात्रा"), hdKeep);
+ R.insertBefore(el("p","intro",c.intro), hdKeep);
+ if(hd && !hdKeep) R.appendChild(hd);
  if(c.rows.length){ R.appendChild(weedFilter(c)); R.appendChild(legendEl()); }
  const lines=[c.name+" | "+num(area)+" "+u.name+" | पानी "+num(water)+" लीटर ("+num(tanks)+" टंकी, "+S.tank+" लीटर)"];
  if(!c.rows.length){ R.appendChild(el("div","none","इस फसल में दवा की सिफारिश नहीं है। समय पर निराई-गुड़ाई ही करें।")); }
@@ -853,6 +895,8 @@ function calc(){
   if(perTank<2 && S.tank<100 && tanks>=1){
    card.appendChild(el("div","tip","मात्रा बहुत कम है। कुल "+amt(total,r.u)+" दवा को 1 लीटर पानी में घोलें और हर टंकी में इस घोल का "+num(1000/tanks)+" मिली डालें।"));
   }
+  const tk = /^2,4-D/.test(r.name) ? (/एस्टर/.test(r.name)?"e":"d") : /ग्लाइफोसेट/.test(r.name) ? "g" : "";
+  if(tk) card.appendChild(tankClean(tk,"इस दवा के बाद टंकी कैसे साफ करें"));
   card.appendChild(costBox(r.name, r.u, total, area, u.name, r.en));
   const acts=el("div","acts");
   acts.appendChild(slipBtn("h:"+S.crop+":"+ri));
@@ -878,7 +922,7 @@ $("areaPlus").onclick=()=>{const st=stepNow(); S.area=Math.round((S.area+st)*100
 $("waterSel").addEventListener("change",e=>{S.water=parseInt(e.target.value,10); calc();});
 $("landOk").onclick=()=>stepDone("land"); $("tankOk").onclick=()=>stepDone("tank");
 $("areaInput").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); stepDone("land"); } });
-SOURCES.concat(["प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022; Paraquat Dichloride: S.O. 5234(E), 22.09.2026","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
+SOURCES.concat(["टंकी की सफाई: Punjab Agricultural University, Package of Practices for Crops of Punjab, Rabi (छिड़काव के बाद पंप को पानी से और फिर 0.5% कपड़े धोने के सोडे के घोल से धोना; हो सके तो खरपतवारनाशी का पंप अलग रखना); NSW DPI, Cleaning spray equipment (2,4-D एस्टर: 100 लीटर पानी में 500 ग्राम सोडा, 4 लीटर मिट्टी का तेल और 125 ग्राम डिटर्जेंट, कम से कम 2 घंटे या रात भर); Cornell NRCCA, Cleaning sprayers (2,4-D लवण या अमाइन: सोडे का घोल कम से कम 2 घंटे); PNW Weed Management Handbook, Cleaning spray tanks (तीन बार धुलाई, नोजल और छलनी अलग से, धुली टंकी से सादा पानी छिड़ककर जाँच); UF/IFAS PI291 (बचा घोल रात भर टंकी में न छोड़ें)","प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022; Paraquat Dichloride: S.O. 5234(E), 22.09.2026","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
 
 /* ---------- Fertilizer advisor ---------- */
 const SRC_RAJ = "स्रोत: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27";
@@ -1130,7 +1174,7 @@ function defRender(){
 
 function renderExtra(){ if(S.tab==="fert") fertRender(); if(S.tab==="pest") pestRender(); if(S.tab==="sow") sowRender(); if(S.tab==="yp") ypRender(); if(S.tab==="st") stRender(); if(S.tab==="irr") irrRender(); if(S.tab==="till"&&typeof thRender==="function") thRender("t"); if(S.tab==="harv"&&typeof thRender==="function") thRender("h"); if(S.tab==="var") varRender(); todayRender(); galRender(); usagePing(); }
 function setTab(t){
- if(t!=="st" && typeof ST_HALT==="function") ST_HALT();
+ if(typeof demoHalt==="function") demoHalt(t==="st"?"sd":t==="herb"?"hd":"");
  S.tab=t;
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===t)));
  $("stepCrop").hidden = noCrop(t); $("stepLand").hidden = noCrop(t); $("stepTank").hidden = !(t==="herb"||t==="pest"); $("pestResult").hidden = t!=="pest";
@@ -1959,9 +2003,36 @@ function stParse(txt){
  return out;
 }
 function stCulture(txt){
- if(/तीन-तीन पैकेट/.test(txt)) return {pk:3, each:true}; if(/तीन पैकेट/.test(txt)) return {pk:3}; if(/एक पैकेट/.test(txt)) return {pk:1};
+ const N={"एक":1,"दो":2,"तीन":3,"चार":4,"पाँच":5}; let m=/(एक|दो|तीन|चार|पाँच)-(?:एक|दो|तीन|चार|पाँच) पैकेट/.exec(txt); if(m) return {pk:N[m[1]], each:true};
+ m=/(एक|दो|तीन|चार|पाँच|\d+) पैकेट/.exec(txt); if(m) return {pk:N[m[1]]||+m[1]};
  if(/600 ग्राम कल्चर/.test(txt)) return {g:600}; if(/प्रत्येक 100 ग्राम/.test(txt)) return {g:100, each:true}; return null;
 }
+// कल्चर का घोल: गुड़ और पानी, एक हेक्टेयर के बीज के लिए। जिले के पाठ में लिखा हो तो वही (og/ow = अपने पाठ से)।
+// नहीं तो दूसरे जिलों की राज्य सिफारिश में छपी मात्रा: चना 300 ग्राम गुड़ और 2.5 लीटर पानी (बीकानेर खंड का पाठ; उदयपुर खंड की तालिका भी यही);
+// मसूर और मटर 300 ग्राम गुड़ (उदयपुर खंड); रिजका और बरसीम 250-300 ग्राम गुड़ (सीकर और जयपुर खंड);
+// बाकी के लिए और जहाँ पानी नहीं लिखा: 200-300 ग्राम गुड़, 1 से 2 लीटर पानी, 3 पैकेट (600 ग्राम) कल्चर (उदयपुर खंड, "प्रयोग कैसे करें")।
+const ST_GUR={"चना":{g:[300,300],w:[2.5,2.5]},"मसूर":{g:[300,300]},"मटर (दाना)":{g:[300,300]},"रिजका":{g:[250,300]},"बरसीम":{g:[250,300]}}, ST_GUR0={g:[200,300],w:[1,2]};
+function stGur(crop, txt){
+ const t=String(txt||""), r={og:false, ow:false};
+ const m=/(\d+)(?:\s*(?:से|-)\s*(\d+))?\s*ग्राम गु(?:ड़|ड़)/.exec(t); if(m){ r.g=[+m[1],+(m[2]||m[1])]; r.og=true; }
+ const mw=/(ढाई|डेढ़|डेढ़|\d+(?:\.\d+)?)\s*लीटर पानी/.exec(t); if(mw){ const v=/^ढाई/.test(mw[1])?2.5:/^डेढ/.test(mw[1])?1.5:+mw[1]; r.w=[v,v]; r.ow=true; }
+ const T=ST_GUR[crop.name]||{}; if(!r.g) r.g=T.g||ST_GUR0.g; if(!r.w) r.w=T.w||ST_GUR0.w;
+ return r;
+}
+// कीटनाशी से गीला उपचार: पानी। पाठ में "X लीटर पानी ... 100 किलो बीज" हो तो वही; नहीं तो 100 किलो बीज पर 5 लीटर (बीकानेर, जोधपुर और श्रीगंगानगर खंड का पाठ)।
+function stWat(txt){ const t=String(txt||""), m=/(\d+(?:\.\d+)?)\s*लीटर पानी/.exec(t); if(m && /100 किलो बीज/.test(t)) return {l:+m[1], per:100, own:true}; return {l:5, per:100, own:false, need:/जरूरत भर पानी/.test(t)}; }
+const stG=v=>{ if(v>=1000) return [String(Math.round(v/100)/10),"किलो"]; const s=v<100?5:10; return [String(Math.max(s,Math.round(v/s)*s)),"ग्राम"]; };
+const stL=v=>{ if(v<1) return [String(Math.max(50,Math.round(v*1000/50)*50)),"मिली"]; return [String(Math.round(v*10)/10),"लीटर"]; };
+function stRg(f,a,b){ const x=f(a), y=f(b); if(x[0]===y[0] && x[1]===y[1]) return x.join(" "); return x[1]===y[1] ? x[0]+" से "+y.join(" ") : x.join(" ")+" से "+y.join(" "); }
+const stGe=v=>v>=1000?[String(v/1000),"किलो"]:[String(v),"ग्राम"], stLe=v=>v<1?[String(Math.round(v*1000)),"मिली"]:[String(v),"लीटर"];   // छपी मात्रा, बिना गोल किए
+function stGurPh(gw){ return stRg(stGe,gw.g[0],gw.g[1])+" गुड़ और "+stRg(stLe,gw.w[0],gw.w[1])+" पानी"; }
+function stGurSrc(gw){
+ const ph="एक हेक्टेयर के बीज के लिए "+stGurPh(gw);
+ if(gw.og && gw.ow) return "गुड़ और पानी की मात्रा आपके जिले की सिफारिश से है ("+ph+")।";
+ if(gw.og) return "गुड़ की मात्रा आपके जिले की सिफारिश से है। पानी की मात्रा उसमें नहीं लिखी, इसलिए दूसरे जिलों की राज्य सिफारिश से ली है ("+ph+")।";
+ return "आपके जिले की सिफारिश में गुड़ और पानी की मात्रा नहीं लिखी। यह मात्रा दूसरे जिलों की राज्य सिफारिश से है ("+ph+")।";
+}
+function stWatSrc(wv){ if(wv.own) return ""; return (wv.need?"आपके जिले की सिफारिश में “जरूरत भर पानी” लिखा है। ":"")+"पानी का हिसाब दूसरे जिलों की राज्य सिफारिश से है: 100 किलो बीज पर 5 लीटर पानी।"; }
 function stItems(crop){
  const sw=SOW[crop.name]||{}, out=[], P=PEST[crop.name];
  (P?P.list:[]).forEach(pr=>pr.rows.forEach(r=>{ if(r.txt && /^बीज उपचार/.test(r.txt)) out.push({k:/दीमक|कीट|लट|मक्खी|वर्म|मोयला|तेला|बग|तितली|चेपा/.test(pr.name)?"I":"F", pest:pr.name, txt:r.txt.replace(/^बीज उपचार[^:]*:\s*/,""), tag:r.tag||P.tag}); }));
@@ -1971,8 +2042,8 @@ function stItems(crop){
 const ST_FIG=[
  ["तैयारी","छाया में तिरपाल या पॉलीथीन पर बीज फैलाएँ। दस्ताने पहनें और मुँह पर कपड़ा बाँधें।",'<path d="M4 34h40l-5 6H9z"/><path d="M12 34c2-8 7-12 12-12s10 4 12 12"/><path d="M19 29h.1M24 26h.1M29 29h.1M24 31h.1"/><path d="M8 8h32M8 8l3 6M40 8l-3 6"/>'],
  ["F: फफूँदनाशी","सबसे पहले फफूँदनाशी। पाउडर बीज पर बुरकें और तब तक मिलाएँ जब तक हर दाने पर परत चढ़ जाए। घड़े या ड्रम में डालकर घुमाने से अच्छा मिलता है।",'<rect x="27" y="5" width="13" height="16" rx="2" transform="rotate(25 33 13)"/><path d="M24 22l-2 4M20 21l-3 4M27 25l-1 4"/><path d="M8 40c2-8 7-11 14-11s12 3 14 11z"/><path d="M17 36h.1M22 33h.1M27 36h.1"/>'],
- ["I: कीटनाशी","फिर कीटनाशी। दवा को लिखे अनुसार पानी में घोलकर बीज पर छिड़कें, पलटते रहें और छाया में सुखाएँ।",'<path d="M8 12h14v14H8z"/><path d="M22 16h8l6-4"/><path d="M12 12V8h6v4"/><path d="M36 18l-2 4M40 17l-1 5M32 21l-2 4"/><path d="M14 42c2-7 6-9 12-9s10 2 12 9z"/>'],
- ["R: कल्चर","सबसे बाद में राइजोबियम या दूसरा कल्चर। गुड़ का घोल उबालकर ठंडा करें, उसमें कल्चर मिलाएँ और बीज पर चढ़ाएँ। गरम घोल में कल्चर न डालें।",'<path d="M12 18h24l-3 22H15z"/><path d="M10 18h28"/><path d="M18 26c3 2 9 2 12 0"/><rect x="28" y="4" width="10" height="9" rx="1.5"/><path d="M30 13l-3 5"/>'],
+ ["I: कीटनाशी","फिर कीटनाशी। दवा को पानी में घोलकर (100 किलो बीज पर लगभग 5 लीटर पानी) बीज पर छिड़कें, पलटते रहें और छाया में सुखाएँ।",'<path d="M8 12h14v14H8z"/><path d="M22 16h8l6-4"/><path d="M12 12V8h6v4"/><path d="M36 18l-2 4M40 17l-1 5M32 21l-2 4"/><path d="M14 42c2-7 6-9 12-9s10 2 12 9z"/>'],
+ ["R: कल्चर","सबसे बाद में राइजोबियम या दूसरा कल्चर। पानी गरम करके उसमें गुड़ घोलें। घोल पूरी तरह ठंडा होने पर कल्चर मिलाएँ और बीज पर चढ़ाएँ। गरम घोल में कल्चर न डालें।",'<path d="M12 18h24l-3 22H15z"/><path d="M10 18h28"/><path d="M18 26c3 2 9 2 12 0"/><rect x="28" y="4" width="10" height="9" rx="1.5"/><path d="M30 13l-3 5"/>'],
  ["सुखाना और बुवाई","बीज को धूप में नहीं, छाया में सुखाएँ और उसी दिन बो दें। कल्चर लगा बीज धूप में रखने से कल्चर मर जाता है।",'<path d="M6 20 24 8l18 12"/><path d="M10 20v18M38 20v18"/><path d="M14 38c2-6 5-8 10-8s8 2 10 8z"/><circle cx="41" cy="7" r="3"/><path d="M36 2l10 10"/>']
 ];
 function stRender(){
@@ -1984,9 +2055,10 @@ function stRender(){
  R.appendChild(el("p","intro","बीज उपचार हमेशा इसी क्रम में करें: पहले फफूँदनाशी (F), फिर कीटनाशी (I), और सबसे बाद में राइजोबियम या दूसरा कल्चर (R)।"));
  const dc=el("div","card sdcard"); dc.id="sdCard"; R.appendChild(dc);
  const fc=el("div","card"); fc.id="stFig"; fc.appendChild(el("h3",null,"काम करने का तरीका"));
- const fl=el("ol","stfig"); ST_FIG.forEach(f=>{ const li=el("li"); const ic=el("span","stic"); ic.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+f[2]+'</svg>'; li.appendChild(ic); const d=el("div"); d.appendChild(el("b",null,f[0])); d.appendChild(el("span",null,f[1])); li.appendChild(d); fl.appendChild(li); });
+ const items=stItems(crop), rIt=items.find(x=>x.k==="R"), gw0=stGur(crop, rIt?rIt.txt:"");
+ const fl=el("ol","stfig"); ST_FIG.forEach(f=>{ const li=el("li"); const ic=el("span","stic"); ic.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+f[2]+'</svg>'; li.appendChild(ic); const d=el("div"); d.appendChild(el("b",null,f[0])); d.appendChild(el("span",null,f[1]+(/^R/.test(f[0]) ? " एक हेक्टेयर के बीज के लिए "+stGurPh(gw0)+"।" : ""))); li.appendChild(d); fl.appendChild(li); });
  fc.appendChild(fl); fc.appendChild(el("div","wxv warn")).appendChild(el("b",null,"उपचारित बीज खाने या पशुओं को खिलाने के काम न लें। दवा की खाली थैली और डिब्बे बच्चों से दूर रखें और गड्ढे में दबा दें।")); R.appendChild(fc);
- const items=stItems(crop), c=el("div","card"); c.id="stBox"; c.appendChild(el("h3",null,"अपना उपचार चुनें")); R.appendChild(c);
+ const c=el("div","card"); c.id="stBox"; c.appendChild(el("h3",null,"अपना उपचार चुनें")); R.appendChild(c);
  if(!items.length){ dc.remove(); c.appendChild(el("div","tip plain","आपके जिले की सिफारिश में "+crop.name+" के लिए बीज उपचार नहीं लिखा है।")); return; }
  // बीज की मात्रा
  const s0=(sw.seed&&sw.seed[0])||null, def=s0&&ha>0 ? Math.round((s0[1]+s0[2])/2*ha*10)/10 : "";
@@ -2000,19 +2072,28 @@ function stRender(){
  const optLab=o=>o.parts.map(p=>p.n+" "+rng(p.lo,p.hi)+" "+p.u).join(" + ")+" प्रति "+(o.parts[0].per===1?"":o.parts[0].per+" ")+"किलो बीज";
  const draw=()=>{ const kgv=parseFloat(String(kgIn.value).replace(",",".")); sv.kg=kgIn.value.trim(); const L=["रबी फसल सलाहकार: "+crop.name+" का बीज उपचार"+(S.dist?" ("+S.dist+")":""), isFinite(kgv)&&kgv>0 ? "बीज: "+q(kgv)+" किलो" : ""].filter(Boolean); let any=false;
   STEPS.forEach(st=>{ const k=st[0], o=OUT[k]; if(!o) return; o.textContent=""; const i=SEL[k].value; sv[k]=i===""?"":SEL[k].selectedOptions[0].textContent; if(i==="") return; const op=OPT[k][+i]; any=true;
-   if(op.parts){ if(isFinite(kgv) && kgv>0){ const b=el("div","stq"); op.parts.forEach(p=>{ const d=el("div"); d.appendChild(el("span",null,p.n)); d.appendChild(el("b","num",rng(p.lo*kgv/p.per,p.hi*kgv/p.per)+" "+p.u)); b.appendChild(d); }); o.appendChild(b);
-      const p=op.parts[0]; o.appendChild(el("div","ypav","हिसाब: "+rng(p.lo,p.hi)+" "+p.u+" प्रति "+(p.per===1?"":p.per+" ")+"किलो बीज, तो "+q(kgv)+" किलो बीज के लिए "+rng(p.lo*kgv/p.per,p.hi*kgv/p.per)+" "+p.u+"।"));
-      L.push(st[2]+": "+op.parts.map(p=>p.n+" "+rng(p.lo*kgv/p.per,p.hi*kgv/p.per)+" "+p.u).join(" + ")); }
-     else { o.appendChild(el("div","tip plain","ऊपर बीज की मात्रा (किलो) भरें, दवा की मात्रा यहाँ दिखेगी।")); L.push(st[2]+": "+optLab(op)); } }
-   else if(op.cu){ const cu=op.cu; if(ha>0){ const v=(cu.pk||cu.g)*ha, b=el("div","stq"), d=el("div"); d.appendChild(el("span",null,(cu.each?"हर कल्चर, ":"")+"आपकी "+num(ar)+" "+u.name+" जमीन के बीज के लिए")); d.appendChild(el("b","num", cu.pk ? (v<=1 ? "1 पैकेट" : "लगभग "+Math.ceil(v)+" पैकेट") : q(v)+" ग्राम")); b.appendChild(d); o.appendChild(b);
-      o.appendChild(el("div","ypav","हिसाब: एक हेक्टेयर के बीज के लिए "+(cu.pk?cu.pk+" पैकेट":cu.g+" ग्राम")+(cu.each?" (हर कल्चर के)":"")+" लिखे हैं; आपकी जमीन "+q(ha)+" हेक्टेयर है।")); }
-     L.push(st[2]+": "+(cu.pk?cu.pk+" पैकेट":cu.g+" ग्राम")+" प्रति हेक्टेयर बीज"+(cu.each?" (हर कल्चर)":"")); }
+   if(op.parts){ const wv=k==="I"?stWat(op.it.txt):null; if(isFinite(kgv) && kgv>0){ const b=el("div","stq"); op.parts.forEach(p=>{ const d=el("div"); d.appendChild(el("span",null,p.n)); d.appendChild(el("b","num",rng(p.lo*kgv/p.per,p.hi*kgv/p.per)+" "+p.u)); b.appendChild(d); });
+      const wt=wv?"लगभग "+stL(wv.l*kgv/wv.per).join(" "):""; if(wv){ const d=el("div"); d.appendChild(el("span",null,"पानी (दवा घोलने के लिए)")); d.appendChild(el("b","num",wt)); b.appendChild(d); } o.appendChild(b);
+      const p=op.parts[0]; o.appendChild(el("div","ypav","हिसाब: "+rng(p.lo,p.hi)+" "+p.u+" प्रति "+(p.per===1?"":p.per+" ")+"किलो बीज, तो "+q(kgv)+" किलो बीज के लिए "+rng(p.lo*kgv/p.per,p.hi*kgv/p.per)+" "+p.u+"।"+(wv?" पानी 100 किलो बीज पर "+wv.l+" लीटर, तो "+q(kgv)+" किलो बीज के लिए "+wt+"।":"")));
+      if(wv && !wv.own) o.appendChild(el("div","ypav",stWatSrc(wv)));
+      L.push(st[2]+": "+op.parts.map(p=>p.n+" "+rng(p.lo*kgv/p.per,p.hi*kgv/p.per)+" "+p.u).join(" + ")+(wv?", पानी "+wt:"")); }
+     else { o.appendChild(el("div","tip plain","ऊपर बीज की मात्रा (किलो) भरें, दवा और पानी की मात्रा यहाँ दिखेगी।")); L.push(st[2]+": "+optLab(op)+(wv?", पानी 100 किलो बीज पर "+wv.l+" लीटर":"")); } }
+   else if(k==="R"){ const cu=op.cu||{pk:3}, gw=stGur(crop, op.it.txt), pkT=v=>cu.pk ? (v<=1 ? "1 पैकेट" : "लगभग "+Math.ceil(v)+" पैकेट") : q(v)+" ग्राम", perHa=(cu.pk?cu.pk+" पैकेट":cu.g+" ग्राम");
+     const b=el("div","stq"), row=(a,v)=>{ const d=el("div"); d.appendChild(el("span",null,a)); d.appendChild(el("b","num",v)); b.appendChild(d); };
+     if(ha>0){ row((cu.each?"हर कल्चर, ":"कल्चर, ")+"आपकी "+num(ar)+" "+u.name+" जमीन के बीज के लिए", pkT((cu.pk||cu.g)*ha)); row("गुड़", stRg(stG,gw.g[0]*ha,gw.g[1]*ha)); row("पानी (गुड़ घोलने के लिए)", stRg(stL,gw.w[0]*ha,gw.w[1]*ha)); o.appendChild(b);
+      o.appendChild(el("div","ypav","हिसाब: एक हेक्टेयर के बीज के लिए "+perHa+" कल्चर"+(cu.each?" (हर कल्चर के)":"")+", "+stGurPh(gw)+"; आपकी जमीन "+q(ha)+" हेक्टेयर है।"));
+      L.push(st[2]+": "+pkT((cu.pk||cu.g)*ha)+(cu.each?" (हर कल्चर)":"")+", गुड़ "+stRg(stG,gw.g[0]*ha,gw.g[1]*ha)+", पानी "+stRg(stL,gw.w[0]*ha,gw.w[1]*ha)); }
+     else { row("कल्चर, एक हेक्टेयर के बीज के लिए", perHa); row("गुड़", stRg(stGe,gw.g[0],gw.g[1])); row("पानी (गुड़ घोलने के लिए)", stRg(stLe,gw.w[0],gw.w[1])); o.appendChild(b);
+      o.appendChild(el("div","tip plain","ऊपर अपनी जमीन भरें, तो आपकी जमीन के बीज के लिए मात्रा यहाँ दिखेगी।"));
+      L.push(st[2]+": "+perHa+" प्रति हेक्टेयर बीज"+(cu.each?" (हर कल्चर)":"")+", "+stGurPh(gw)); }
+     o.appendChild(el("div","ypav","तरीका: पानी गरम करके उसमें गुड़ घोलें। घोल पूरी तरह ठंडा होने पर कल्चर मिलाएँ और बीज पर हल्के हाथ से चढ़ाएँ, ताकि हर दाने पर परत आ जाए। बीज छाया में सुखाकर उसी दिन बोएँ।"));
+     o.appendChild(el("div","ypav",(op.cu?"":"कल्चर की मात्रा आपके जिले की सिफारिश में नहीं लिखी; 3 पैकेट (600 ग्राम) प्रति हेक्टेयर बीज दूसरे जिलों की राज्य सिफारिश से है। ")+stGurSrc(gw))); }
    else L.push(st[2]+": "+op.it.txt);
    const t=el("div","stt"); if(op.it.pest) t.appendChild(el("small",null,op.it.pest+" से बचाव")); t.appendChild(document.createTextNode(op.it.txt+" ")); if(op.it.tag) t.appendChild(tagEl(op.it.tag)); o.appendChild(t); });
   save(); const sh=$("stShare"); if(sh) sh.remove(); if(any){ L.push("क्रम: पहले फफूँदनाशी, फिर कीटनाशी, सबसे बाद में कल्चर।"); const w=shareRow(L); w.id="stShare"; res.appendChild(w); } };
  STEPS.forEach(st=>{ const k=st[0], its=items.filter(x=>x.k===k), box=el("div","ststep"); box.id="stStep"+k; box.appendChild(el("b","ypwh",st[1]));
   if(!its.length){ box.appendChild(el("div","tip plain","आपके जिले की सिफारिश में "+crop.name+" के लिए "+st[2]+" से बीज उपचार नहीं लिखा है। यह कदम छोड़ दें।")); c.appendChild(box); return; }
-  OPT[k]=[]; its.forEach(it=>{ if(k==="R"){ OPT[k].push({it:it, cu:stCulture(it.txt), lab:(()=>{ const n=["राइजोबियम","रिजका","बरसीम","एजोटोबैक्टर","PSB"].filter(x=>it.txt.indexOf(x)>=0); return (n.length?n.join(" और "):"जीवाणु")+" कल्चर"; })()}); return; }
+  OPT[k]=[]; its.forEach(it=>{ if(k==="R"){ OPT[k].push({it:it, cu:stCulture(it.txt), lab:(()=>{ let n=["राइजोबियम","एजोटोबैक्टर","PSB"].filter(x=>it.txt.indexOf(x)>=0); if(!n.length) n=["रिजका","बरसीम"].filter(x=>it.txt.indexOf(x)>=0); return (n.length?n.join(" और "):"जीवाणु")+" कल्चर"; })()}); return; }
    const ps=stParse(it.txt); if(ps.length) ps.forEach(o=>OPT[k].push({it:it, parts:o.parts, lab:(it.pest?it.pest+": ":"")+optLab(o)})); else OPT[k].push({it:it, lab:(it.pest?it.pest+": ":"")+it.txt.slice(0,50)}); });
   const d=el("div","fld"), l=el("label",null,st[2]+" चुनें"); l.htmlFor="st_"+k; d.appendChild(l); const se=el("select"); se.id="st_"+k;
   const o0=el("option",null,"चुनें (या यह कदम छोड़ें)"); o0.value=""; se.appendChild(o0);
@@ -2025,8 +2106,12 @@ function stRender(){
  const demoInfo=()=>{ const kgv=parseFloat(String(kgIn.value).replace(",",".")), okKg=isFinite(kgv)&&kgv>0, D={kg:okKg?q(kgv):"", steps:{}};
   ["F","I","R"].forEach(k=>{ if(!OPT[k]||!OPT[k].length) return; const v=SEL[k]?SEL[k].value:"", ex=v==="", op=OPT[k][ex?0:+v]; let name=op.lab, amt="";
    if(op.parts){ name=op.parts.map(p=>p.n).join(" और "); amt= okKg ? op.parts.map(p=>rng(p.lo*kgv/p.per,p.hi*kgv/p.per)+" "+p.u).join(" और ") : op.parts.map(p=>rng(p.lo,p.hi)+" "+p.u).join(" और ")+" प्रति "+(op.parts[0].per===1?"":op.parts[0].per+" ")+"किलो बीज"; }
-   else if(op.cu){ const cu=op.cu; amt= ha>0 ? (cu.pk ? ((cu.pk*ha)<=1?"1 पैकेट":"लगभग "+Math.ceil(cu.pk*ha)+" पैकेट") : q(cu.g*ha)+" ग्राम") : (cu.pk?cu.pk+" पैकेट":cu.g+" ग्राम")+" प्रति हेक्टेयर बीज"; }
-   D.steps[k]={name:name, amt:amt, ex:ex}; });
+   else if(k==="R"){ const cu=op.cu||{pk:3}; amt= ha>0 ? (cu.pk ? ((cu.pk*ha)<=1?"1 पैकेट":"लगभग "+Math.ceil(cu.pk*ha)+" पैकेट") : q(cu.g*ha)+" ग्राम") : (cu.pk?cu.pk+" पैकेट":cu.g+" ग्राम")+" प्रति हेक्टेयर बीज"; }
+   const s1={name:name, amt:amt, ex:ex};
+   // कीटनाशी: दवा घोलने का पानी; कल्चर: गुड़ और पानी (किसान की जमीन के बीज के लिए, जमीन न भरी हो तो एक हेक्टेयर के लिए)
+   if(k==="I" && op.parts){ const wv=stWat(op.it.txt); s1.wat= okKg ? "लगभग "+stL(wv.l*kgv/wv.per).join(" ") : ""; s1.watHa=wv.l+" लीटर"; s1.own=wv.own; }
+   if(k==="R"){ const gw=stGur(crop, op.it.txt), f=ha>0?ha:1, G=ha>0?stG:stGe, W=ha>0?stL:stLe; s1.gur=stRg(G,gw.g[0]*f,gw.g[1]*f); s1.wat=stRg(W,gw.w[0]*f,gw.w[1]*f); s1.perHa=!(ha>0); s1.own=gw.og&&gw.ow; }
+   D.steps[k]=s1; });
   return D; };
  if(typeof stDemo==="function") stDemo(dc,demoInfo);
  if(sw.src) R.appendChild(el("p","srcline",sw.src));
@@ -2066,7 +2151,6 @@ function irrRender(){
  हर दृश्य में किसान की चुनी दवा और उसके बीज की मात्रा लिखी और बोली जाती है (न चुनी हो तो पहली दवा उदाहरण के रूप में)।
  आवाज: ऐप की अपनी पुरुष आवाज। फोन में न हो तो सुनें बटन की तरह पहले पूछा जाता है (डाउनलोड / फोन की आवाज / बंद)।
 */
-let ST_HALT=null;
 const SD_COL={base:"#d6ae5a",F:"#e58fb0",I:"#b06a92",R:"#6d4c3d"};
 function sdHeap(){ let s=""; [[9,0],[8,1],[7,2],[5,3],[3,4]].forEach(a=>{ const n=a[0], r=a[1];
  for(let i=0;i<n;i++){ const x=(60+(i-(n-1)/2)*11.5+(r%2?2.5:0)).toFixed(1), y=(33-r*6.2).toFixed(1), g=((i*37+r*23)%60)-30;
@@ -2094,14 +2178,14 @@ function sdSvg(){
  +'<g class="sc" data-k="I">'+tarp+heap("a-col",1.4,2.4)
  +'<g class="a-tilt" style="--d:.4s"><g transform="translate(174 56)"><path d="M0 0 H22 V22 a6 6 0 0 1 -6 6 H6 a6 6 0 0 1 -6 -6Z" fill="#2e86c1"/><path d="M22 6 h4 a5 5 0 0 1 0 10 h-4" fill="none" stroke="#2e86c1" stroke-width="3"/><text x="11" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">I</text></g></g>'
  +sdFall(168,92,9,1.1,"#5dade2",0,"drop")
- +'<g class="a-in" style="--d:3.8s"><g class="a-mix" style="--d:4s"><rect x="156" y="110" width="7" height="42" rx="3.5" fill="#a0703c" transform="rotate(28 159 131)"/></g>'+lb(160,94,"पलटते रहें")+'</g></g>'
+ +'<g class="a-in" style="--d:3.8s"><g class="a-mix" style="--d:4s"><rect x="156" y="110" width="7" height="42" rx="3.5" fill="#a0703c" transform="rotate(28 159 131)"/></g>'+lb(160,94,"पलटते रहें")+'</g>'+'<text id="sdIWLb" class="lb a-pop" style="--d:1s" x="250" y="44"></text></g>'
  // R
  +'<g class="sc" data-k="R">'+tarp+heap("a-col",5.1,1.6)
  +'<g transform="translate(272 152)"><rect x="-24" y="4" width="12" height="12" rx="3" fill="#8e8e8e"/><rect x="12" y="4" width="12" height="12" rx="3" fill="#8e8e8e"/><rect x="-6" y="8" width="12" height="10" rx="3" fill="#7a7a7a"/>'
  +'<g class="a-out" style="--d:2.4s"><path class="a-flame" d="M-10 8 Q-12 -2 -6 -8 Q-4 0 0 -12 Q4 -2 6 -8 Q12 -2 10 8Z" fill="#f39c12"/><path class="a-flame" d="M-5 8 Q-6 0 -2 -4 Q0 2 2 -6 Q6 0 5 8Z" fill="#f7dc6f"/></g>'
  +'<path d="M-20 -8 Q-22 -34 0 -36 Q22 -34 20 -8 Q14 2 0 2 Q-14 2 -20 -8Z" fill="#5d4037"/><ellipse cx="0" cy="-34" rx="12" ry="3.5" fill="#3e2723"/>'
  +'<g class="a-out" style="--d:2.4s" fill="none" stroke="#b0bec5" stroke-width="2" stroke-linecap="round"><path class="a-steam" style="--d:0s" d="M-5 -40 q-4 -5 0 -10 q4 -5 0 -10"/><path class="a-steam" style="--d:.45s" d="M5 -40 q-4 -5 0 -10 q4 -5 0 -10"/></g></g>'
- +lb(272,184,"गुड़ का घोल")
+ +'<text id="sdGurLb" class="lb" x="200" y="184">गुड़ का घोल</text>'
  +'<g class="a-pop" style="--d:2.7s"><rect x="196" y="84" width="60" height="19" rx="9.5" fill="#d6eaf8" stroke="#5dade2"/>'+lb(226,98,"ठंडा करें")+'</g>'
  +'<g class="a-in" style="--d:3.2s"><g class="a-tilt" style="--d:3.4s"><g transform="translate(286 66)"><rect width="22" height="28" rx="3" fill="#27ae60"/><rect x="3" y="9" width="16" height="11" fill="#fff"/><text x="11" y="18.5" text-anchor="middle" font-size="10" font-weight="700" fill="#27ae60">R</text></g></g></g>'
  +sdFall(274,92,6,3.8,"#1b1b1b",1.4)
@@ -2122,28 +2206,27 @@ async function sdVoice(){
  try{ if(typeof pvOk==="function" && pvOk() && SPV!=="phone"){ if(PV) return "pv"; if(await pvHave()){ await pvLoadOnce(); if(PV) return "pv"; } else return "ask"; } }catch(e){}
  return sdDev() ? "dev" : "";
 }
-function stDemo(card,info){
- const D0=info(), ORD=["F","I","R"], NUM=["पहला","दूसरा","तीसरा"];
- const list=["prep"].concat(ORD.filter(k=>D0.steps[k]),["dry"]);
- const NAME={prep:"तैयारी",F:"फफूँदनाशी (F)",I:"कीटनाशी (I)",R:"कल्चर (R)",dry:"सुखाना और बुवाई"};
- card.appendChild(el("h3",null,"डेमो: बीज उपचार कैसे करें"));
- const st=el("div","sdst still"); st.id="sdStage"; st.innerHTML=sdSvg(); st.dataset.s="prep"; card.appendChild(st);
- const ov=el("button","sdplay"); ov.type="button"; ov.id="sdPlay"; ov.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'; const ovt=el("span",null,"डेमो देखें"); ov.appendChild(ovt); st.appendChild(ov);
+/* ---------- डेमो का साझा ढाँचा (बीज उपचार और खरपतवारनाशी छिड़काव दोनों के लिए) ----------
+ cfg: id (तत्वों के id का शुरुआती हिस्सा), title, svg, list (दृश्यों की कुंजी), names (चिप के नाम), cap(k) -> {t, p, rows:[[नाम, मात्रा]], note},
+ onShow(k, stage) (दृश्य दिखाने से पहले रंग या लिखावट बदलना), top (मंच के ऊपर कोई तत्व), hint (नीचे की सलाह), cls (मंच की अतिरिक्त class)।
+ चित्र केवल चलते दृश्य (class "run") पर चलते हैं; "still" में आखिरी रूप दिखता है; "paused" में रुके रहते हैं। */
+const DEMOS={};
+function demoHalt(keep){ for(const k in DEMOS){ if(k!==keep){ try{ DEMOS[k].halt(); }catch(e){} } } }
+function ST_HALT(){ demoHalt(""); }
+function demoBox(card,cfg){
+ const P=cfg.id, list=cfg.list;
+ card.appendChild(el("h3",null,cfg.title));
+ if(cfg.top) card.appendChild(cfg.top);
+ const st=el("div","sdst still"+(cfg.cls?" "+cfg.cls:"")); st.id=P+"Stage"; st.innerHTML=cfg.svg; st.dataset.s=list[0]; card.appendChild(st);
+ const ov=el("button","sdplay"); ov.type="button"; ov.id=P+"Play"; ov.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'; const ovt=el("span",null,"डेमो देखें"); ov.appendChild(ovt); st.appendChild(ov);
  const steps=el("div","sdsteps"); card.appendChild(steps);
- const cap=el("div","sdcap"); cap.id="sdCap"; cap.setAttribute("aria-live","polite"); card.appendChild(cap);
+ const cap=el("div","sdcap"); cap.id=P+"Cap"; cap.setAttribute("aria-live","polite"); card.appendChild(cap);
  const ctl=el("div","sdctl"); card.appendChild(ctl);
- const mk=(id,t)=>{ const b=el("button","mini",t); b.type="button"; b.id=id; ctl.appendChild(b); return b; };
- const bPP=mk("sdPP","चलाएँ"), bPrev=mk("sdPrev","पिछला"), bNext=mk("sdNext","अगला"), bSnd=mk("sdSnd","आवाज: चालू");
- card.appendChild(el("div","tip plain","नीचे “अपना उपचार चुनें” में दवा और बीज की मात्रा भरें, डेमो वही दवा और मात्रा बताएगा। दवा न चुनी हो तो सिफारिश की पहली दवा उदाहरण के लिए बताई जाती है।"));
- const chips=list.map((k,i)=>{ const b=el("button",null,NAME[k]); b.type="button"; b.onclick=()=>go(i, on); steps.appendChild(b); return b; });
+ const mk=(id,t)=>{ const b=el("button","mini",t); b.type="button"; b.id=P+id; ctl.appendChild(b); return b; };
+ const bPP=mk("PP","चलाएँ"), bPrev=mk("Prev","पिछला"), bNext=mk("Next","अगला"), bSnd=mk("Snd","आवाज: चालू");
+ if(cfg.hint) card.appendChild(el("div","tip plain",cfg.hint));
+ const chips=list.map((k,i)=>{ const b=el("button",null,cfg.names[k]); b.type="button"; b.onclick=()=>go(i, on); steps.appendChild(b); return b; });
  let idx=0, on=false, sound=true, mode="", tok=0, timer=null;
- const cols=()=>{ const o={}; let c=SD_COL.base; o.prep=[c,c]; ORD.forEach(k=>{ if(list.indexOf(k)>=0){ o[k]=[c,SD_COL[k]]; c=SD_COL[k]; } }); o.dry=[c,c]; return o; };
- const capFor=k=>{ const D=info(), s=D.steps[k], n=ORD.filter(x=>list.indexOf(x)>=0).indexOf(k), w=s ? s.name+(s.amt?" "+s.amt:"") : "";
-  if(k==="prep") return {t:"तैयारी", p:"छाया में तिरपाल बिछाकर "+(D.kg?D.kg+" किलो ":"")+"बीज फैलाएँ। दस्ताने पहनें और मुँह पर कपड़ा या मास्क बाँधें।"};
-  if(k==="F") return {t:NUM[n]+" कदम: फफूँदनाशी (F)", p:"सबसे पहले फफूँदनाशी: "+w+" बीज पर बुरकें। फिर बीज को ड्रम या घड़े में डालकर घुमाएँ, ताकि हर दाने पर दवा की परत चढ़ जाए।", s:s};
-  if(k==="I") return {t:NUM[n]+" कदम: कीटनाशी (I)", p:"फिर कीटनाशी: "+w+" लिखे अनुसार पानी में घोलकर बीज पर छिड़कें। बीज पलटते रहें और छाया में सुखाएँ।", s:s};
-  if(k==="R") return {t:NUM[n]+" कदम: कल्चर (R)", p:"सबसे बाद में कल्चर: गुड़ का घोल उबालकर ठंडा करें, उसमें "+w+" मिलाएँ और बीज पर हल्के हाथ से चढ़ाएँ। गरम घोल में कल्चर न डालें।", s:s};
-  return {t:"सुखाना और बुवाई", p:"उपचारित बीज को धूप में नहीं, छाया में सुखाएँ और उसी दिन बो दें। उपचारित बीज खाने या पशुओं को खिलाने के काम न लें।"}; };
  const stopVoice=()=>{ try{ if(mode==="pv" && typeof pvStop==="function") pvStop(); if(mode==="dev") window.speechSynthesis.cancel(); }catch(e){} };
  const narrate=(txt,done)=>{ const t=sayable(txt); let fin=false; const end=()=>{ if(fin) return; fin=true; clearTimeout(safe); done(); }; const safe=setTimeout(end, t.length*160+6000);
   if(mode==="pv" && PV){ pvSpeak(t,end); return; }
@@ -2151,24 +2234,24 @@ function stDemo(card,info){
   end(); };
  const ui=()=>{ bPP.textContent=on?"रोकें":"चलाएँ"; bSnd.textContent=sound?"आवाज: चालू":"आवाज: बंद"; bSnd.setAttribute("aria-pressed",String(sound)); bPrev.disabled=idx===0; bNext.disabled=idx===list.length-1;
   chips.forEach((b,i)=>{ if(i===idx) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); }); };
- const show=()=>{ const k=list[idx], c=capFor(k), C=cols()[k];
-  st.querySelectorAll('.sc[data-k="'+k+'"] .hp').forEach(h=>{ h.style.setProperty("--c0",C[0]); h.style.setProperty("--c1",C[1]); });
-  st.querySelectorAll('.sc[data-k="'+k+'"] .hpc').forEach(h=>{ h.style.color=C[1]; });
-  st.querySelectorAll(".sc").forEach(g=>g.classList.remove("run")); st.dataset.s=k; void st.getBoundingClientRect();
-  if(!st.classList.contains("still")){ const g=st.querySelector('.sc[data-k="'+k+'"]'); if(g) g.classList.add("run"); }
+ const paint=()=>{ const k=list[idx], c=cfg.cap(k); if(cfg.onShow) cfg.onShow(k, st);
   const svg=st.querySelector("svg"); if(svg) svg.setAttribute("aria-label",c.t+"। "+c.p);
   cap.textContent=""; cap.appendChild(el("b",null,c.t)); cap.appendChild(el("p",null,c.p));
-  if(c.s && c.s.amt){ const a=el("div","sdamt"); a.appendChild(el("span",null,c.s.name)); a.appendChild(el("b","num",c.s.amt)); cap.appendChild(a); }
-  if(c.s && c.s.ex) cap.appendChild(el("div","sdex","यह उदाहरण है। अपनी दवा नीचे चुनें।"));
-  ui(); return c; };
+  (c.rows||[]).forEach(r=>{ const a=el("div","sdamt"); a.appendChild(el("span",null,r[0])); a.appendChild(el("b","num",r[1])); cap.appendChild(a); });
+  if(c.note) cap.appendChild(el("div","sdex",c.note));
+  return c; };
+ const show=()=>{ const k=list[idx]; if(cfg.onShow) cfg.onShow(k, st);
+  st.querySelectorAll(".sc").forEach(g=>{ g.classList.remove("run"); g.classList.toggle("on", g.dataset.k===k); }); st.dataset.s=k; void st.getBoundingClientRect();
+  if(!st.classList.contains("still")){ const g=st.querySelector('.sc[data-k="'+k+'"]'); if(g) g.classList.add("run"); }
+  const c=paint(); ui(); return c; };
  const scene=()=>{ const my=++tok, c=show(); clearTimeout(timer); let said=!(sound && mode), shown=false;
   const check=()=>{ if(my!==tok || !on) return; if(said && shown){ if(idx<list.length-1){ idx++; scene(); } else finish(); } };
-  timer=setTimeout(()=>{ shown=true; check(); }, said ? Math.max(7000, c.p.length*70) : 7000);
+  timer=setTimeout(()=>{ shown=true; check(); }, said ? Math.max(cfg.min||7000, c.p.length*70) : (cfg.min||7000));
   if(!said) narrate(c.p, ()=>{ if(my!==tok) return; said=true; check(); }); };
  const stopAll=()=>{ tok++; clearTimeout(timer); stopVoice(); };
  const pause=()=>{ if(!on) return; on=false; stopAll(); st.classList.add("paused"); ui(); };
  const finish=()=>{ on=false; stopAll(); st.classList.remove("paused"); st.classList.add("still"); ovt.textContent="दोबारा देखें"; ov.hidden=false; ui(); };
- const start=async(i)=>{ if(typeof pvCtx==="function") pvCtx(); if(typeof spkStop==="function") spkStop(); ov.hidden=true; idx=i; on=true; ui();
+ const start=async(i)=>{ demoHalt(P); if(typeof pvCtx==="function") pvCtx(); if(typeof spkStop==="function") spkStop(); ov.hidden=true; idx=i; on=true; ui();
   if(!mode && sound){ bPP.textContent="रुकिए…"; mode=await sdVoice(); if(!on) return;
    if(mode==="ask"){ mode="";
     pvAsk({ready:()=>{ mode="pv"; if(on) begin(); }, phone: sdDev() ? ()=>{ mode="dev"; if(on) begin(); } : null, cancel:()=>{ on=false; ov.hidden=false; ui(); }});
@@ -2180,8 +2263,179 @@ function stDemo(card,info){
  bPP.onclick=()=>{ if(on){ pause(); return; } if(st.classList.contains("paused")){ on=true; st.classList.remove("paused"); ui(); if(!mode && sound){ start(idx); return; } scene(); return; } start(idx>=list.length-1?0:idx); };
  bPrev.onclick=()=>go(idx-1,on); bNext.onclick=()=>go(idx+1,on);
  bSnd.onclick=()=>{ sound=!sound; ui(); if(on){ stopAll(); if(sound && !mode){ start(idx); return; } scene(); } };
- ST_HALT=()=>{ if(on) pause(); };
- show();
+ const api={ halt:()=>{ if(on) pause(); }, refresh:()=>{ paint(); }, playing:()=>on };
+ DEMOS[P]=api; show(); return api;
+}
+
+/* ---------- बीज उपचार का चलता डेमो ----------
+ पाँच दृश्य: तैयारी, F (फफूँदनाशी), I (कीटनाशी), R (कल्चर), सुखाना और बुवाई। जिस कदम की सिफारिश नहीं, वह दृश्य नहीं आता।
+ हर दृश्य में किसान की चुनी दवा, उसके बीज की मात्रा, कीटनाशी घोलने का पानी और कल्चर के लिए गुड़ और पानी लिखे और बोले जाते हैं
+ (न चुनी हो तो पहली दवा उदाहरण के रूप में)। आवाज: ऐप की अपनी पुरुष आवाज; फोन में न हो तो सुनें बटन की तरह पहले पूछा जाता है। */
+function stDemo(card,info){
+ const D0=info(), ORD=["F","I","R"], NUM=["पहला","दूसरा","तीसरा"];
+ const list=["prep"].concat(ORD.filter(k=>D0.steps[k]),["dry"]);
+ const cols=()=>{ const o={}; let c=SD_COL.base; o.prep=[c,c]; ORD.forEach(k=>{ if(list.indexOf(k)>=0){ o[k]=[c,SD_COL[k]]; c=SD_COL[k]; } }); o.dry=[c,c]; return o; };
+ demoBox(card,{id:"sd", title:"डेमो: बीज उपचार कैसे करें", svg:sdSvg(), list:list,
+  names:{prep:"तैयारी",F:"फफूँदनाशी (F)",I:"कीटनाशी (I)",R:"कल्चर (R)",dry:"सुखाना और बुवाई"},
+  hint:"नीचे “अपना उपचार चुनें” में दवा और बीज की मात्रा भरें, डेमो वही दवा, मात्रा, पानी और गुड़ बताएगा। दवा न चुनी हो तो सिफारिश की पहली दवा उदाहरण के लिए बताई जाती है।",
+  onShow:(k,st)=>{ const C=cols()[k], D=info();
+   st.querySelectorAll('.sc[data-k="'+k+'"] .hp').forEach(h=>{ h.style.setProperty("--c0",C[0]); h.style.setProperty("--c1",C[1]); });
+   st.querySelectorAll('.sc[data-k="'+k+'"] .hpc').forEach(h=>{ h.style.color=C[1]; });
+   const gl=st.querySelector("#sdGurLb"), s=D.steps.R; if(gl) gl.textContent= s&&s.gur ? "गुड़ "+s.gur+" + पानी "+s.wat : "गुड़ का घोल";
+   const wl=st.querySelector("#sdIWLb"), si=D.steps.I; if(wl) wl.textContent= si&&si.wat ? "पानी "+si.wat : ""; },
+  cap:k=>{ const D=info(), s=D.steps[k], n=ORD.filter(x=>list.indexOf(x)>=0).indexOf(k), w=s ? s.name+(s.amt?" "+s.amt:"") : "", ex=s&&s.ex ? "यह उदाहरण है। अपनी दवा नीचे चुनें।" : "";
+   if(k==="prep") return {t:"तैयारी", p:"छाया में तिरपाल बिछाकर "+(D.kg?D.kg+" किलो ":"")+"बीज फैलाएँ। दस्ताने पहनें और मुँह पर कपड़ा या मास्क बाँधें।"};
+   if(k==="F") return {t:NUM[n]+" कदम: फफूँदनाशी (F)", p:"सबसे पहले फफूँदनाशी: "+w+" बीज पर बुरकें। फिर बीज को ड्रम या घड़े में डालकर घुमाएँ, ताकि हर दाने पर दवा की परत चढ़ जाए।", rows:s.amt?[[s.name,s.amt]]:[], note:ex};
+   if(k==="I"){ const p= s.wat ? "फिर कीटनाशी: "+w+" को "+s.wat+" पानी में घोलकर बीज पर छिड़कें। बीज पलटते रहें और छाया में सुखाएँ।" : "फिर कीटनाशी: "+w+" को पानी में घोलकर (100 किलो बीज पर "+(s.watHa||"5 लीटर")+" पानी) बीज पर छिड़कें। बीज पलटते रहें और छाया में सुखाएँ।";
+    return {t:NUM[n]+" कदम: कीटनाशी (I)", p:p, rows:[].concat(s.amt?[[s.name,s.amt]]:[], s.wat?[["पानी",s.wat]]:[]), note:[ex, s.wat&&!s.own?"पानी का हिसाब: 100 किलो बीज पर 5 लीटर।":""].filter(Boolean).join(" ")}; }
+   if(k==="R"){ const ph= s.perHa ? "एक हेक्टेयर के बीज के लिए "+s.wat+" पानी गरम करके उसमें "+s.gur+" गुड़ घोलें।" : s.wat+" पानी गरम करके उसमें "+s.gur+" गुड़ घोलें।";
+    return {t:NUM[n]+" कदम: कल्चर (R)", p:"सबसे बाद में कल्चर: "+ph+" घोल पूरी तरह ठंडा होने पर "+w+" मिलाएँ और बीज पर हल्के हाथ से चढ़ाएँ। गरम घोल में कल्चर न डालें।",
+     rows:[].concat(s.amt?[[s.name,s.amt]]:[], [["गुड़",s.gur],["पानी",s.wat]]), note:[ex, s.own?"":"जो मात्रा आपके जिले की सिफारिश में नहीं लिखी, वह दूसरे जिलों की राज्य सिफारिश से ली है।"].filter(Boolean).join(" ")}; }
+   return {t:"सुखाना और बुवाई", p:"उपचारित बीज को धूप में नहीं, छाया में सुखाएँ और उसी दिन बो दें। उपचारित बीज खाने या पशुओं को खिलाने के काम न लें।"}; }});
+}
+/* ---------- खरपतवारनाशी छिड़काव का चलता डेमो (खरपतवार टैब) ----------
+ पाँच दृश्य: तैयारी, घोल बनाना, कब छिड़कें, छिड़काव, बाद में। चुनी हुई दवा की हर टंकी की मात्रा, किसान की जमीन के लिए कुल घोल और टंकियाँ
+ उसी हिसाब से लिखी और बोली जाती हैं जो दवा के कार्ड में है। बुवाई के बाद वाली दवा और खड़ी फसल वाली दवा के दृश्य अलग हैं।
+ बातें ऐप के "छिड़काव के 10 जरूरी नियम", मौसम वाले नियम (पाला, हवा, बारिश), नमी वाली शर्त और टंकी की सफाई (tankSteps) से ली गई हैं। */
+let HD=null;   // {key, card, api, sel}
+function hdMan(o){
+ o=o||{}; const pop=(d,b)=>o.pop?'<g class="a-pop" style="--d:'+d+'s">'+b+'</g>':b;
+ const leg=(cls,x,col)=>'<g'+(o.walk?' class="'+cls+'"':'')+'><path d="M'+x+' -34 L'+(x+1)+' -4" stroke="'+col+'" stroke-width="7" stroke-linecap="round"/><path d="M'+(x+1)+' -2 h7" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round"/></g>';
+ return '<g'+(o.walk?' class="a-bob"':'')+'>'
+ +leg("a-legB",-3,"#d9d0bb")
+ +'<rect x="-25" y="-67" width="15" height="33" rx="5" fill="#2e86c1"/><rect x="-23" y="-63" width="3" height="24" rx="1.5" fill="rgba(255,255,255,.35)"/><rect x="-22" y="-71" width="9" height="5" rx="2" fill="#1b4f72"/>'
+ +'<path d="M-10 -61 Q0 -66 9 -61 L11 -31 Q0 -27 -11 -31 Z" fill="#f4f1e8" stroke="#cfc7b4"/>'
+ +'<path d="M-9 -62 Q-1 -56 -4 -40" stroke="#1b4f72" stroke-width="2.2" fill="none"/>'
+ +leg("a-legA",2,"#ece6d6")
+ +'<path d="M-17 -34 Q-6 -20 13 -42" stroke="#222" stroke-width="1.5" fill="none"/>'
+ +'<path d="M3 -58 Q6 -47 14 -43" stroke="#cfc7b4" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M3 -58 Q6 -47 14 -43" stroke="#f4f1e8" stroke-width="6" stroke-linecap="round" fill="none"/>'
+ +'<circle cx="15" cy="-43" r="3.4" fill="#b9774a"/>'+pop(2.6,'<circle cx="15" cy="-43" r="3.9" fill="#f2b705" stroke="#a87b00" stroke-width=".8"/>')
+ +'<path d="M15 -44 L47 -15" stroke="#5b5b5b" stroke-width="2.4" stroke-linecap="round"/><rect x="45" y="-17" width="7" height="4" rx="1" fill="#e67e22" transform="rotate(42 48 -15)"/>'
+ +(o.spray?'<path class="a-spray" d="M49 -12 L37 0 L61 0 Z" fill="url(#hdFan)"/>':'')
+ +'<rect x="0" y="-67" width="5" height="5" fill="#b9774a"/><circle cx="3" cy="-73" r="8" fill="#b9774a"/><circle cx="-1" cy="-73" r="1.7" fill="#a5683f"/><circle cx="8" cy="-75" r="1" fill="#222"/><path d="M5 -68.5 q3.5 -1.8 7 0" stroke="#2b2b2b" stroke-width="1.6" fill="none"/>'
+ +'<path d="M-6 -78 Q-13 -72 -10 -63" stroke="#d9412b" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M-6 -76 Q-8 -88 3 -89 Q14 -88 12 -77 Q3 -80 -6 -76Z" fill="#d9412b"/><path d="M-6 -78 Q3 -82 12 -79" stroke="#f39c12" stroke-width="2.2" fill="none"/>'
+ +pop(1,'<g><path d="M-5 -75 H5" stroke="#1b4f72" stroke-width="1.4"/><rect x="5" y="-77.5" width="8" height="5" rx="2" fill="#8fd0f5" stroke="#1b4f72"/></g>')
+ +pop(1.8,'<g><path d="M2.5 -70 H-5" stroke="#95a5a6" stroke-width=".8"/><path d="M2.5 -71.5 h10 v4 q-5 4 -10 1 z" fill="#fff" stroke="#95a5a6" stroke-width=".8"/></g>')
+ +'</g>';
+}
+function hdSvg(){
+ const lb=(x,y,t,cls,id)=>'<text'+(id?' id="'+id+'"':'')+' x="'+x+'" y="'+y+'" class="lb'+(cls?" "+cls:"")+'">'+t+'</text>';
+ const tank=(x,y,s,fill)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="0" y="6" width="40" height="52" rx="9" fill="'+(fill||"#2e86c1")+'"/><rect x="5" y="12" width="5" height="38" rx="2.5" fill="rgba(255,255,255,.35)"/><ellipse cx="20" cy="6" rx="8" ry="2.6" fill="#1b4f72"/></g>';
+ const glove='<g fill="#f2b705" stroke="#a87b00" stroke-width="1.2"><rect x="0" y="12" width="22" height="22" rx="5"/><rect x="0" y="0" width="5" height="18" rx="2.5"/><rect x="5.7" y="-3" width="5" height="20" rx="2.5"/><rect x="11.4" y="-2" width="5" height="19" rx="2.5"/><rect x="17" y="2" width="5" height="16" rx="2.5"/><rect x="-8" y="14" width="12" height="5" rx="2.5" transform="rotate(-35 -2 16)"/><rect x="-1" y="32" width="24" height="7" rx="2" fill="#d9a400"/></g>';
+ const wind=(x,y)=>'<g transform="translate('+x+' '+y+')"><path d="M0 -24 V26" stroke="#6b5b4b" stroke-width="2.4" stroke-linecap="round"/><path d="M1 -22 L25 -18 L24 -10 L1 -12Z" fill="#e67e22"/><path d="M9 -20.7 L9 -11.6 M17 -19.4 L17 -10.8" stroke="#fff" stroke-width="3"/></g>';
+ const rain=(x,y)=>'<g transform="translate('+x+' '+y+')"><path d="M-16 4 a9 9 0 0 1 2 -17 a12 12 0 0 1 22 -2 a8 8 0 0 1 8 19 Z" fill="#b4c3cc"/><path d="M-8 8 l-3 8 M0 8 l-3 8 M8 8 l-3 8" stroke="#3498db" stroke-width="2.2" stroke-linecap="round"/><path d="M-20 -20 L22 20 M22 -20 L-20 20" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/></g>';
+ const tuft=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M0 0 Q-4 -12 -10 -20 M0 0 Q1 -14 2 -24 M0 0 Q5 -12 11 -18" stroke="#4f9a55" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+ const weed=(x,y,n)=>{ let s='<g transform="translate('+x+' '+y+')"><path d="M0 0 V-8" stroke="#6a9a3a" stroke-width="1.6"/>'; const a=[-50,50,-15,15].slice(0,n||4); a.forEach((g,i)=>{ s+='<ellipse cx="0" cy="-5" rx="3.6" ry="6" fill="#7cb342" transform="rotate('+g+' 0 -8) translate(0 '+(-4-i)+')"/>'; }); return s+'</g>'; };
+ return '<svg viewBox="0 0 320 190" role="img" aria-label="खरपतवारनाशी छिड़काव का डेमो"><defs><linearGradient id="hdFan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4ef" stop-opacity=".95"/><stop offset="1" stop-color="#7fc4ef" stop-opacity=".12"/></linearGradient><clipPath id="hdTk"><rect x="121" y="73" width="58" height="94" rx="11"/></clipPath></defs>'
+ +'<rect width="320" height="190" fill="#eaf3e1"/><path d="M0 118 Q20 104 40 112 Q60 100 82 110 Q104 98 126 109 Q150 100 172 110 Q196 98 220 108 Q244 100 266 110 Q290 101 320 108 V118 H0Z" fill="#b5d6a4"/><rect y="118" width="320" height="72" fill="#e2c697"/>'
+ // तैयारी: सुरक्षा का सामान और फ्लैट फैन नोजल
+ +'<g class="sc" data-k="prep"><path d="M0 150 H320 M0 170 H320" stroke="#d6b886" stroke-width="2"/>'
+ +'<g transform="translate(96 176)">'+hdMan({pop:true})+'</g>'
+ +'<g class="a-pop" style="--d:.9s"><g transform="translate(198 28)"><rect x="0" y="0" width="12" height="9" rx="3.5" fill="#8fd0f5" stroke="#1b4f72" stroke-width="1.6"/><rect x="16" y="0" width="12" height="9" rx="3.5" fill="#8fd0f5" stroke="#1b4f72" stroke-width="1.6"/><path d="M12 4.5 H16 M0 4 L-5 2 M28 4 L33 2" stroke="#1b4f72" stroke-width="1.6"/></g>'+lb(240,37,"चश्मा","st")+'</g>'
+ +'<g class="a-pop" style="--d:1.7s"><g transform="translate(197 58)"><path d="M0 4 Q16 -4 32 4 L30 18 Q16 26 2 18Z" fill="#fff" stroke="#7f8c8d" stroke-width="1.2"/><path d="M4 9 H28 M5 14 H27" stroke="#bdc3c7"/></g>'+lb(240,72,"मास्क","st")+'</g>'
+ +'<g class="a-pop" style="--d:2.5s"><g transform="translate(205 86) scale(.62)">'+glove+'</g>'+lb(240,102,"दस्ताने","st")+'</g>'
+ +'<g class="a-pop" style="--d:3.4s"><circle cx="264" cy="146" r="30" fill="rgba(255,255,255,.6)" stroke="#9fb7a3" stroke-width="1.5"/><path d="M236 126 L258 136" stroke="#5b5b5b" stroke-width="3" stroke-linecap="round"/><rect x="256" y="133" width="10" height="6" rx="1.5" fill="#e67e22" transform="rotate(25 261 136)"/><path class="a-spray" d="M263 141 L240 170 L288 170 Z" fill="url(#hdFan)"/>'+lb(264,187,"फ्लैट फैन नोजल")+'</g></g>'
+ // घोल बनाना: आधा पानी, नापी हुई दवा, फिर पूरी टंकी और मिलाना
+ +'<g class="sc" data-k="mix"><rect x="96" y="170" width="132" height="6" rx="3" fill="rgba(60,40,20,.15)"/>'
+ +'<g class="a-in" style="--d:6.3s"><g class="a-stir" style="--d:6.5s"><rect x="147" y="36" width="6" height="76" rx="3" fill="#a0703c"/></g></g>'
+ +'<rect x="118" y="70" width="64" height="100" rx="14" fill="rgba(255,255,255,.72)"/><g clip-path="url(#hdTk)"><rect class="a-fill" x="121" y="73" width="58" height="94"/></g>'
+ +'<rect x="118" y="70" width="64" height="100" rx="14" fill="none" stroke="#2e86c1" stroke-width="3"/><path d="M121 96.5 h8 M121 120 h10 M121 143.5 h8" stroke="#2e86c1" stroke-width="2"/><ellipse cx="150" cy="70" rx="12" ry="3.4" fill="#1b4f72"/><path d="M182 150 h10 v-48" stroke="#555" stroke-width="3" stroke-linecap="round" fill="none"/>'
+ +'<g class="a-pop" style="--d:1.6s"><path d="M102 120 H118" stroke="#1d3324" stroke-width="1.2" stroke-dasharray="3 2"/>'+lb(70,124,"आधा पानी")+'</g>'
+ +'<g class="a-tilt" style="--d:2.4s"><g transform="translate(176 12)"><path d="M0 0 H24 L22 30 H2 Z" fill="rgba(255,255,255,.92)" stroke="#7f8c8d" stroke-width="1.5"/><rect x="3" y="15" width="18" height="14" fill="#e67e22" opacity=".85"/><path d="M4 8 h5 M4 14 h7 M4 20 h5" stroke="#7f8c8d"/></g></g>'
+ +sdFall(150,36,7,3.2,"#e67e22",0,"drop")
+ +lb(206,32,"नापकर डालें","st")+'<text id="hdDoseLb" class="lb st big" x="206" y="50"></text>'
+ +'<g class="a-pop" style="--d:6.1s"><path d="M106 80 H118" stroke="#1d3324" stroke-width="1.2" stroke-dasharray="3 2"/><text id="hdFullLb" class="lb" x="70" y="84">पूरी टंकी</text></g>'
+ +'<g class="a-pop" style="--d:6.6s">'+lb(122,52,"मिलाएँ")+'</g></g>'
+ // कब छिड़कें: बुवाई के बाद वाली दवा (pre) और खड़ी फसल वाली दवा (post)
+ +'<g class="sc" data-k="when">'
+ +'<g class="vpre"><rect y="118" width="320" height="11" fill="#c9a36b"/><g fill="#5dade2">'+[18,58,104,150,196,240,286].map((x,i)=>'<ellipse cx="'+x+'" cy="'+(121+(i%2)*3)+'" rx="2.4" ry="1.5"/>').join("")+'</g>'
+ +[40,90,140,190,240,290].map(x=>'<ellipse cx="'+x+'" cy="150" rx="6" ry="4" fill="#efdcb0" stroke="#b08d57"/>').join("")
+ +'<g fill="#5d4037">'+[[64,141],[118,157],[166,143],[214,158],[268,146]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2"/>').join("")+'</g>'
+ +'<g class="a-pop" style="--d:.5s"><path d="M60 22 Q74 42 60 54 Q46 42 60 22Z" fill="#5dade2"/><path d="M55 40 q0 6 5 8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>'+lb(60,82,"नमी जरूरी")+'</g>'
+ +lb(160,182,"बीज और खरपतवार अभी उगे नहीं")+'</g>'
+ +'<g class="vpost">'+[30,92,154,216,278].map(x=>tuft(x,154)).join("")+[61,123,185,247].map(x=>weed(x,154,4)).join("")
+ +'<g class="a-pop" style="--d:3s"><circle cx="185" cy="146" r="15" fill="rgba(255,255,255,.25)" stroke="#1d3324" stroke-width="2.2"/><path d="M196 157 L206 167" stroke="#1d3324" stroke-width="4" stroke-linecap="round"/></g>'
+ +'<g class="a-pop" style="--d:.5s"><g transform="translate(60 40)" stroke="#3498db" stroke-width="2.6" stroke-linecap="round" fill="none">'+[0,60,120].map(a=>'<g transform="rotate('+a+')"><path d="M0 -18 V18 M-5 -13 L0 -8 L5 -13 M-5 13 L0 8 L5 13"/></g>').join("")+'</g>'+lb(60,82,"पाले में नहीं")+'</g>'
+ +'<text id="hdWeedLb" class="lb" x="160" y="182">खरपतवार 2-4 पत्ती के हों</text></g>'
+ +'<g class="a-pop" style="--d:1.4s">'+wind(150,42)+lb(160,82,"तेज हवा नहीं")+'</g>'
+ +'<g class="a-pop" style="--d:2.3s">'+rain(260,38)+lb(260,82,"बारिश से पहले नहीं")+'</g></g>'
+ // छिड़काव: बुवाई के बाद वाली दवा में पीछे की ओर चलना; खड़ी फसल में आगे
+ +'<g class="sc" data-k="spray"><path d="M0 136 H320 M0 152 H320" stroke="#d6b886" stroke-width="2"/>'
+ +'<g class="vpre"><rect class="a-band" style="--du:8s;--d:.6s" x="31" y="166" width="180" height="11" rx="3" fill="#7a5a35" opacity=".3"/>'
+ +'<g class="a-walk" style="--dx:180px;--du:8s;--d:.6s"><g transform="translate(80 174) scale(-1 1)">'+hdMan({walk:true, spray:true})+'</g></g>'
+ +'<g class="a-pop" style="--d:.4s">'+lb(96,34,"पीछे की ओर चलें")+'</g></g>'
+ +'<g class="vpost">'+[18,62,106,150,194,238,282].map(x=>tuft(x,176)).join("")
+ +'<rect class="a-band" style="--du:8s;--d:.6s" x="79" y="160" width="190" height="18" rx="7" fill="#5dade2" opacity=".28"/>'
+ +'<g class="a-walk" style="--dx:190px;--du:8s;--d:.6s"><g transform="translate(30 174)">'+hdMan({walk:true, spray:true})+'</g></g>'
+ +'<g class="a-pop" style="--d:.4s">'+lb(96,34,"एक जैसी चाल से चलें")+'</g></g>'
+ +'<g class="a-pop" style="--d:1.2s">'+lb(96,54,"एक जगह दोबारा नहीं")+'</g>'
+ +'<g class="a-pop" style="--d:1.8s"><rect x="200" y="14" width="112" height="26" rx="13" fill="#fff" stroke="#9fb7a3" stroke-width="1.5"/><text id="hdTkLb" class="lb" x="256" y="31.5"></text></g>'
+ +'<path d="M84 186 H246" stroke="#1d3324" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M252 186 l-8 -4 v8z" fill="#1d3324"/></g>'
+ // बाद में: टंकी धोना, 2,4-D की टंकी अलग (या नहाना), खाली डिब्बा दबाना, निराई
+ +'<g class="sc" data-k="after"><rect width="320" height="190" fill="#f1f6ea"/><path d="M160 8 V182 M8 95 H312" stroke="#d5dfcc" stroke-width="1.5"/>'
+ +'<g class="a-pop" style="--d:.3s">'+tank(38,40,.75)+'<g class="a-tilt" style="--d:.8s"><g transform="translate(78 4)"><path d="M0 0 H26 L22 22 H4 Z" fill="#95a5a6"/><path d="M0 0 Q13 -12 26 0" stroke="#7f8c8d" stroke-width="1.6" fill="none"/></g></g>'+sdFall(57,15,6,1.5,"#5dade2",0,"drop")
+ +'<g transform="translate(96 50)"><rect width="26" height="30" rx="3" fill="#fff" stroke="#2e86c1" stroke-width="1.5"/><text x="13" y="19" text-anchor="middle" font-size="9" font-weight="700" fill="#2e86c1">सोडा</text></g>'
+ +'<g class="dclk"><g transform="translate(140 30)"><circle r="11" fill="#fff" stroke="#34495e" stroke-width="2"/><path d="M0 0 V-7 M0 0 L5 3" stroke="#34495e" stroke-width="2" stroke-linecap="round"/></g>'+lb(140,56,"2 घंटे")+'</g>'+lb(80,91,"पानी, फिर सोडे से धोएँ")+'</g>'
+ +'<g class="a-pop" style="--d:2.6s"><g class="d24">'+tank(186,22,.8)+'<g transform="translate(270 54)"><path d="M0 26 V-6 M0 6 L-10 -4 M0 0 L10 -10" stroke="#4f9a55" stroke-width="2.4" stroke-linecap="round"/><g fill="#f4d03f">'+[[-10,-8],[10,-14],[0,-10],[-4,-14],[5,-6]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4"/>').join("")+'</g></g><path d="M226 50 H252" stroke="#c0392b" stroke-width="2"/><path d="M233 38 L247 62 M247 38 L233 62" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/>'+lb(240,91,"2,4-D वाली टंकी अलग")+'</g>'
+ +'<g class="nod"><g transform="translate(240 50)"><rect x="-22" y="-6" width="44" height="20" rx="9" fill="#f5b7b1" stroke="#d98880" stroke-width="1.5"/><g fill="#fff" stroke="#aed6f1">'+[[-16,-14,6],[-2,-20,7],[13,-14,5],[20,-24,4]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'"/>').join("")+'</g></g>'+lb(240,91,"साबुन से नहाएँ")+'</g></g>'
+ +'<g class="a-pop" style="--d:4s"><ellipse cx="80" cy="164" rx="34" ry="8" fill="#6d4c41"/><path d="M40 160 q12 -14 26 -2" fill="#a1887f"/>'
+ +'<g class="a-sink" style="--d:4.2s"><g transform="translate(74 134)"><rect x="0" y="6" width="13" height="22" rx="3" fill="#ecf0f1" stroke="#95a5a6"/><rect x="3" y="0" width="7" height="7" rx="1.5" fill="#c0392b"/></g></g>'
+ +'<g class="a-pop" style="--d:5.5s"><path d="M46 166 Q80 140 114 166 Z" fill="#8d6e63"/></g><g transform="translate(118 118) rotate(18)"><rect x="-2" y="0" width="4" height="30" rx="2" fill="#a0703c"/><path d="M-7 30 h14 v12 q-7 6 -14 0z" fill="#95a5a6"/></g>'+lb(80,186,"खाली डिब्बा दबाएँ")+'</g>'
+ +'<g class="a-pop" style="--d:6s">'+weed(256,162,4)+'<path d="M196 168 H312" stroke="#c9a36b" stroke-width="3"/><g class="a-rock" style="--d:6.4s"><g transform="translate(226 120)"><rect x="-3" y="0" width="6" height="30" rx="3" fill="#a0703c"/><path d="M-4 30 L14 40 L10 46 L-6 34Z" fill="#7f8c8d"/></g></g>'+lb(240,186,"30-45 दिन बाद निराई")+'</g></g>'
+ +'</svg>';
+}
+function hdTanks(full,remW){ return full<1 ? "1 टंकी से कम" : remW>0 ? full+" टंकी + "+num(remW)+" लीटर" : full+" टंकी"; }
+function hdInfo(){
+ const c=CROPS[S.crop], u=UNITS.find(x=>x.id===S.unit), area=S.area>0?S.area:0, ha=area*u.m2/10000, water=ha*S.water, tanks=water/S.tank;
+ const rows=c.rows.filter(r=>!r.group), r=rows[HD&&HD.sel>=0&&HD.sel<rows.length?HD.sel:0];
+ const full=Math.floor(tanks+1e-6); let remW=water-full*S.tank; if(remW<0.5) remW=0;
+ return {c:c, u:u, area:area, ha:ha, water:water, tanks:tanks, full:full, remW:remW, r:r, perTank:r.ha*S.tank/S.water, perL:r.ha/S.water, total:r.ha*ha, pre:weedTime(r)!=="post", is24:/^2,4-D/.test(r.name), tk:/^2,4-D/.test(r.name)?(/एस्टर/.test(r.name)?"e":"d"):/ग्लाइफोसेट/.test(r.name)?"g":""};
+}
+function hdCard(c){
+ const rows=c.rows.filter(r=>!r.group);
+ if(!rows.length){ if(HD){ HD.api.halt(); HD=null; } return null; }
+ const key=S.crop+"|"+(S.dist||"")+"|"+rows.map(r=>r.name+":"+r.ha+":"+(r.from||"")).join(",");
+ if(HD && HD.key===key){ HD.api.refresh(); return HD.card; }
+ if(HD) HD.api.halt();
+ if(!S.hdr) S.hdr={};
+ let sel=rows.findIndex(r=>r.name===S.hdr[c.name]); if(sel<0) sel=Math.max(0,rows.findIndex(r=>!r.from));
+ const card=el("div","card sdcard"); card.id="hdCard"; HD={key:key, card:card, sel:sel};
+ const top=el("div","fld hdpick"), lab=el("label",null,"डेमो किस दवा के लिए"); lab.htmlFor="hdSel"; top.appendChild(lab);
+ const se=el("select"); se.id="hdSel"; rows.forEach((r,i)=>{ const o=el("option",null,r.name+(r.from?" (दूसरे जिलों की सिफारिश)":"")); o.value=String(i); if(i===sel) o.selected=true; se.appendChild(o); }); top.appendChild(se);
+ const NM={prep:"तैयारी",mix:"घोल बनाना",when:"कब छिड़कें",spray:"छिड़काव",after:"बाद में"};
+ HD.api=demoBox(card,{id:"hd", min:9500, title:"डेमो: खरपतवारनाशी कैसे छिड़कें", svg:hdSvg(), cls:"hdst", top:top, list:["prep","mix","when","spray","after"], names:NM,
+  hint:"मात्रा ऊपर भरी जमीन, टंकी और पानी के हिसाब से है। दवा बदलनी हो तो ऊपर चुनें; नीचे हर दवा के कार्ड में भी यही मात्रा है।",
+  onShow:(k,st)=>{ const D=hdInfo(); st.dataset.t=D.pre?"pre":"post"; st.dataset.d=D.tk==="g"?"g":D.tk?"d":"";
+   const t=(id,v)=>{ const e=st.querySelector("#"+id); if(e) e.textContent=v; };
+   t("hdDoseLb", D.full>=1 && D.perTank<2 && S.tank<100 ? "घोल "+num(1000/D.tanks)+" मिली" : amt(D.full<1?D.total:D.perTank, D.r.u));
+   t("hdFullLb", D.full<1 ? num(D.water)+" लीटर" : S.tank+" लीटर तक");
+   t("hdWeedLb", D.tk==="g" ? "मात्रा नापकर, ज्यादा नहीं" : "खरपतवार 2-4 पत्ती के हों");
+   t("hdTkLb", D.area>0 ? "कुल "+hdTanks(D.full,D.remW) : S.tank+" लीटर टंकी"); },
+  cap:k=>{ const D=hdInfo(), r=D.r, A=v=>amt(v,r.u), from=r.from ? "यह दवा आपके जिले की सिफारिश में नहीं है; यह "+ZAREA[r.from]+" जिलों की सिफारिश है।" : "";
+   if(k==="prep") return {t:"तैयारी", p:"छिड़काव से पहले दस्ताने, मास्क, चश्मा और पूरी बाँह के कपड़े पहनें। स्प्रेयर में फ्लैट फैन या फ्लड जेट नोजल लगाएँ और पहले सादे पानी से चलाकर देख लें कि कहीं से रिसाव न हो।"};
+   if(k==="mix"){ const tiny=D.full>=1 && D.perTank<2 && S.tank<100; let p, rows=[];
+    if(D.full<1 && D.area>0){ p="आपके खेत के लिए केवल "+num(D.water)+" लीटर पानी चाहिए। टंकी में आधा पानी भरें, "+r.name+" "+A(D.total)+" सिरिंज या नपने से नापकर डालें, फिर "+num(D.water)+" लीटर तक पानी भरकर डंडे से अच्छी तरह मिलाएँ।"; rows=[["पूरी जमीन के लिए कुल दवा",A(D.total)],["पानी",num(D.water)+" लीटर"]]; }
+    else if(tiny){ p="दवा की मात्रा बहुत कम है, इसलिए पहले कुल "+A(D.total)+" "+r.name+" को 1 लीटर पानी में घोल लें। फिर हर टंकी में आधा पानी भरकर इस घोल का "+num(1000/D.tanks)+" मिली डालें, टंकी "+S.tank+" लीटर तक भरें और डंडे से मिलाएँ।"; rows=[["कुल दवा, 1 लीटर पानी में",A(D.total)],["हर टंकी में यह घोल",num(1000/D.tanks)+" मिली"]]; }
+    else { p="टंकी में आधा साफ पानी भरें। फिर "+r.name+" "+A(D.perTank)+" सिरिंज या नपने से नापकर डालें। टंकी "+S.tank+" लीटर तक भरें और डंडे से अच्छी तरह मिलाएँ।"; rows=[["हर "+S.tank+" लीटर टंकी में",A(D.perTank)]];
+     if(D.remW>0) rows.push(["आखिरी टंकी: "+num(D.remW)+" लीटर पानी में",A(D.perL*D.remW)]); if(D.area>0) rows.push(["पूरी जमीन के लिए कुल दवा",A(D.total)]); }
+    if(D.tk==="g" && D.c.notes.some(n=>/अमोनियम सल्फेट/.test(n))){ const g=Math.round(S.tank*10); p+=" ग्लाइफोसेट के घोल में अमोनियम सल्फेट भी मिलाएँ: हर "+S.tank+" लीटर टंकी में "+amt(g,"g")+"।"; rows.push(["अमोनियम सल्फेट, हर टंकी में",amt(g,"g")]); }
+    return {t:"घोल बनाना", p:p, rows:rows, note:from}; }
+   if(k==="when"){ const p= D.pre
+     ? "कब छिड़कें: "+r.when+"। उस समय जमीन की ऊपरी सतह पर नमी होनी चाहिए। तेज हवा चल रही हो या बारिश आने वाली हो तो न छिड़कें; ऊपर “आज छिड़काव के लिए मौसम” देख लें।"
+     : D.tk==="g" ? "कब छिड़कें: "+r.when+"। ग्लाइफोसेट की मात्रा नापकर ही डालें; थोड़ी भी अधिक मात्रा से फसल जल जाती है। पाले का डर हो, तेज हवा चल रही हो या बारिश आने वाली हो तो न छिड़कें; ऊपर “आज छिड़काव के लिए मौसम” देख लें।"
+     : "कब छिड़कें: "+r.when+"। खड़ी फसल में दवा तब डालें जब खरपतवार 2 से 4 पत्ती के हों। पाले का डर हो, तेज हवा चल रही हो या बारिश आने वाली हो तो न छिड़कें; ऊपर “आज छिड़काव के लिए मौसम” देख लें।";
+    return {t:"कब छिड़कें", p:p, note:from}; }
+   if(k==="spray"){ const tk = D.area>0 ? (D.full<1 ? " आपकी "+num(D.area)+" "+D.u.name+" जमीन में "+num(D.water)+" लीटर घोल लगेगा, एक टंकी से कम।" : " आपकी "+num(D.area)+" "+D.u.name+" जमीन में कुल "+num(D.water)+" लीटर घोल लगेगा, यानी "+hdTanks(D.full,D.remW)+"।") : "";
+    const big=S.tank>=100, p=(big ? "ट्रैक्टर स्प्रेयर की चाल और बूम की ऊँचाई एक जैसी रखें।" : D.pre ? "नोजल को जमीन से एक जैसी ऊँचाई पर रखें और एक जैसी चाल से चलें। बुवाई के बाद वाली दवा छिड़कते समय पीछे की ओर चलें, ताकि छिड़की हुई जमीन पर पैर न पड़ें।" : "नोजल को खरपतवार से एक जैसी ऊँचाई पर रखें और एक जैसी चाल से चलें, ताकि पूरे खेत में दवा एकसार पड़े।")+" एक ही जगह दोबारा न छिड़कें, दोहरा छिड़काव फसल को नुकसान करता है।"+tk;
+    return {t:"छिड़काव", p:p, rows: D.area>0 ? [["कुल घोल",num(D.water)+" लीटर ("+S.water+" लीटर प्रति हेक्टेयर)"],["टंकियाँ ("+S.tank+" लीटर)",hdTanks(D.full,D.remW)]] : []}; }
+   const end="दवा के खाली डिब्बे गड्ढे में दबाएँ और साबुन से नहाएँ। दवा के 30 से 45 दिन बाद एक निराई-गुड़ाई जरूर करें।";
+   if(!D.tk) return {t:"बाद में", p:"छिड़काव के बाद टंकी को दो बार साफ पानी से, फिर कपड़े धोने के सोडे के घोल (15 लीटर में 75 ग्राम) से और आखिर में फिर साफ पानी से धोएँ। "+end};
+   const nm=D.tk==="g"?"ग्लाइफोसेट":"2,4-D", rows=[["सोडा, हर 15 लीटर पानी में","75 ग्राम"]];
+   if(D.tk!=="g") rows.push(["सोडे का घोल टंकी में रखें","कम से कम 2 घंटे"]); if(D.tk==="e") rows.push(["मिट्टी का तेल, हर 15 लीटर में","600 मिली"]);
+   return {t:"बाद में: "+nm+" की टंकी की सफाई", rows:rows, note:"पूरा तरीका नीचे इस दवा के कार्ड में “इस दवा के बाद टंकी कैसे साफ करें” में है।",
+    p:"छिड़काव खत्म होते ही बचा घोल उसी खेत में छिड़क दें। टंकी को दो बार साफ पानी से धोएँ। फिर 15 लीटर पानी में 75 ग्राम कपड़े धोने का सोडा घोलकर टंकी भरें और थोड़ा घोल नोजल से निकालें"+(D.tk==="g"?", फिर बाकी भी निकाल दें।":"; बाकी घोल कम से कम 2 घंटे, हो सके तो रात भर टंकी में रहने दें।")+(D.tk==="e"?" यह दवा तेल वाली है, इसलिए सोडे के घोल में 600 मिली मिट्टी का तेल और एक चम्मच कपड़े धोने का पाउडर भी मिलाएँ।":"")+" नोजल और छलनी अलग से धोकर आखिर में दो बार साफ पानी से धोएँ। "+(D.tk==="g" ? "धोने के बाद ही यह टंकी किसी दूसरी दवा या फसल के लिए काम में लें; हो सके तो ग्लाइफोसेट के लिए अलग टंकी रखें। " : "यह टंकी सरसों, चना, जीरा या सब्जी पर न चलाएँ; हो सके तो 2,4-D के लिए अलग टंकी रखें। ")+end}; }});
+ se.onchange=()=>{ HD.sel=+se.value; S.hdr[c.name]=rows[HD.sel].name; save(); HD.api.refresh(); };
+ return card;
 }
 
 /* ================= साझा सुविधाएँ: भेजना, सुनना, पर्ची, खर्च, मौसम ================= */
@@ -2204,7 +2458,7 @@ function shareRow(lines){
 let SPK=null;
 // पढ़ने लायक सादी हिंदी: चिह्नों, अंग्रेजी अक्षरों और छोटे रूपों की जगह पूरे शब्द
 const SAY_LAT={A:"ए",B:"बी",C:"सी",D:"डी",E:"ई",F:"एफ",G:"जी",H:"एच",I:"आई",J:"जे",K:"के",L:"एल",M:"एम",N:"एन",O:"ओ",P:"पी",Q:"क्यू",R:"आर",S:"एस",T:"टी",U:"यू",V:"वी",W:"डब्ल्यू",X:"एक्स",Y:"वाई",Z:"ज़ेड"};
-function sayable(t){ return String(t).replace(/%/g," प्रतिशत ").replace(/\|/g,"। ").replace(/₹/g," रुपये ")
+function sayable(t){ return String(t).replace(/2,4-D/g,"टू फोर डी").replace(/%/g," प्रतिशत ").replace(/\|/g,"। ").replace(/₹/g," रुपये ")
  .replace(/(\d[\d.]*)\s*[-–]\s*(\d[\d.]*)(?=\s+[\u0900-\u097F])/g,(m,a,b,i,str)=>/[\d\-–.]/.test(str.charAt(i-1)||"") ? m : a+" से "+b).replace(/\s\+\s/g," और ").replace(/×/g," गुणा ").replace(/\s=\s/g," बराबर ")
  .replace(/\b[A-Z]{1,6}\b/g,w=>" "+w.split("").map(c=>SAY_LAT[c]).join(" ")+" ")
  .replace(/(किलो|ग्राम|मिली|मिलीलीटर|लीटर|क्विंटल|टन|पैकेट)\s*\/\s*(हे\.?|हेक्टेयर|बीघा|एकड़|किलो|लीटर|टंकी)/g,"$1 प्रति $2").replace(/(^|[\s(])हे\.(?=$|[\s)।,])/g,"$1हेक्टेयर")
@@ -2346,6 +2600,32 @@ function weedFilter(crop){
  return f;
 }
 
+/* ---- 2,4-D या ग्लाइफोसेट के बाद टंकी की सफाई (खरपतवार, कीट-रोग, खाद और कमी के लक्षण टैब; 2,4-D और ग्लाइफोसेट के हर कार्ड में) ----
+ स्रोत: PAU रबी पैकेज (छिड़काव के बाद पंप को पहले पानी, फिर 0.5% कपड़े धोने के सोडे से धोएँ; हो सके तो खरपतवारनाशी का पंप अलग रखें);
+ NSW DPI "Cleaning spray equipment" (2,4-D एस्टर: 100 लीटर में 500 ग्राम सोडा + 4 लीटर मिट्टी का तेल + 125 ग्राम डिटर्जेंट, कम से कम 2 घंटे या रात भर);
+ Cornell NRCCA (2,4-D लवण या अमाइन: सोडे का घोल कम से कम 2 घंटे); PNW Weed Management Handbook (तीन बार धुलाई, नोजल-छलनी अलग से, धुली टंकी से सादा पानी छिड़ककर जाँच);
+ UF/IFAS PI291 (बचा घोल रात भर टंकी में न छोड़ें)। k: "e" 2,4-D एस्टर, "d" 2,4-D लवण या अमाइन, "g" ग्लाइफोसेट, "" सब एक साथ। */
+function tankSteps(k){
+ const L=[["छिड़काव खत्म होते ही","बचा घोल उसी खेत में छिड़क दें। घोल टंकी में रात भर न छोड़ें।"],
+  ["दो बार साफ पानी","टंकी में साफ पानी भरकर हिलाएँ और नोजल से चलाकर निकाल दें। ऐसा दो बार करें।"],
+  ["सोडे का घोल","15 लीटर पानी में 75 ग्राम कपड़े धोने का सोडा घोलकर टंकी भरें और थोड़ा घोल नोजल से निकालें। "+(k==="g" ? "फिर बाकी घोल भी नोजल से निकाल दें।" : k ? "बाकी घोल टंकी में कम से कम 2 घंटे, हो सके तो रात भर रहने दें, फिर निकाल दें।" : "2,4-D के बाद यह घोल टंकी में कम से कम 2 घंटे, हो सके तो रात भर रहने दें; ग्लाइफोसेट के बाद तुरंत निकाल सकते हैं।")]];
+ if(k==="e"||k==="") L.push([k?"यह दवा तेल वाली (एस्टर) है":"2,4-D एथिल एस्टर (EC) के बाद","सोडे के इसी घोल में 600 मिली मिट्टी का तेल और एक चम्मच (लगभग 20 ग्राम) कपड़े धोने का पाउडर भी मिलाएँ।"]);
+ L.push(["नोजल और छलनी","नोजल, छलनी और ढक्कन खोलकर अलग से धोएँ।"],
+  ["फिर दो बार पानी","आखिर में साफ पानी से दो बार धोकर नोजल से चलाएँ।"],
+  ["धुलाई का पानी","कुएँ, नाली, तालाब या दूसरी फसल के पास न डालें। उसी फसल के खेत में छिड़कें जिसमें यह दवा डाली थी, या खाली जमीन में गड्ढे में डालें।"],
+  ["अलग टंकी","हो सके तो 2,4-D और ग्लाइफोसेट के लिए अलग टंकी रखें और उस पर निशान लगा दें। वही टंकी सरसों, चना, जीरा या सब्जी पर चलानी पड़े तो ऊपर के तरीके से धोएँ और पहले कुछ पौधों पर उससे सादा पानी छिड़ककर देख लें।"]);
+ return L;
+}
+function tankClean(k, title){
+ const d=el("details","tclean"), L=tankSteps(k);
+ d.appendChild(el("summary",null,title||"2,4-D या ग्लाइफोसेट के बाद टंकी कैसे साफ करें"));
+ const ol=el("ol"); L.forEach(x=>{ const li=el("li"); li.appendChild(el("b",null,x[0]+": ")); li.appendChild(document.createTextNode(x[1])); ol.appendChild(li); }); d.appendChild(ol);
+ d.appendChild(el("div","tcn","मात्रा 15 लीटर टंकी की है, यानी हर लीटर पानी में 5 ग्राम सोडा"+(k==="e"||k===""?" और 40 मिली मिट्टी का तेल":"")+"। बड़ी टंकी में उसी हिसाब से बढ़ाएँ।"));
+ const a=el("div","acts"); a.appendChild(speakBtn(()=>(title||"2,4-D या ग्लाइफोसेट के बाद टंकी कैसे साफ करें")+"। "+L.map(x=>x[0]+": "+x[1]).join(" "))); d.appendChild(a);
+ return d;
+}
+document.querySelectorAll("[data-tc]").forEach(x=>x.appendChild(tankClean("")));
+
 /* ---- बड़े अक्षर ---- */
 function bigSet(){ document.body.classList.toggle("bigtext", !!S.big); $("bigBtn").setAttribute("aria-pressed", String(!!S.big)); }
 $("bigBtn").onclick=()=>{ S.big=!S.big; bigSet(); save(); };
@@ -2363,9 +2643,9 @@ const DIST=[["अजमेर",26.45,74.64],["अलवर",27.55,76.6],["उद
 const WXD={"बीकानेर":[28.02,73.31],"जैसलमेर":[26.92,70.91],"चूरू (पश्चिमी)":[28.08,74.62,"रतनगढ़ (चूरू)"],"चूरू (पूर्वी)":[28.3,74.97,"चूरू"],"सीकर":[27.61,75.14],"झुंझुनूं":[28.13,75.4],"नागौर":[27.2,73.73],"डीडवाना-कुचामन":[27.4,74.57,"डीडवाना"],
  "बाड़मेर":[25.75,71.39],"बालोतरा":[25.83,72.24],"जोधपुर":[26.24,73.02],"फलौदी":[27.13,72.37],"श्रीगंगानगर":[29.9,73.88],"हनुमानगढ़":[29.58,74.33],"जयपुर":[26.91,75.79],"अजमेर":[26.45,74.64],"टोंक":[26.17,75.79],"दौसा":[26.89,76.34],"ब्यावर":[26.1,74.32],"कोटपूतली-बहरोड़":[27.7,76.2,"कोटपूतली"],
  "बांसवाड़ा":[23.55,74.44],"डूंगरपुर":[23.84,73.71],"प्रतापगढ़":[24.03,74.78],"सलूम्बर":[24.14,74.04],"उदयपुर":[24.58,73.71],"चित्तौड़गढ़":[24.88,74.63]};
-/* खड़ी फसल वाली (उगने के बाद की) खरपतवारनाशी: दिन का तापमान कम से कम 60°F यानी लगभग 16°C (NDSU Extension, "Temperature and Herbicide Application Questions");
-   पाले की आशंका में न छिड़कें (SDSU Extension, "Temperature and Herbicide Performance")। पाले के लिए 4°C की सीमा ऐप की अपनी सावधानी है। */
-const WX_POST_MIN=16, WX_FROST=4;
+/* खड़ी फसल वाली (उगने के बाद की) खरपतवारनाशी: पाले की आशंका में न छिड़कें (SDSU Extension, "Temperature and Herbicide Performance")।
+   पाले के लिए 4°C की सीमा ऐप की अपनी सावधानी है। (दिन के तापमान की कोई निचली सीमा अब नहीं दिखती।) */
+const WX_FROST=4;
 function wxAuto(){
  // "देखें" दबाने पर: पहले से दी हुई अपनी जगह, नहीं तो चुना हुआ जिला। दोनों न हों तो किसान खुद चुनता है।
  if(S.wx && S.wx.label==="आपकी जगह"){ wxLoad(S.wx.lat,S.wx.lon,"आपकी जगह"); return true; }
@@ -2398,29 +2678,23 @@ function wxShow(j,label){
   v.appendChild(el("b",null, dusk ? (herb ? "दिन ढलने वाला है, खरपतवारनाशी कल दिन में छिड़कें" : "दिन ढलने वाला है, उजाला रहते पूरा हो तभी छिड़कें") : (herb ? "अभी अँधेरा है, खरपतवारनाशी अभी न छिड़कें" : "अभी अँधेरा है, छिड़काव अभी न करें")));
   v.appendChild(el("small",null, herb ? "खरपतवारनाशी दिन के उजाले में और साफ मौसम में छिड़कें, ताकि पूरा खेत बराबर भीगे। खड़ी फसल में छिड़की जाने वाली दवा रात में बिल्कुल न छिड़कें। दिन का अच्छा समय नीचे लिखा है।" : "छिड़काव दिन के उजाले में करें। फूल वाली फसल में कीटनाशी शाम को, दिन ढलने से पहले छिड़कें। दिन का अच्छा समय नीचे लिखा है।"));
  } else {
-  const cold = herb && J.s!=="bad" && J.temp<WX_POST_MIN;
-  if(cold){ v.className="wxv warn";
-   v.appendChild(el("b",null,"खड़ी फसल वाली खरपतवारनाशी के लिए अभी ठंड है"));
-   v.appendChild(el("small",null,"अभी तापमान "+Math.round(J.temp)+"°C है। उगे हुए खरपतवार पर छिड़की जाने वाली दवा तब छिड़कें जब दिन का तापमान "+WX_POST_MIN+"°C से ऊपर हो; ठंड में खरपतवार धीरे मरते हैं। बुवाई के तुरंत बाद मिट्टी पर छिड़की जाने वाली दवा अभी छिड़क सकते हैं।"+(J.why.length?" "+J.why.join("; ")+"।":"")));
-  } else {
-   v.appendChild(el("b",null, J.s==="good" ? "अभी छिड़काव कर सकते हैं" : J.s==="warn" ? "अभी छिड़काव सावधानी से करें" : "अभी छिड़काव न करें"));
-   if(J.why.length) v.appendChild(el("small",null,J.why.join("; ")+"।"));
-  }
+  v.appendChild(el("b",null, J.s==="good" ? "अभी छिड़काव कर सकते हैं" : J.s==="warn" ? "अभी छिड़काव सावधानी से करें" : "अभी छिड़काव न करें"));
+  if(J.why.length) v.appendChild(el("small",null,J.why.join("; ")+"।"));
  }
  out.appendChild(v);
  const t=el("div","sum wxs");
  [["हवा",num(J.wind)+" किमी/घंटा"],["6 घंटे में बारिश",Math.round(J.rp)+"% संभावना"],["तापमान",Math.round(J.temp)+"°C"]].forEach(x=>{ const d=el("div","tile"); d.appendChild(el("small",null,x[0])); d.appendChild(el("b","num",x[1])); t.appendChild(d); });
  out.appendChild(t);
- const days={}, post={}; const order=[];
- for(let i=i0;i<H.time.length;i++){ const day=H.time[i].slice(0,10), h=+H.time[i].slice(11,13); if(!days[day]){ days[day]=[]; post[day]=[]; order.push(day); } const q=wxJudge(H,i); if(q.day && q.s==="good"){ days[day].push(h); if(q.temp>=WX_POST_MIN) post[day].push(h); } }
+ const days={}; const order=[];
+ for(let i=i0;i<H.time.length;i++){ const day=H.time[i].slice(0,10), h=+H.time[i].slice(11,13); if(!days[day]){ days[day]=[]; order.push(day); } const q=wxJudge(H,i); if(q.day && q.s==="good") days[day].push(h); }
  const today=H.time[i0].slice(0,10);
  const rtxt=hs=>{ const rg=[]; let a=null,p=null; hs.forEach(h=>{ if(a==null){a=h;p=h;} else if(h===p+1){p=h;} else { rg.push([a,p]); a=h;p=h; } }); if(a!=null) rg.push([a,p]); return rg.map(r=>hourTxt(r[0])+" से "+hourTxt(r[1]+1)+" बजे").join(", "); };
  order.slice(0,2).forEach(day=>{ const g=rtxt(days[day]), nm=(day===today?"आज":"कल");
   const d=el("div","wxd"); d.appendChild(el("b",null,nm+" छिड़काव का अच्छा समय: ")); d.appendChild(document.createTextNode(g || (day===today ? "आज दिन का कोई अच्छा समय नहीं बचा" : "दिन में कोई अच्छा समय नहीं दिख रहा"))); out.appendChild(d);
-  if(herb && g){ const pt=rtxt(post[day]); if(pt!==g){ const e=el("div","wxd"); e.appendChild(el("b",null,nm+" खड़ी फसल वाली दवा के लिए ("+WX_POST_MIN+"°C से ऊपर): ")); e.appendChild(document.createTextNode(pt || "तापमान "+WX_POST_MIN+"°C से ऊपर नहीं दिख रहा")); out.appendChild(e); } } });
+ });
  if(herb){ let mn=99; for(let i=i0;i<Math.min(i0+24,H.time.length);i++) mn=Math.min(mn,H.temperature_2m[i]);
   if(mn<=WX_FROST){ const f=el("div","wxv warn"); f.appendChild(el("b",null,"पाले का खतरा")); f.appendChild(el("small",null,"अगले 24 घंटे में तापमान "+Math.round(mn)+"°C तक गिर सकता है। पाला पड़ने की आशंका हो तो खड़ी फसल में खरपतवारनाशी न छिड़कें।")); out.appendChild(f); } }
- out.appendChild(el("div","wxn",label.replace(/ जिला$/," जिले")+" का पूर्वानुमान। नियम: दिन का उजाला हो, हवा 3 से 15 किमी/घंटा हो और अगले 6 घंटे में बारिश की संभावना 40% से कम हो। दवा का लेबल बारिश के बारे में जो कहे वही मानें। "+(herb ? "खरपतवारनाशी साफ मौसम में, दिन में ही छिड़कें। खड़ी फसल में छिड़की जाने वाली दवा के लिए दिन का तापमान "+WX_POST_MIN+"°C से ऊपर हो।" : "फूल वाली फसल में कीटनाशी शाम को, दिन ढलने से पहले छिड़कें।")+" मौसम के आँकड़े: Open-Meteo.com"));
+ out.appendChild(el("div","wxn",label.replace(/ जिला$/," जिले")+" का पूर्वानुमान। नियम: दिन का उजाला हो, हवा 3 से 15 किमी/घंटा हो और अगले 6 घंटे में बारिश की संभावना 40% से कम हो। दवा का लेबल बारिश के बारे में जो कहे वही मानें। "+(herb ? "खरपतवारनाशी साफ मौसम में, दिन में ही छिड़कें।" : "फूल वाली फसल में कीटनाशी शाम को, दिन ढलने से पहले छिड़कें।")+" मौसम के आँकड़े: Open-Meteo.com"));
 }
 function wxLoad(lat,lon,label){
  const out=$("wxOut"); out.textContent="मौसम देखा जा रहा है...";
@@ -3496,6 +3770,7 @@ ZD["1A"]["रिजका"]={
   time:[["बुवाई","अक्टूबर के दूसरे पखवाड़े से दिसंबर के पहले सप्ताह तक (अक्टूबर का दूसरा पखवाड़ा सबसे अच्छा)"]],
   seed:[["",20,25]],
   space:"कतार से कतार 20-25 सेमी। एक बार बोने पर 2-3 साल चारा मिलता है।",
+  treat:["राइजोबियम कल्चर: एक हेक्टेयर के बीज के लिए 600 ग्राम कल्चर को 250 ग्राम गुड़ के घोल में मिलाकर बीज उपचारित करें और बोएँ।"],
   irr:[[null,null,"अंकुरण के बाद हल्की सिंचाई; अगली दो सिंचाई 5-7 दिन के अंतर पर"]],
   irrNote:"बाद की सिंचाई जरूरत के अनुसार। हर कटाई के बाद सिंचाई जरूर करें।",
   ev:[[60,60,"पहली कटाई"],[90,95,"दूसरी कटाई (पहली के 30-35 दिन बाद)"]],
@@ -3857,6 +4132,7 @@ ZD["1B"]["बरसीम"]={
   seed:[["",24,28]],
   seedNote:"यानी 6-7 किलो शुद्ध बीज प्रति बीघा। जल्दी चारा लेने के लिए 500 ग्राम सरसों प्रति बीघा साथ मिलाकर बोएँ।",
   space:"तैयार क्यारियों में खड़े पानी में छिटककर बोएँ। नई जमीन में बीज को कल्चर से उपचारित करें: एक बीघा के बीज के लिए एक पैकेट, 125 ग्राम गुड़ के ठंडे घोल में। कल्चर न मिले तो पुराने बरसीम वाले खेत की 2-3 क्विंटल मिट्टी प्रति बीघा छिड़कें।",
+  treat:["नई जमीन में बीज को बरसीम कल्चर से उपचारित करें: एक हेक्टेयर के बीज के लिए लगभग चार पैकेट कल्चर और लगभग 500 ग्राम गुड़ (राज्य की सिफारिश में एक बीघा के बीज के लिए एक पैकेट और 125 ग्राम गुड़ लिखा है)। गुड़ का घोल गरम पानी में बनाकर ठंडा करें, उसमें कल्चर मिलाएँ, बीज पर चढ़ाएँ और छाया में सुखाकर बोएँ।"],
   irr:[[0,0,"बुवाई के तुरंत बाद पानी"]],
   irrNote:"कुल 8-10 सिंचाई लगती हैं: सर्दियों में 15-20 दिन और गर्मियों में 8-10 दिन के अंतर पर।"}
 };
@@ -4033,6 +4309,7 @@ ZD["3A"]["मसूर"]={
   time:[["बुवाई","अक्टूबर के पहले सप्ताह से मध्य अक्टूबर तक"]],
   seed:[["",60,60]],
   space:"कतार से कतार 30 सेमी, पौधों के बीच 15 सेमी।",
+  treat:["बीज को राइजोबियम, PSB और PGPR कल्चर से उपचारित करें; साथ में एक ग्राम अमोनियम मोलिब्डेट प्रति किलो बीज।"],
   irr:[[40,45,"एक सिंचाई"]],
   irrNote:"हल्की भूमि में 3 या 4 सिंचाई लगती हैं।",
   ev:[]}
@@ -4131,6 +4408,7 @@ ZD["3A"]["मटर (दाना)"]={
   time:[["बुवाई","10 से 25 अक्टूबर; 15 नवंबर तक बोई जा सकती है"]],
   seed:[["",80,100]],
   space:"कतार से कतार 30 सेमी, पौधे से पौधे 8-10 सेमी। गहरी बुवाई न करें, खासकर जब नमी अधिक हो। बुवाई के समय भूमि का तापमान लगभग 22 डिग्री हो।",
+  treat:["बीज को राइजोबियम कल्चर से उपचारित करके बोएँ; जिस खेत में पिछले साल मटर ली हो, वहाँ जरूरी नहीं। पानी गरम करके 300 ग्राम गुड़ का घोल बनाएँ, ठंडा होने पर उसमें 3 पैकेट कल्चर मिलाएँ, बीज पर चढ़ाएँ और छाया में सुखाकर बोएँ।"],
   irr:[[45,45,"पहली सिंचाई"],[null,null,"दूसरी सिंचाई: फली आने पर"]],
   ev:[[30,30,"निराई-गुड़ाई"]]}
 };
@@ -4149,6 +4427,7 @@ ZD["3A"]["रिजका"]={
   seed:[["छिटककर बुवाई",20,25],["सीड ड्रिल से कतारों में",15,15]],
   seedNote:"बीज का छिलका कठोर होता है; 6-8 घंटे पानी में भिगोकर, फिर राइजोबियम कल्चर (600 ग्राम, 250-300 ग्राम गुड़ के घोल में) मिलाकर बोएँ। शुरू की कटाइयों में अधिक चारे के लिए करीब 2 किलो सरसों साथ मिला सकते हैं।",
   space:"कतार से कतार 20-25 सेमी, बीज 2-3 सेमी गहरा। गर्मी में पानी की बचत और बरसात में जल निकास के लिए 30 सेमी ऊँची मेड़ों पर बोएँ।",
+  treat:["राइजोबियम कल्चर: एक हेक्टेयर के बीज के लिए 600 ग्राम (तीन पैकेट)। 250 से 300 ग्राम गुड़ जरूरत भर पानी में गरम करके घोलें, ठंडा होने पर कल्चर मिलाएँ, बीज पर एकसार परत चढ़ाएँ और छाया में सुखाकर जल्दी बोएँ। कल्चर न मिले तो पिछले साल के रिजका वाले खेत की ऊपरी परत की 4 क्विंटल मिट्टी प्रति हेक्टेयर आखिरी जुताई पर मिलाएँ।"],
   irr:[[null,null,"पौधे निकल आने पर हल्की सिंचाई; अगली दो सिंचाई 5-7 दिन के अंतर पर"]],
   irrNote:"हल्की मिट्टी में सर्दियों में 10-12 दिन और गर्मियों में 5-7 दिन के अंतर पर; भारी मिट्टी में सर्दियों में 20-25 दिन और गर्मियों में 10-15 दिन के अंतर पर सिंचाई करें। जल निकास अच्छा रखें।",
   ev:[[55,60,"पहली कटाई"]],
@@ -4168,6 +4447,7 @@ ZD["3A"]["बरसीम"]={
   seed:[["सामान्य",25,30],["जल्दी या देर से बुवाई",35,35]],
   seedNote:"पहली बार बरसीम बोएँ तो बीज को राइजोबियम कल्चर से उपचारित करें (तीन पैकेट, 250-300 ग्राम गुड़ के घोल में)। कल्चर न मिले तो पुराने बरसीम वाले खेत की 4 क्विंटल मिट्टी बिखेरें।",
   space:"समतल क्यारियों में पानी भरकर, 1-1.5 सेमी पानी रहने पर बीज छिड़कें; या सूखी क्यारी में छिड़ककर रेक चलाएँ और 5-7 सेमी पानी भरें।",
+  treat:["पहली बार बरसीम बो रहे हों तो राइजोबियम कल्चर जरूरी: 250-300 ग्राम गुड़ जरूरत भर पानी में गरम करके घोलें, ठंडा होने पर तीन पैकेट कल्चर मिलाएँ और एक हेक्टेयर के बीज पर एकसार परत चढ़ाएँ। छाया में सुखाकर बोएँ। कल्चर न मिले तो पिछले साल के बरसीम वाले खेत की ऊपर की 5-6 सेमी की 4 क्विंटल मिट्टी खेत में बिखेरें।"],
   irr:[[4,5,"बुवाई के बाद 4-5 दिन के अंतर पर 2-3 सिंचाई"]],
   irrNote:"इसके बाद सर्दी में 10 दिन के अंतर पर सिंचाई करें।",
   ev:[[50,55,"पहली कटाई"]],
@@ -4371,6 +4651,7 @@ ZD["4B"]["चना"]={
   time:[["असिंचित","अक्टूबर के पहले सप्ताह तक"],["सिंचित","20 अक्टूबर तक"]],
   seed:[["",70,80]],
   space:"कतार से कतार 30 सेमी। सिंचित खेत में बीज 5-7 सेमी और बारानी में नमी के अनुसार 7-10 सेमी गहरा।",
+  treat:["राइजोबियम और PSB कल्चर: एक हेक्टेयर के बीज के लिए तीन-तीन पैकेट। पानी गरम करके गुड़ घोलें, घोल ठंडा होने पर कल्चर मिलाएँ, बीज पर चढ़ाएँ और छाया में सुखाकर जल्दी बोएँ।"],
   irr:[[40,45,"पहली सिंचाई: फूल आने से पहले"]],
   irrNote:"एक ही सिंचाई मिले तो 60 दिन बाद दें।",
   ev:[[25,35,"पहली निराई-गुड़ाई"]]}
@@ -4436,6 +4717,7 @@ ZD["4B"]["मटर (दाना)"]={
   time:[["बुवाई","15 अक्टूबर से 15 नवंबर"]],
   seed:[["",80,100]],
   space:"कतार से कतार 30 सेमी, पौधे से पौधे 8-10 सेमी। नमी अधिक हो तो गहरी बुवाई न करें।",
+  treat:["बीज को राइजोबियम कल्चर से उपचारित करके बोएँ; जिस खेत में पिछले साल मटर ली हो, वहाँ जरूरी नहीं। पानी गरम करके 300 ग्राम गुड़ का घोल बनाएँ, ठंडा होने पर कल्चर मिलाएँ, बीज पर चढ़ाएँ और छाया में सुखाकर बोएँ।"],
   irr:[[45,45,"पहली सिंचाई"],[null,null,"दूसरी सिंचाई: फली आने पर"]],
   ev:[[30,30,"निराई-गुड़ाई"]]}
 };
@@ -4457,6 +4739,7 @@ ZD["4B"]["मसूर"]={
   time:[["बुवाई","मध्य अक्टूबर से मध्य नवंबर; दिसंबर तक भी बोई जा सकती है, पर उपज घटती है"]],
   seed:[["",60,60]],
   space:"कतार से कतार 30 सेमी, पौधों के बीच 15 सेमी।",
+  treat:["राइजोबियम कल्चर: एक हेक्टेयर के बीज के लिए चार पैकेट। पानी गरम करके 300 ग्राम गुड़ का घोल बनाएँ, ठंडा होने पर कल्चर मिलाएँ, बीज पर चढ़ाएँ और छाया में सुखाकर जल्दी बोएँ।"],
   irr:[[45,60,"एक सिंचाई"]],
   ev:[]}
 };
@@ -4905,6 +5188,7 @@ ZD["2A"]["रिजका"]={
   seed:[["छिटककर बुवाई",20,25],["कतारों में (सीड ड्रिल से)",15,15]],
   seedNote:"बीज का छिलका कठोर होता है; 6-8 घंटे पानी में भिगोकर, फिर कल्चर मिलाकर बोएँ। शुरू की कटाइयों में अधिक चारे के लिए करीब 2 किलो सरसों मिलाकर बो सकते हैं।",
   space:"कतार से कतार 20-25 सेमी, बीज 2-3 सेमी गहरा। एक बार बोने पर लगभग तीन साल चारा मिलता है।",
+  treat:["राइजोबियम कल्चर: एक हेक्टेयर के बीज के लिए 600 ग्राम (तीन पैकेट)। 250 से 300 ग्राम गुड़ जरूरत भर पानी में गरम करके घोलें, ठंडा होने पर कल्चर मिलाएँ, बीज पर एकसार परत चढ़ाएँ और छाया में सुखाकर जल्दी बोएँ। कल्चर न मिले तो पिछले साल के रिजका वाले खेत की ऊपरी परत की 4 क्विंटल मिट्टी प्रति हेक्टेयर आखिरी जुताई पर मिलाएँ।"],
   irr:[[null,null,"अंकुरण के बाद हल्की सिंचाई; अगली दो सिंचाई 5-7 दिन के अंतर पर"]],
   irrNote:"हल्की मिट्टी में सर्दियों में 10-12 दिन, बसंत में 7-8 दिन और गर्मियों में 5-7 दिन के अंतर पर सिंचाई करें; भारी मिट्टी में सर्दियों में 20-25, बसंत में 15-20 और गर्मियों में 10-15 दिन के अंतर पर। खेत में पानी भरा न रहे।",
   ev:[[55,60,"पहली कटाई"],[85,95,"दूसरी कटाई (पहली के 30-35 दिन बाद)"]],
@@ -4926,6 +5210,7 @@ ZD["2A"]["बरसीम"]={
   seed:[["सामान्य",25,30],["जल्दी या देर से बुवाई",35,35],["पूसा जायंट किस्म",50,50]],
   seedNote:"खेत में पहली बार बरसीम बोएँ तो बीज को राइजोबियम कल्चर के तीन पैकेट से उपचारित करें (250-300 ग्राम गुड़ के ठंडे घोल में)। कल्चर न मिले तो पिछले साल के बरसीम वाले खेत की ऊपरी सतह की 4 क्विंटल मिट्टी खेत में बिखेरें।",
   space:"समतल क्यारियों में पानी भरकर, पानी गँदला करके 1 से 1.5 सेमी पानी रहने पर बीज छिटकें; या सूखी क्यारियों में छिटककर रेक से मिलाएँ और 5-7 सेमी पानी भर दें।",
+  treat:["पहली बार बरसीम बो रहे हों तो राइजोबियम कल्चर जरूरी: 250-300 ग्राम गुड़ जरूरत भर पानी में गरम करके घोलें, ठंडा होने पर तीन पैकेट कल्चर मिलाएँ और एक हेक्टेयर के बीज पर एकसार परत चढ़ाएँ। छाया में सुखाकर बोएँ। कल्चर न मिले तो पिछले साल के बरसीम वाले खेत की ऊपर की 5-6 सेमी की 4 क्विंटल मिट्टी खेत में बिखेरें।"],
   irr:[[4,5,"बुवाई के बाद पहली सिंचाई"],[8,10,"दूसरी सिंचाई"]],
   irrNote:"बुवाई के बाद 4-5 दिन के अंतर पर 2-3 सिंचाई करें; फिर सर्दियों में 15-20 दिन और गर्मियों में 10 दिन के अंतर पर। जरूरत से ज्यादा पानी न दें।",
   ev:[[50,55,"पहली कटाई"],[80,90,"दूसरी कटाई (30-35 दिन के अंतर पर)"]],
