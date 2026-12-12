@@ -16,7 +16,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);--moist:#9fd2f7;--moist-soft:#143247;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0c140e;--surface:#162119;--ink:#e9f1e6;--muted:#9db1a1;--brand:#1d6a3d;--brand-2:#2c8a52;--brand-ink:#ffffff;--leaf:#84d3a1;--tint:#1f3326;--accent:#f5c63c;--accent-soft:#3b3210;--gold-a:#4d3f0e;--gold-b:#3a300c;--gold-ink:#ffe9a6;--line:#2b3b2f;--warn:#ff8a7d;--warn-soft:#3a1c18;--chip:#213026;--good:#7ad39b;--amber:#f0c541;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px -14px rgba(0,0,0,.8);--moist:#9fd2f7;--moist-soft:#143247;color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:62px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(16px*var(--fs));line-height:1.5}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 40px;display:flex;flex-direction:column;gap:14px}
 button,input,select{font:inherit;color:inherit}
@@ -52,7 +52,7 @@ body.bigtext{--fs:1.2}
  <div class="in">
   <div class="tt">
    <h1>रबी फसल सलाहकार</h1>
-   <p>खरपतवार, खाद-उर्वरक, कीट-रोग और पोषक तत्वों की कमी की पहचान।</p>
+   <p>बुवाई से कटाई तक: किस्में, बीज उपचार, खरपतवार, खाद, सिंचाई और कीट-रोग की सलाह, आपके जिले के अनुसार।</p>
    <ul class="facts"><li>राजस्थान</li><li>19 फसलें</li><li>निःशुल्क</li></ul>
    <div class="hbtns"><button type="button" class="hbtn" id="bigBtn" aria-pressed="false">अ+ बड़े अक्षर</button><button type="button" class="hbtn" id="shareAppBtn">ऐप दूसरों को भेजें</button><button type="button" class="hbtn" id="instBtn" hidden>फोन में ऐप की तरह लगाएँ</button></div>
   </div>
@@ -65,7 +65,15 @@ body.bigtext{--fs:1.2}
 </header>
 
 <style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 12px -12px rgba(15,35,24,.55)}
+.tabs{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabmini{position:fixed;top:0;left:0;right:0;z-index:7;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 12px -12px rgba(15,35,24,.55)}
+.tabmini .in{max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+.tabmini .in::-webkit-scrollbar{display:none}
+.tmb{flex:none;display:flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:var(--surface);color:var(--leaf);border-radius:999px;padding:4px 12px 4px 9px;min-height:40px;font-weight:700;font-size:calc(13.5px*var(--fs));white-space:nowrap;cursor:pointer;font-family:inherit}
+.tmb svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tmb span{color:var(--ink)}
+.tmb[aria-current="true"]{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:#ffd95e;border-color:var(--brand)}
+.tmb[aria-current="true"] span{color:#fff}
 .tabs .in{max-width:720px;margin:0 auto;padding:6px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .tab{grid-column:auto}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid var(--line);background:var(--surface);color:var(--leaf);border-radius:12px;padding:3px 1px 4px;cursor:pointer;font-weight:700;min-height:48px;line-height:1.15;font-size:calc(12.5px*var(--fs))}
@@ -92,6 +100,7 @@ body.bigtext{--fs:1.2}
  <button class="tab" role="tab" type="button" data-tab="yp" id="tab-yp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V9M17 20V5"/><path d="M5 9l4-3 3 2 6-5"/></svg><span>उपज का अंदाजा</span></button>
  <button class="tab" role="tab" type="button" data-tab="fb" id="tab-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span>समस्या या सुझाव</span></button>
 </div></nav>
+<nav class="tabmini" id="tabMini" aria-label="विषय बदलें" hidden><div class="in" id="tabMiniIn"></div></nav>
 
 <main class="wrap">
 
@@ -106,7 +115,7 @@ body.bigtext{--fs:1.2}
 .chip[aria-pressed="true"]{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:var(--brand-ink);border-color:var(--brand);font-weight:700}
 .csub{margin:-4px 0 10px;color:var(--muted);font-size:calc(14.5px*var(--fs));line-height:1.4}
 .crops{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-.step.zc{display:flex;align-items:center;gap:10px;padding:9px 12px}
+.step.zc{display:flex;align-items:center;gap:10px;padding:7px 12px;margin-top:8px}
 .step.zc .sn{width:26px;height:26px;font-size:calc(14px*var(--fs));box-shadow:none}
 .zrow{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .zl{flex:1;min-width:0;line-height:1.3}
@@ -249,7 +258,9 @@ main.gate>:not(#stepCrop):not(#stepZone):not(style){display:none!important}
 .tip.moist{background:var(--moist-soft);color:var(--moist);font-weight:700;border-left:6px solid var(--moist);border-radius:0 8px 8px 0}
 .legend{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:calc(13.5px*var(--fs));line-height:1.45;display:grid;gap:3px;margin:6px 0 4px}
 .legend .tag{margin-left:0;margin-right:4px}
-.big{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:10px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.big div.main{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px}
+@media (min-width:430px){.big{grid-template-columns:1.25fr 1fr 1fr}.big div.main{grid-column:auto;display:block}}
 .big div{border-radius:10px;padding:7px 9px;background:var(--chip);line-height:1.25;min-width:0}
 .big div.main{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:var(--gold-ink)}
 .big div.main small{color:var(--gold-ink);opacity:.82}
@@ -260,10 +271,10 @@ main.gate>:not(#stepCrop):not(#stepZone):not(style){display:none!important}
 @media (min-width:560px){.per{grid-template-columns:repeat(4,1fr)}}
 .per span{color:var(--muted);display:block;font-size:calc(12.5px*var(--fs))}
 details.perd{box-shadow:none;border:0;border-top:1px dashed var(--line);border-radius:0;background:transparent;padding:8px 0 0;margin-top:10px}
-details.perd>summary{font-family:var(--body);font-size:calc(14px*var(--fs));font-weight:700;color:var(--leaf);min-height:30px}
+details.perd>summary{font-family:var(--body);font-size:calc(14px*var(--fs));font-weight:700;color:var(--leaf);padding:9px 0}
 details.perd .per{border-top:0;margin-top:2px;padding-top:4px}
 details.legend{display:block;padding:7px 10px;box-shadow:none}
-details.legend>summary{font-family:var(--body);font-size:calc(13.5px*var(--fs));font-weight:400;color:var(--muted)}
+details.legend>summary{font-family:var(--body);font-size:calc(13.5px*var(--fs));font-weight:400;color:var(--muted);padding:9px 0}
 details.legend>summary .tag{margin:0 3px 0 0}
 details.legend>div{margin-top:5px}
 .tip{margin-top:8px;font-size:calc(14px*var(--fs));background:var(--warn-soft);border-radius:8px;padding:6px 10px}
@@ -282,7 +293,7 @@ details.legend>div{margin-top:5px}
 .pvs p{margin:6px 0 12px;font-size:calc(16px*var(--fs));line-height:1.5}
 .pvs .row{display:flex;flex-wrap:wrap;gap:8px}
 .pvs button{min-height:46px;padding:8px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:calc(16px*var(--fs));cursor:pointer}
-.pvs .go{background:var(--leaf);color:#fff;border:0}
+.pvs .go{background:var(--brand);color:#fff;border:0}
 .pvs .alt{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .pvbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 12px}
 .pvbar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
@@ -291,7 +302,7 @@ details.legend>div{margin-top:5px}
 .mini[aria-pressed="true"]{background:var(--tint);border-color:var(--leaf)}
 .last{margin-top:8px;font-size:calc(14.5px*var(--fs));background:var(--tint);border-radius:8px;padding:6px 10px}
 details.cost{box-shadow:none;border:1px dashed var(--line);border-radius:10px;padding:6px 10px;margin-top:8px}
-details.cost summary{font-family:var(--body);font-size:calc(14.5px*var(--fs))}
+details.cost summary{font-family:var(--body);font-size:calc(14.5px*var(--fs));padding:8px 0}
 .cost .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .cost label{display:block;font-size:calc(12.5px*var(--fs));color:var(--muted)}
 .cost input{display:block;width:100%;margin-top:3px;padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-size:calc(16px*var(--fs));color:var(--ink)}
@@ -460,7 +471,7 @@ details.pd>.pb{padding:2px 14px 12px}
 @keyframes sdFlame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.65)}}
 @keyframes sdSteam{0%{opacity:0;transform:translateY(0)}40%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
 @keyframes sdOut{to{opacity:0;visibility:hidden}}
-.sdst .lb.st{text-anchor:start}.sdst .lb.big{font-size:calc(15px*var(--fs))}
+.sdst .lb.st{text-anchor:start}.sdst .lb.lbg{font-size:calc(15px*var(--fs))}
 .hdst .run .a-fall{animation-iteration-count:2}
 .hdst[data-t="pre"] .vpost,.hdst[data-t="post"] .vpre{display:none}
 .hdst[data-d="d"] .nod,.hdst:not([data-d="d"]) .d24,.hdst:not([data-d="d"]) .dclk{display:none}
@@ -498,7 +509,7 @@ details.pd>.pb{padding:2px 14px 12px}
 @keyframes hdFill2{0%{transform:scaleY(0);fill:#bfe3f7}20%{transform:scaleY(.5);fill:#bfe3f7}74%{transform:scaleY(.5);fill:#bfe3f7}78%{fill:#cfe9bf}100%{transform:scaleY(.95);fill:#cfe9bf}}
 .hdpick{margin:4px 0 8px}
 details.tclean{box-shadow:none;border:1.5px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:8px 12px;margin-top:10px;background:var(--surface)}
-details.tclean>summary{font-family:var(--body);font-size:calc(15.5px*var(--fs));font-weight:700;color:var(--warn);min-height:30px}
+details.tclean>summary{font-family:var(--body);font-size:calc(15.5px*var(--fs));font-weight:700;color:var(--warn);padding:7px 0}
 details.tclean ol{padding-left:20px;margin:8px 0 4px}details.tclean li{margin:5px 0;line-height:1.45}
 .tcn{font-size:calc(13.5px*var(--fs));color:var(--muted);margin:4px 0 2px}
 .sdplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--brand-ink);border:2px solid #fff;border-radius:999px;padding:11px 22px 11px 16px;font:inherit;font-weight:700;font-size:calc(18px*var(--fs));box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
@@ -524,7 +535,7 @@ details.tclean ol{padding-left:20px;margin:8px 0 4px}details.tclean li{margin:5p
 .ststep{margin-top:14px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
 .ststep .fld{margin:8px 0 0}
 #stBox>.fld input{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:calc(18px*var(--fs));min-height:46px}
-.stq{margin-top:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--accent-soft);color:#3a2c00}
+.stq{margin-top:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--accent-soft);color:var(--gold-ink)}
 .stq>div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 12px}
 .stq>div+div{border-top:1px solid var(--line)}
 .stq b{font-size:calc(19px*var(--fs));white-space:nowrap}
@@ -630,7 +641,7 @@ table.gr td.n,table.gr th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <style>
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
-summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:calc(18px*var(--fs));color:var(--leaf)}
+summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:calc(18px*var(--fs));color:var(--leaf);padding:6px 0}
 #restrictBox{border-left:5px solid var(--warn)}
 #restrictBox summary{color:var(--warn)}
 details ol{padding-left:22px;margin:8px 0 2px}
@@ -740,7 +751,7 @@ footer{font-size:calc(13px*var(--fs));color:var(--muted);text-align:center;borde
  <ol class="src" id="srcList"></ol>
 </details>
 <div class="helpbar"><b>किसान कॉल सेंटर: 1800-180-1551</b><span>भारत सरकार की निःशुल्क हेल्पलाइन, सुबह 6 से रात 10 बजे तक।</span><a class="mini" href="tel:18001801551">कॉल करें</a></div>
-<footer><b style="display:block;font-size:calc(14.5px*var(--fs));color:var(--ink);margin-bottom:4px">संकलन: डॉ. ललित कुमार रोलानिया और डॉ. राम लाल जाट</b>1 पक्का बीघा = 2500 वर्ग मी. · 1 कच्चा बीघा = 1000 वर्ग मी. · 1 एकड़ = 4047 वर्ग मी. · 1 हेक्टेयर = 10000 वर्ग मी. · 1 वर्ग मी. = 10.76 वर्ग फुट<br>गिनती के लिए ऐप दिन में एक बार केवल चुनी हुई फसल और जिले का नाम भेजता है; नाम, नंबर या जगह नहीं।</footer>
+<footer><b style="display:block;font-size:calc(14.5px*var(--fs));color:var(--ink);margin-bottom:4px">संकलन: डॉ. ललित कुमार रोलानिया और डॉ. राम लाल जाट</b><span id="unitLine">बीघा का नाप जिले के अनुसार बदलता है · 1 एकड़ = 4047 वर्ग मी. · 1 हेक्टेयर = 10000 वर्ग मी. · 1 वर्ग मी. = 10.76 वर्ग फुट</span><br>गिनती के लिए ऐप दिन में एक बार केवल चुनी हुई फसल और जिले का नाम भेजता है; नाम, नंबर या जगह नहीं।</footer>
 </main>
 <div id="slipBar" hidden><div class="in"><span id="slipCount"></span><a href="#slipBox">पर्ची देखें</a></div></div>
 
@@ -785,6 +796,12 @@ function bighaApply(){
  if(!UNITS.some(x=>x.id===S.unit)) S.unit="pb";
 }
 bighaApply();
+// कार्ड और गिनती में छोटा नाम: "बीघा (127.5 फुट जरीब)" की जगह "बीघा" (पूरा नाम जमीन वाले चरण में दिखता है)
+function uShort(u){ return u && u.bg ? "बीघा" : (u ? u.name : ""); }
+// नीचे की पंक्ति: चुने हुए जिले का बीघा
+function unitLine(){ const e=document.getElementById("unitLine"); if(!e) return; const L=BIGHA[S.dist]||BG_NOLIST;
+ const bg=L.map(x=>"1 बीघा"+(L.length>1?" ("+x[0]+" फुट जरीब)":"")+" = "+Math.round(Math.pow(x[0]*0.3048,2))+" वर्ग मी.").join(" · ");
+ e.textContent=(S.dist ? S.dist+" में "+bg : "बीघा का नाप जिले के अनुसार बदलता है")+" · 1 एकड़ = 4047 वर्ग मी. · 1 हेक्टेयर = 10000 वर्ग मी. · 1 वर्ग मी. = 10.76 वर्ग फुट"; }
 const $ = id=>document.getElementById(id);
 const el = (t,cls,txt)=>{const e=document.createElement(t); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;};
 
@@ -853,7 +870,7 @@ function calc(){
  const area = S.area>0 ? S.area : 0, m2 = area*u.m2, ha = m2/10000;
  const water = ha*S.water, tanks = water/S.tank;
  $("areaEq").textContent = "= "+num(m2)+" वर्ग मी. = "+num2(ha)+" हेक्टेयर";
- $("tArea").textContent = num(area)+" "+u.name;
+ $("tArea").textContent = num(area)+" "+uShort(u); unitLine();
  $("tWater").textContent = num(water)+" लीटर";
  const full=Math.floor(tanks+1e-6); let remW=water-full*S.tank; if(remW<0.5) remW=0;
  const tkTxt = full<1 ? "1 टंकी से कम" : remW>0 ? full+" टंकी + "+num(remW)+" लीटर" : full+" टंकी";
@@ -893,7 +910,7 @@ function calc(){
   const total=r.ha*ha, perTank=r.ha*S.tank/S.water, perL=r.ha/S.water;
   const big=el("div","big");
   const mk=(cls,lab,val)=>{const d=el("div",cls); d.appendChild(el("small",null,lab)); d.appendChild(el("b","num",val)); big.appendChild(d);};
-  mk("main","कुल दवा ("+num(area)+" "+u.name+")", amt(total,r.u));
+  mk("main","कुल दवा ("+num(area)+" "+uShort(u)+")", amt(total,r.u));
   mk("", full<1 ? "पूरी टंकी ("+S.tank+" लीटर) हो तो" : "हर "+S.tank+" लीटर टंकी में", amt(perTank,r.u));
   mk("", "1 लीटर पानी में", amt(perL,r.u));
   card.appendChild(big);
@@ -1076,7 +1093,7 @@ function fertRender(){
  const lines=[crop.name+" खाद | "+num(area)+" "+u.name+" | N-P-K "+nn(c.N)+"-"+nn(c.P)+"-"+nn(c.K)+" किलो/हे."];
  res.plan.forEach((sp,i)=>{
   const card=el("div","card sched");
-  const h3=el("h3",null,sp.t); h3.appendChild(el("span",null, num(area)+" "+u.name+" के लिए")); card.appendChild(h3);
+  const h3=el("h3",null,sp.t); h3.appendChild(el("span",null, num(area)+" "+uShort(u)+" के लिए")); card.appendChild(h3);
   const items=el("div","items");
   if(!sp.items.length) items.appendChild(el("div","item","इस समय कोई रासायनिक उर्वरक नहीं"));
   sp.items.forEach(it=>{ const q=it[1]*ha; const d=el("div","item"+(i===0?" main":""));
@@ -1194,8 +1211,23 @@ function setTab(t){
  if(t==="def") defRender();
  if(t==="fb") fbRender();
  calc();
+ if(typeof miniSync==="function") miniSync(true);
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+/* छोटी टैब पट्टी: ऊपर की बड़ी टैब पट्टी स्क्रीन से बाहर जाते ही एक पंक्ति की पट्टी ऊपर टिक जाती है (बगल में खिसकती है) */
+const MINI_SEC={sow:"sowResult",var:"varResult",st:"stResult",till:"tillResult",herb:"result",fert:"fertResult",irr:"irrResult",harv:"harvResult",pest:"pestResult",def:"defResult",yp:"ypResult",fb:"fbResult"};
+function miniSync(center){ const m=$("tabMini"), inn=$("tabMiniIn"); if(!m||!inn) return;
+ inn.querySelectorAll(".tmb").forEach(b=>{ const on=b.dataset.tab===S.tab; b.setAttribute("aria-current",String(on));
+  if(on && center && !m.hidden){ inn.scrollLeft=Math.max(0, b.offsetLeft-(inn.clientWidth-b.offsetWidth)/2); } }); }
+function miniJump(){ const sec=$(MINI_SEC[S.tab]), t=(sec && !sec.hidden && sec.offsetParent) ? sec : document.querySelector("main"); const m=$("tabMini"); window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top+window.scrollY-((m&&m.offsetHeight)||53)-8)); }
+(function(){ const m=$("tabMini"), inn=$("tabMiniIn"), nav=document.querySelector("nav.tabs"); if(!m||!inn||!nav) return;
+ document.querySelectorAll("nav.tabs .tab").forEach(t=>{ const b=el("button","tmb"); b.type="button"; b.dataset.tab=t.dataset.tab; b.innerHTML=t.innerHTML; b.onclick=()=>{ setTab(t.dataset.tab); miniJump(); }; inn.appendChild(b); });
+ const show=v=>{ if(m.hidden===!v) return; m.hidden=!v; if(v) miniSync(true); };
+ // बड़ी पट्टी का बस नीचे का हिस्सा दिखे (56 px से कम) तब भी छोटी पट्टी आ जाए, ताकि आधे कटे बटन न दिखें
+ const sen=el("div"); sen.setAttribute("aria-hidden","true"); sen.style.cssText="position:absolute;left:0;right:0;bottom:56px;height:1px;pointer-events:none"; nav.appendChild(sen);
+ if("IntersectionObserver" in window) new IntersectionObserver(es=>es.forEach(e=>show(!e.isIntersecting && e.boundingClientRect.top<0))).observe(sen);
+ else window.addEventListener("scroll",()=>show(nav.getBoundingClientRect().bottom<56),{passive:true});
+})();
 GRADES.forEach(g=>{const tr=el("tr"); tr.appendChild(el("td",null,g[0])); [1,2,3].forEach(i=>tr.appendChild(el("td","n",g[i]||"-"))); tr.appendChild(el("td",null,g[4]||"-")); $("gradeRows").appendChild(tr);});
 
 /* ---------- Insect pests and diseases ---------- */
@@ -1732,7 +1764,7 @@ function todayRender(){
  const msg=el("div","terr"); msg.id="todayMsg"; msg.setAttribute("role","status");
  inp.onchange=()=>{ const err=sowDateSet(crop,inp.value); if(err){ inp.value=S.sd[crop.name]||""; msg.textContent=err; return; } calc(); };
  row.appendChild(lab); row.appendChild(inp);
- if(d0 && S.tab!=="sow"){ const b=el("button","mini","पूरा कैलेंडर"); b.type="button"; b.id="todayCal"; b.onclick=()=>{ setTab("sow"); const c=document.querySelector("#sowResult .cal"); if(c){ c.style.scrollMarginTop=(document.querySelector(".tabs").offsetHeight+8)+"px"; c.scrollIntoView({block:"start"}); } }; row.appendChild(b); }
+ if(d0 && S.tab!=="sow"){ const b=el("button","mini","पूरा कैलेंडर"); b.type="button"; b.id="todayCal"; b.onclick=()=>{ setTab("sow"); const c=document.querySelector("#sowResult .cal"); if(c) c.scrollIntoView({block:"start"}); }; row.appendChild(b); }
  if(say.length>1){ const sp=speakBtn(()=>say.join("। ")); row.appendChild(sp); }
  box.appendChild(row); box.appendChild(msg);
  if(had) inp.focus({preventScroll:true});
@@ -1764,7 +1796,7 @@ function varYield(ys,own){
 }
 function varCard(crop,V){
  const vars=V.rows;
- const vu=UNITS.find(x=>x.id===S.unit), va=S.area>0?S.area:0, vha=va*vu.m2/10000, own=vha>0 ? {ha:vha, txt:num(va)+" "+vu.name} : null;
+ const vu=UNITS.find(x=>x.id===S.unit), va=S.area>0?S.area:0, vha=va*vu.m2/10000, own=vha>0 ? {ha:vha, txt:num(va)+" "+uShort(vu)} : null;
  const wrap=document.createElement("details"); wrap.className="card pd vr"; wrap.id="varBox"; wrap.open=VOPEN; wrap.ontoggle=()=>{ VOPEN=wrap.open; };
  const sm=document.createElement("summary"); const pt=el("div","pt"); pt.appendChild(el("h3",null,"उन्नत किस्में"));
  pt.appendChild(el("small","ps",nn(vars.length)+(vars.length===1?" किस्म":" किस्में")+": किस खेत के लिये, कितने दिन में पकती है और कितनी उपज"));
@@ -1870,7 +1902,7 @@ function ypCard(crop){
   if(bad){ const low=v[bad[0]]<bad[3]; res.appendChild(el("div","wxv warn")).appendChild(el("b",null,"\""+bad[1]+"\" में "+nn(v[bad[0]])+" बहुत "+(low?"कम":"ज्यादा")+" है। इस फसल में यह "+(low ? nn(bad[3])+" से कम नहीं होता" : nn(bad[4])+" से ज्यादा नहीं होता")+"। गिनती दोबारा देखें।")); return; }
   // क्विंटल प्रति हेक्टेयर: ग्राम प्रति वर्ग मीटर x 0.1; चारे में किलो प्रति वर्ग मीटर x 100
   const q = T==="c" ? v.a*v.b*(v.w/cfg.per)*0.1 : (T==="p"||T==="u") ? v.a*v.p*v.b*(v.w/cfg.per)*0.1 : T==="b" ? v.a*v.g*0.1 : v.k*v.n*100;
-  const u=UNITS.find(x=>x.id===S.unit), ar=S.area>0?S.area:0, ha=ar*u.m2/10000, own=ha>0 ? {ha:ha, txt:num(ar)+" "+u.name} : null;
+  const u=UNITS.find(x=>x.id===S.unit), ar=S.area>0?S.area:0, ha=ar*u.m2/10000, own=ha>0 ? {ha:ha, txt:num(ar)+" "+uShort(u)} : null;
   res.appendChild(el("div","yph", T==="f" ? "अंदाजे से हरा चारा" : "अंदाजे से उपज"));
   const rows = grain ? [["गिनती से निकली",q,q,0],["कटाई और गहाई का नुकसान घटाकर",q*0.9,q*0.95,0]] : T==="b" ? [["तौल से निकली",q,q,0]] : [["एक कटाई में",v.k*100,v.k*100,0],["साल भर में, सब कटाई",q,q,0]];
   res.appendChild(varYield(rows,own));
@@ -1935,7 +1967,7 @@ function sowRender(){
  c.appendChild(items);
  const VV=varFor(crop); if(VV){ const vb=el("button","mini","उन्नत किस्में देखें ("+nn(VV.rows.length)+")"); vb.type="button"; vb.id="varGo"; vb.onclick=()=>{ setTab("var"); window.scrollTo(0,0); }; const vw=el("div","vgo"); vw.appendChild(vb); R.appendChild(vw); lines.push("किस्में: "+VV.rows.slice(0,6).map(v=>v[0]).join(", ")+(VV.rows.length>6?" आदि":"")); }
  // seed
- c=card("बीज की मात्रा"); c.querySelector("h3").appendChild(el("span",null,num(area)+" "+u.name+" के लिए")); items=el("div","items");
+ c=card("बीज की मात्रा"); c.querySelector("h3").appendChild(el("span",null,num(area)+" "+uShort(u)+" के लिए")); items=el("div","items");
  sw.seed.forEach((s,i)=>{ const d=el("div","item main"); const left=el("div"); left.appendChild(document.createTextNode(s[0]||"बीज"));
   left.appendChild(el("small",null,(s[1]===s[2]?nn(s[1]):nn(s[1])+" से "+nn(s[2]))+" किलो प्रति हेक्टेयर"));
   d.appendChild(left); d.appendChild(el("b","num",seedRange(s[1],s[2],ha))); items.appendChild(d);
@@ -2074,7 +2106,7 @@ function stRender(){
  const s0=(sw.seed&&sw.seed[0])||null, def=s0&&ha>0 ? Math.round((s0[1]+s0[2])/2*ha*10)/10 : "";
  const sd=el("div","fld"), sl=el("label",null,(sw.tr?"नर्सरी के लिए बीज":"आपका बीज")+" (किलो)"); sl.htmlFor="st_kg"; sd.appendChild(sl);
  const kgIn=el("input"); kgIn.id="st_kg"; kgIn.type="text"; kgIn.inputMode="decimal"; kgIn.maxLength=7; kgIn.value=sv.kg!=null&&sv.kg!=="" ? sv.kg : String(def); sd.appendChild(kgIn);
- if(def!=="") sd.appendChild(el("div","ypav","आपकी "+num(ar)+" "+u.name+" जमीन और बीज दर के हिसाब से "+String(def)+" किलो भरा है; अपना बीज अलग हो तो बदल लें।"));
+ if(def!=="") sd.appendChild(el("div","ypav","आपकी "+num(ar)+" "+uShort(u)+" जमीन और बीज दर के हिसाब से "+String(def)+" किलो भरा है; अपना बीज अलग हो तो बदल लें।"));
  c.appendChild(sd);
  const res=el("div"); res.id="stRes"; res.setAttribute("role","status"); res.setAttribute("aria-live","polite");
  const q=x=>String(x<10 ? Math.round(x*100)/100 : Math.round(x*10)/10), rng=(a,b)=>a===b?q(a):q(a)+" से "+q(b);
@@ -2090,7 +2122,7 @@ function stRender(){
      else { o.appendChild(el("div","tip plain","ऊपर बीज की मात्रा (किलो) भरें, दवा और पानी की मात्रा यहाँ दिखेगी।")); L.push(st[2]+": "+optLab(op)+(wv?", पानी 100 किलो बीज पर "+wv.l+" लीटर":"")); } }
    else if(k==="R"){ const cu=op.cu||{pk:3}, gw=stGur(crop, op.it.txt), pkT=v=>cu.pk ? (v<=1 ? "1 पैकेट" : "लगभग "+Math.ceil(v)+" पैकेट") : q(v)+" ग्राम", perHa=(cu.pk?cu.pk+" पैकेट":cu.g+" ग्राम");
      const b=el("div","stq"), row=(a,v)=>{ const d=el("div"); d.appendChild(el("span",null,a)); d.appendChild(el("b","num",v)); b.appendChild(d); };
-     if(ha>0){ row((cu.each?"हर कल्चर, ":"कल्चर, ")+"आपकी "+num(ar)+" "+u.name+" जमीन के बीज के लिए", pkT((cu.pk||cu.g)*ha)); row("गुड़", stRg(stG,gw.g[0]*ha,gw.g[1]*ha)); row("पानी (गुड़ घोलने के लिए)", stRg(stL,gw.w[0]*ha,gw.w[1]*ha)); o.appendChild(b);
+     if(ha>0){ row((cu.each?"हर कल्चर, ":"कल्चर, ")+"आपकी "+num(ar)+" "+uShort(u)+" जमीन के बीज के लिए", pkT((cu.pk||cu.g)*ha)); row("गुड़", stRg(stG,gw.g[0]*ha,gw.g[1]*ha)); row("पानी (गुड़ घोलने के लिए)", stRg(stL,gw.w[0]*ha,gw.w[1]*ha)); o.appendChild(b);
       o.appendChild(el("div","ypav","हिसाब: एक हेक्टेयर के बीज के लिए "+perHa+" कल्चर"+(cu.each?" (हर कल्चर के)":"")+", "+stGurPh(gw)+"; आपकी जमीन "+q(ha)+" हेक्टेयर है।"));
       L.push(st[2]+": "+pkT((cu.pk||cu.g)*ha)+(cu.each?" (हर कल्चर)":"")+", गुड़ "+stRg(stG,gw.g[0]*ha,gw.g[1]*ha)+", पानी "+stRg(stL,gw.w[0]*ha,gw.w[1]*ha)); }
      else { row("कल्चर, एक हेक्टेयर के बीज के लिए", perHa); row("गुड़", stRg(stGe,gw.g[0],gw.g[1])); row("पानी (गुड़ घोलने के लिए)", stRg(stLe,gw.w[0],gw.w[1])); o.appendChild(b);
@@ -2382,7 +2414,7 @@ function hdSvg(){
  +'<g class="a-pop" style="--d:1.6s"><path d="M102 120 H118" stroke="#1d3324" stroke-width="1.2" stroke-dasharray="3 2"/>'+lb(70,124,"आधा पानी")+'</g>'
  +'<g class="a-tilt" style="--d:2.4s"><g transform="translate(176 12)"><path d="M0 0 H24 L22 30 H2 Z" fill="rgba(255,255,255,.92)" stroke="#7f8c8d" stroke-width="1.5"/><rect x="3" y="15" width="18" height="14" fill="#e67e22" opacity=".85"/><path d="M4 8 h5 M4 14 h7 M4 20 h5" stroke="#7f8c8d"/></g></g>'
  +sdFall(150,36,7,3.2,"#e67e22",0,"drop")
- +lb(206,32,"नापकर डालें","st")+'<text id="hdDoseLb" class="lb st big" x="206" y="50"></text>'
+ +lb(206,32,"नापकर डालें","st")+'<text id="hdDoseLb" class="lb st lbg" x="206" y="50"></text>'
  +'<g class="a-pop" style="--d:6.1s"><path d="M106 80 H118" stroke="#1d3324" stroke-width="1.2" stroke-dasharray="3 2"/><text id="hdFullLb" class="lb" x="70" y="84">पूरी टंकी</text></g>'
  +'<g class="a-pop" style="--d:6.6s">'+lb(122,52,"मिलाएँ")+'</g></g>'
  +'<g class="vtr"><rect x="84" y="170" width="132" height="6" rx="3" fill="rgba(60,40,20,.15)"/>'
@@ -2397,7 +2429,7 @@ function hdSvg(){
  +'<g class="a-tilt" style="--d:2s"><g transform="translate(255 86)"><path d="M0 0 H24 L22 30 H2 Z" fill="rgba(255,255,255,.92)" stroke="#7f8c8d" stroke-width="1.5"/><rect x="3" y="15" width="18" height="14" fill="#e67e22" opacity=".85"/><path d="M4 8 h5 M4 14 h7 M4 20 h5" stroke="#7f8c8d"/></g></g>'
  +sdFall(230,102,6,2.8,"#e67e22",0,"drop")
  +'<g class="a-in" style="--d:3.9s"><g class="a-stir" style="--d:4s"><rect x="228" y="104" width="4" height="46" rx="2" fill="#a0703c"/></g></g>'
- +lb(262,50,"नापकर बाल्टी में")+'<text id="hdDoseLbT" class="lb big" x="262" y="68"></text>'
+ +lb(262,50,"नापकर बाल्टी में")+'<text id="hdDoseLbT" class="lb lbg" x="262" y="68"></text>'
  +'<g class="a-pop" style="--d:4.8s"><path d="M216 126 Q196 40 162 52" stroke="#1d3324" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/><path d="M160 53 l9 -6 l-1 10z" fill="#1d3324"/>'+lb(196,34,"टंकी में डालें")+'</g>'
  +'<g class="a-pop" style="--d:7.2s">'+lb(148,186,"पंप चलाकर मिलाएँ")+'</g></g></g>'
  // कब छिड़कें: बुवाई के बाद वाली दवा (pre) और खड़ी फसल वाली दवा (post)
@@ -2491,7 +2523,7 @@ function hdCard(c){
      : D.tk==="g" ? "कब छिड़कें: "+r.when+"। ग्लाइफोसेट की मात्रा नापकर ही डालें; थोड़ी भी अधिक मात्रा से फसल जल जाती है। पाले का डर हो, तेज हवा चल रही हो या बारिश आने वाली हो तो न छिड़कें; ऊपर “आज छिड़काव के लिए मौसम” देख लें।"
      : "कब छिड़कें: "+r.when+"। खड़ी फसल में दवा तब डालें जब खरपतवार 2 से 4 पत्ती के हों। पाले का डर हो, तेज हवा चल रही हो या बारिश आने वाली हो तो न छिड़कें; ऊपर “आज छिड़काव के लिए मौसम” देख लें।";
     return {t:"कब छिड़कें", p:p, note:from}; }
-   if(k==="spray"){ const tk = D.area>0 ? (D.full<1 ? " आपकी "+num(D.area)+" "+D.u.name+" जमीन में "+num(D.water)+" लीटर घोल लगेगा, एक टंकी से कम।" : " आपकी "+num(D.area)+" "+D.u.name+" जमीन में कुल "+num(D.water)+" लीटर घोल लगेगा, यानी "+hdTanks(D.full,D.remW)+"।") : "";
+   if(k==="spray"){ const tk = D.area>0 ? (D.full<1 ? " आपकी "+num(D.area)+" "+uShort(D.u)+" जमीन में "+num(D.water)+" लीटर घोल लगेगा, एक टंकी से कम।" : " आपकी "+num(D.area)+" "+uShort(D.u)+" जमीन में कुल "+num(D.water)+" लीटर घोल लगेगा, यानी "+hdTanks(D.full,D.remW)+"।") : "";
     const big=D.tr, p=(big ? "ट्रैक्टर एक जैसी चाल से चलाएँ और बूम को जमीन से एक जैसी ऊँचाई पर रखें। अगली पट्टी पिछली पट्टी के किनारे से शुरू करें, ताकि कोई जगह छूटे नहीं।" : D.pre ? "नोजल को जमीन से एक जैसी ऊँचाई पर रखें और एक जैसी चाल से चलें। बुवाई के बाद वाली दवा छिड़कते समय पीछे की ओर चलें, ताकि छिड़की हुई जमीन पर पैर न पड़ें।" : "नोजल को खरपतवार से एक जैसी ऊँचाई पर रखें और एक जैसी चाल से चलें, ताकि पूरे खेत में दवा एकसार पड़े।")+" एक ही जगह दोबारा न छिड़कें, दोहरा छिड़काव फसल को नुकसान करता है।"+tk;
     return {t:"छिड़काव", p:p, rows: D.area>0 ? [["कुल घोल",num(D.water)+" लीटर ("+S.water+" लीटर प्रति हेक्टेयर)"],["टंकियाँ ("+S.tank+" लीटर)",hdTanks(D.full,D.remW)]] : []}; }
    const end="दवा के खाली डिब्बे गड्ढे में दबाएँ और साबुन से नहाएँ। दवा के 30 से 45 दिन बाद एक निराई-गुड़ाई जरूर करें।", T=tankAmt(S.tank), W=T.w+" लीटर", SO=amt(T.soda,"g");
@@ -2704,7 +2736,7 @@ function bigSet(){ document.body.classList.toggle("bigtext", !!S.big); $("bigBtn
 $("bigBtn").onclick=()=>{ S.big=!S.big; bigSet(); save(); };
 /* ---- ऐप दूसरे किसानों को भेजना: फोन का अपना शेयर, नहीं तो WhatsApp ---- */
 $("shareAppBtn").onclick=()=>{
- const text="रबी फसल सलाहकार: राजस्थान की 19 रबी फसलों के लिए खरपतवार, खाद, कीट-रोग और बुवाई की सलाह, आपके जिले के अनुसार। निःशुल्क।";
+ const text="रबी फसल सलाहकार: राजस्थान की 19 रबी फसलों के लिए बुवाई से कटाई तक की सलाह, आपके जिले के अनुसार: किस्में, बीज उपचार, खरपतवार, खाद, सिंचाई और कीट-रोग। हिंदी में सुन भी सकते हैं। निःशुल्क।";
  if(navigator.share){ navigator.share({title:"रबी फसल सलाहकार", text:text, url:APP_URL}).catch(()=>{}); return; }
  window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+APP_URL), "_blank", "noopener");
 };
@@ -3242,7 +3274,7 @@ function fbOpen(ci,tab,name){
  if(document.querySelector("main").classList.contains("gate")){ window.scrollTo(0,0); return; }
  const box=$(tab==="herb"?"result":"pestResult"), h=name ? [...box.querySelectorAll("h3")].find(x=>x.textContent===name) : null, to=h ? h.closest(".card") : box;
  if(to.tagName==="DETAILS") to.open=true;
- to.style.scrollMarginTop=(document.querySelector(".tabs").offsetHeight+8)+"px"; to.scrollIntoView({block:"start"});
+ to.scrollIntoView({block:"start"});
 }
 function fbAdvice(){
  // आखिरी दबाई हुई समस्या की सलाह ऐप में हो तो उसका रास्ता दिखाता है

@@ -1,6 +1,6 @@
 # रबी फसल सलाहकार (Rabi Crop Advisor)
 
-Free Hindi web app for farmers growing rabi crops in Rajasthan. It gives weedicide, fertilizer, insect and disease doses for the farmer's own district, land size and spray tank.
+Free Hindi web app for farmers growing rabi crops in Rajasthan. It gives advice from sowing to harvest for the farmer's own district: varieties, seed treatment, weeds, fertilizer, irrigation, insects and diseases, with doses worked out for his land size and spray tank.
 
 **Open the app:** https://lalitrolaniya.github.io/rabi-crop-advisor/
 
@@ -135,8 +135,9 @@ The sheet side is a small Google Apps Script web app, in `apps-script/Code.gs`. 
 - Full tanks and the dose for the last part-filled tank
 - Cost for the field from the pack price
 - Shop slip: a list of what to buy, sent by WhatsApp or copied
-- Listen button that reads the dose aloud in Hindi (needs a Hindi voice on the phone)
+- Listen button that reads a card aloud in the app's own Hindi male voice (see the voice note under Tabs)
 - Large text switch
+- One-row tab bar: the full tab grid scrolls away with the page and a single row of tabs stays at the top; tapping a tab there opens it and jumps to its advice
 - Works without internet after the first visit and can be added to the home screen
 
 ## Crops (19)
@@ -153,6 +154,7 @@ The sheet side is a small Google Apps Script web app, in `apps-script/Code.gs`. 
 
 - Land: bigha of the farmer's district, acre, hectare, or any area typed in m² or sq ft
 - The bigha changes with the district, following the chain lengths in Appendix I of the Rajasthan Land Revenue (Land Records) Rules, 1957 (one chain x one chain = one bigha): 165 ft (2529 m²), 132 ft (1619 m²), 127.5 ft (1510 m²), 152.5 ft (2161 m²), 150 ft (2090 m²) and 110 ft (1124 m²). Where the Appendix gives more than one chain for a district, the app opens on the first and offers the others. Districts formed after 1957 use their parent district's entry. Ajmer and Beawar are not in the Appendix, so the two common sizes are offered. The Chittorgarh entry printed as 152¼ ft is taken as 152.5 ft.
+- The page footer shows the bigha size of the chosen district
 - Spray tank: 15, 16, 20 or 500 litre
 - Each chemical is shown as the total for the field, per tank and per litre of water
 
