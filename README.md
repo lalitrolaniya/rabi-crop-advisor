@@ -78,18 +78,20 @@ The "खरपतवार" tab has a moving demo after the crop introduction, w
 - Five scenes: preparation (gloves, mask, goggles, full sleeves, flat fan or flood jet nozzle), mixing (half tank of water, measured dose, fill and stir), when to spray, spraying, and after spraying.
 - The figures are the same as on the herbicide card: dose per tank, the last part-filled tank, total spray and number of tanks for his land, and the 1-litre stock solution when the dose per tank is very small.
 - Herbicides sprayed after sowing show moist soil and walking backwards; herbicides sprayed in the standing crop show weeds at 2-4 leaves and the frost caution. For glyphosate the demo adds ammonium sulphate where the crop's note gives it.
+- When the 500 litre (tractor) tank is chosen, the demo shows a tractor sprayer instead of the hand sprayer: checking the boom nozzles with plain water, half filling the tank, mixing the measured dose in a bucket first, filling to 500 litres and mixing with the pump, driving at an even speed with the boom at one height, and starting each strip at the edge of the last.
 - The wording comes from the app's spray rules, the weather rules and the moist-soil condition.
 
 ## Tank cleaning after 2,4-D or glyphosate
 
 Shown on every 2,4-D and glyphosate card in all crops and districts, in the rules of the weed, pest, fertilizer and deficiency tabs, and in the last scene of the spray demo.
 
+- The amounts follow the tank chosen in the app. A hand sprayer is filled for each wash; a tractor tank is washed with one tenth of its volume each time (50 litres for 500 litres), with 5 g washing soda per litre and, after 2,4-D ester, 40 ml kerosene per litre. The steps below are for a 15 litre tank.
 - Spray out what is left and do not keep the mix in the tank overnight; rinse twice with clean water.
 - Fill with washing soda solution, 75 g in 15 L (0.5%), and run some through the nozzle. After 2,4-D leave it in the tank at least 2 hours, preferably overnight; after glyphosate it can be drained at once.
 - After 2,4-D ethyl ester, add 600 ml kerosene and about 20 g washing powder to the 15 L of soda solution.
 - Wash the nozzle, filter and lid separately, then rinse twice with clean water. Keep the wash water away from wells, drains and other crops.
 - Keep a separate tank for 2,4-D and glyphosate if possible. If the same tank must be used on mustard, chickpea, cumin or vegetables, clean it as above and first spray plain water from it on a few plants.
-- Sources: Punjab Agricultural University, Package of Practices for Rabi Crops (water then 0.5% washing soda after herbicide; separate pump if possible); NSW DPI, "Cleaning spray equipment" (2,4-D ester: 500 g washing soda, 4 L kerosene and 125 g detergent per 100 L, at least 2 hours or overnight); Cornell NRCCA (washing soda for 2,4-D salt or amine, at least 2 hours); PNW Weed Management Handbook, "Cleaning spray tanks" (triple rinse, nozzles and screens cleaned separately, test spray with water); UF/IFAS PI291 (do not leave the mix in the tank overnight). The Rajasthan recommendations give no tank cleaning method.
+- Sources: Punjab Agricultural University, Package of Practices for Rabi Crops (water then 0.5% washing soda after herbicide; separate pump if possible); NSW DPI, "Cleaning spray equipment" (2,4-D ester: 500 g washing soda, 4 L kerosene and 125 g detergent per 100 L, at least 2 hours or overnight); Cornell NRCCA (washing soda for 2,4-D salt or amine, at least 2 hours); PNW Weed Management Handbook, "Cleaning spray tanks" (triple rinse, nozzles and screens cleaned separately, test spray with water); UF/IFAS PI291 (do not leave the mix in the tank overnight); SDSU Extension, "General Cleaning Recommendations for Sprayer Equipment" (fill the tank one tenth with water and cleaning solution, run it through the boom, leave preferably overnight). The Rajasthan recommendations give no tank cleaning method.
 
 ## Yield estimate tab
 

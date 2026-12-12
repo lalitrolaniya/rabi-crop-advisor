@@ -487,6 +487,15 @@ details.pd>.pb{padding:2px 14px 12px}
 .hdst .a-sink{opacity:0}
 .hdst .run .a-sink{animation:hdSink 1.4s var(--d,0s) both}
 @keyframes hdSink{0%{opacity:0;transform:translateY(-22px)}20%{opacity:1}60%{opacity:1;transform:translateY(4px)}100%{opacity:0;transform:translateY(14px)}}
+.hdst[data-m="tr"] .vhand,.hdst:not([data-m="tr"]) .vtr{display:none}
+.hdst .a-spin,.hdst .a-swirl{transform-origin:50% 50%}
+.hdst .run .a-spin{animation:hdSpin .9s .6s 9 linear both}
+.hdst .run .a-swirl{animation:hdSpin 1.2s var(--d,0s) 4 linear both}
+.hdst .run .a-bob2{animation:hdBob .25s .6s 32 alternate both}
+.hdst .a-fill2{transform-origin:50% 100%;transform:scaleY(.95);fill:#cfe9bf}
+.hdst .run .a-fill2{animation:hdFill2 7s .2s both}
+@keyframes hdSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes hdFill2{0%{transform:scaleY(0);fill:#bfe3f7}20%{transform:scaleY(.5);fill:#bfe3f7}74%{transform:scaleY(.5);fill:#bfe3f7}78%{fill:#cfe9bf}100%{transform:scaleY(.95);fill:#cfe9bf}}
 .hdpick{margin:4px 0 8px}
 details.tclean{box-shadow:none;border:1.5px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:8px 12px;margin-top:10px;background:var(--surface)}
 details.tclean>summary{font-family:var(--body);font-size:calc(15.5px*var(--fs));font-weight:700;color:var(--warn);min-height:30px}
@@ -854,6 +863,7 @@ function calc(){
  if(landShut) closedRow("landClosed","3","जमीन: ",num(area)+" "+u.name,num(m2)+" वर्ग मी. = "+num2(ha)+" हेक्टेयर","बदलें","landChange",()=>{ landOpen=true; calc(); const f=document.querySelector('#unitGrid .unit[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); });
  if(tankShut) closedRow("tankClosed","4","टंकी: ",S.tank+" लीटर","कुल पानी "+num(water)+" लीटर · "+tkTxt,"बदलें","tankChange",()=>{ tankOpen=true; calc(); const f=document.querySelector('#tankChips .chip[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); });
  if(!wxOpen) closedRow("wxClosed","5","आज छिड़काव के लिए मौसम","","","देखें","wxOpenBtn",()=>{ wxOpen=true; calc(); wxAuto(); $("wxGeo").focus({preventScroll:true}); });
+ if(typeof tankRules==="function" && window.TC_TANK!==S.tank) tankRules();   // टंकी का नाप बदला: सफाई की मात्रा भी बदले
  const R=$("result"), hd=(typeof hdCard==="function") ? hdCard(c) : null;   // छिड़काव का डेमो हर बार नया नहीं बनता, ताकि चलता डेमो न रुके
  [...R.childNodes].forEach(n=>{ if(n!==hd) R.removeChild(n); });
  const hdKeep = hd && hd.parentNode===R ? hd : null;
@@ -922,7 +932,7 @@ $("areaPlus").onclick=()=>{const st=stepNow(); S.area=Math.round((S.area+st)*100
 $("waterSel").addEventListener("change",e=>{S.water=parseInt(e.target.value,10); calc();});
 $("landOk").onclick=()=>stepDone("land"); $("tankOk").onclick=()=>stepDone("tank");
 $("areaInput").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); stepDone("land"); } });
-SOURCES.concat(["टंकी की सफाई: Punjab Agricultural University, Package of Practices for Crops of Punjab, Rabi (छिड़काव के बाद पंप को पानी से और फिर 0.5% कपड़े धोने के सोडे के घोल से धोना; हो सके तो खरपतवारनाशी का पंप अलग रखना); NSW DPI, Cleaning spray equipment (2,4-D एस्टर: 100 लीटर पानी में 500 ग्राम सोडा, 4 लीटर मिट्टी का तेल और 125 ग्राम डिटर्जेंट, कम से कम 2 घंटे या रात भर); Cornell NRCCA, Cleaning sprayers (2,4-D लवण या अमाइन: सोडे का घोल कम से कम 2 घंटे); PNW Weed Management Handbook, Cleaning spray tanks (तीन बार धुलाई, नोजल और छलनी अलग से, धुली टंकी से सादा पानी छिड़ककर जाँच); UF/IFAS PI291 (बचा घोल रात भर टंकी में न छोड़ें)","प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022; Paraquat Dichloride: S.O. 5234(E), 22.09.2026","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
+SOURCES.concat(["ट्रैक्टर की टंकी की धुलाई: SDSU Extension, General Cleaning Recommendations for Sprayer Equipment (हर धुलाई में टंकी का दसवाँ हिस्सा पानी और सफाई का घोल, पंप चलाकर बूम तक भरना, हो सके तो रात भर)","टंकी की सफाई: Punjab Agricultural University, Package of Practices for Crops of Punjab, Rabi (छिड़काव के बाद पंप को पानी से और फिर 0.5% कपड़े धोने के सोडे के घोल से धोना; हो सके तो खरपतवारनाशी का पंप अलग रखना); NSW DPI, Cleaning spray equipment (2,4-D एस्टर: 100 लीटर पानी में 500 ग्राम सोडा, 4 लीटर मिट्टी का तेल और 125 ग्राम डिटर्जेंट, कम से कम 2 घंटे या रात भर); Cornell NRCCA, Cleaning sprayers (2,4-D लवण या अमाइन: सोडे का घोल कम से कम 2 घंटे); PNW Weed Management Handbook, Cleaning spray tanks (तीन बार धुलाई, नोजल और छलनी अलग से, धुली टंकी से सादा पानी छिड़ककर जाँच); UF/IFAS PI291 (बचा घोल रात भर टंकी में न छोड़ें)","प्रतिबंध और लेबल जाँच: CIB&RC Major Uses of Pesticides (Herbicides, Insecticides, Fungicides), 30.09.2025 तक; List of pesticides banned, refused registration and restricted in use (31.03.2024 तक); Insecticides (Prohibition) Order 2023; Restriction on use of Glyphosate Order 2022; Paraquat Dichloride: S.O. 5234(E), 22.09.2026","बीज, बुवाई और सिंचाई: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया के लिए PAU Package of Practices Rabi 2025-26","छिड़काव का मौसम: Queensland Government, Minimising the impacts of spray drift (हवा 3-15 किमी/घंटा); Government of Ontario, How weather conditions affect spray applications; मौसम के आँकड़े Open-Meteo.com","खाद-उर्वरक: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड 2026-27; मसूर, मटर, अलसी, धनिया, सुवा के लिए PAU Package of Practices Rabi 2025-26","उर्वरक ग्रेड: PAU Package of Practices Rabi 2025-26, Appendix IV","कीट-रोग: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27; मसूर, मटर, अलसी, बरसीम, जई, रिजका के लिए PAU Package of Practices Rabi 2025-26; धनिया के लिए TNAU Agritech Portal और Vikaspedia; प्रतिबंधित दवाओं की जाँच: Insecticides (Prohibition) Order 2023, भारत सरकार","कमी के लक्षण: PAU Package of Practices (गंधक, जिंक, मैंगनीज); ICAR Indian Farming, मई 2025 (नत्रजन, फॉस्फोरस); Vikaspedia, Nutritional deficiencies of wheat (पोटाश, जिंक); ICAR-IISS भोपाल, Indian Farming (लोहा); ICRISAT (चने में लोहे की कमी); Kansas State University MF3028 (पुरानी व नई पत्तियों का नियम)"]).forEach(s=>$("srcList").appendChild(el("li",null,s)));
 
 /* ---------- Fertilizer advisor ---------- */
 const SRC_RAJ = "स्रोत: कृषि विभाग राजस्थान, प्रमुख रबी फसलों की उन्नत कृषि विधियाँ, बीकानेर खण्ड (जोन 1-सी), 2026-27";
@@ -2318,6 +2328,34 @@ function hdMan(o){
  +pop(1.8,'<g><path d="M2.5 -70 H-5" stroke="#95a5a6" stroke-width=".8"/><path d="M2.5 -71.5 h10 v4 q-5 4 -10 1 z" fill="#fff" stroke="#95a5a6" stroke-width=".8"/></g>')
  +'</g>';
 }
+function hdTractor(o){
+ o=o||{}; const pop=(d,b)=>o.pop?'<g class="a-pop" style="--d:'+d+'s">'+b+'</g>':b;
+ const wheel=(cx,cy,r,ri)=>'<g transform="translate('+cx+' '+cy+')"><g'+(o.spin?' class="a-spin"':'')+'><circle r="'+r+'" fill="#2b2b2b"/><circle r="'+(r-2.6)+'" fill="none" stroke="#4a4a4a" stroke-width="2.4" stroke-dasharray="3 3"/><circle r="'+ri+'" fill="#f1c40f"/><path d="M0 '+(-ri)+' V'+ri+' M'+(-ri)+' 0 H'+ri+'" stroke="#c49b0b" stroke-width="1.6"/><circle r="'+(ri*0.35).toFixed(1)+'" fill="#7f8c8d"/></g></g>';
+ let boom='<path d="M-48 8 L-90 -50" stroke="#555" stroke-width="2.6" stroke-linecap="round"/><path d="M-62 -11 L-58 -34" stroke="#777" stroke-width="2"/>';
+ for(let i=0;i<6;i++){ const t=i/5, x=-48-42*t, y=8-58*t;
+  boom+='<rect x="'+(x-1.6).toFixed(1)+'" y="'+(y-1).toFixed(1)+'" width="3.2" height="3" rx=".8" fill="#e67e22"/>';
+  if(o.spray) boom+='<path class="a-spray" d="M'+x.toFixed(1)+' '+(y+2).toFixed(1)+' L'+(x-5.5).toFixed(1)+' '+(y+11).toFixed(1)+' L'+(x+5.5).toFixed(1)+' '+(y+11).toFixed(1)+' Z" fill="url(#hdFan)"/>'; }
+ return '<g'+(o.spin?' class="a-bob2"':'')+'>'+boom
+ +'<rect x="-76" y="-74" width="46" height="40" rx="9" fill="#f4f6f6" stroke="#2e86c1" stroke-width="2.2"/><rect x="-58" y="-79" width="10" height="5" rx="2" fill="#1b4f72"/><path d="M-70 -44 h34" stroke="#bdc3c7"/><text x="-53" y="-50" text-anchor="middle" font-size="8" font-weight="700" fill="#2e86c1">500</text>'
+ +'<path d="M-30 -42 L-20 -32 M-30 -56 L-18 -40" stroke="#555" stroke-width="2.4" stroke-linecap="round"/>'
+ +wheel(64,-12,12,6)
+ +'<rect x="-8" y="-31" width="80" height="10" rx="3" fill="#34495e"/>'
+ +'<path d="M16 -22 V-42 Q16 -49 23 -49 H75 Q83 -49 83 -41 V-22 Z" fill="#1f7a8c"/><rect x="79" y="-45" width="5" height="19" rx="1" fill="#145a66"/><path d="M80 -40 h3 M80 -35 h3 M80 -30 h3" stroke="#0e3d45"/>'
+ +'<rect x="57" y="-68" width="4" height="20" fill="#2c3e50"/><rect x="55" y="-70" width="8" height="3" rx="1" fill="#2c3e50"/>'
+ +'<path d="M-16 -60 h4 v14 h-4z" fill="#2c3e50"/><path d="M-14 -46 h14 v-4 h-12z" fill="#2c3e50"/>'
+ +'<path d="M-2 -48 L12 -48 L14 -34" stroke="#ece6d6" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+ +'<path d="M-10 -70 Q-3 -73 3 -70 L4 -47 Q-4 -44 -12 -47 Z" fill="#f4f1e8" stroke="#cfc7b4"/>'
+ +'<path d="M1 -66 Q6 -60 13 -59" stroke="#cfc7b4" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1 -66 Q6 -60 13 -59" stroke="#f4f1e8" stroke-width="5" stroke-linecap="round" fill="none"/>'
+ +'<path d="M22 -46 L15 -58" stroke="#2c3e50" stroke-width="2.4"/><ellipse cx="14" cy="-59" rx="6.5" ry="2.2" fill="none" stroke="#2c3e50" stroke-width="2"/>'
+ +'<circle cx="13" cy="-59" r="3" fill="#b9774a"/>'+pop(2.6,'<circle cx="13" cy="-59" r="3.4" fill="#f2b705" stroke="#a87b00" stroke-width=".8"/>')
+ +'<rect x="-6" y="-75" width="5" height="5" fill="#b9774a"/><circle cx="-3" cy="-80" r="7" fill="#b9774a"/><circle cx="1.5" cy="-82" r=".9" fill="#222"/><path d="M0 -76.5 q3 -1.6 6 0" stroke="#2b2b2b" stroke-width="1.4" fill="none"/>'
+ +'<path d="M-11 -84 Q-17 -78 -14 -70" stroke="#d9412b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-11 -82 Q-12 -93 -2 -94 Q8 -93 6 -83 Q-2 -86 -11 -82Z" fill="#d9412b"/><path d="M-11 -84 Q-2 -88 6 -85" stroke="#f39c12" stroke-width="2" fill="none"/>'
+ +pop(1,'<g><path d="M-9 -82 H0" stroke="#1b4f72" stroke-width="1.2"/><rect x="0" y="-84" width="7" height="4.4" rx="1.8" fill="#8fd0f5" stroke="#1b4f72" stroke-width=".9"/></g>')
+ +pop(1.8,'<g><path d="M-2 -78 H-9" stroke="#95a5a6" stroke-width=".8"/><path d="M-2 -79 h9 v3.5 q-4.5 3.5 -9 1 z" fill="#fff" stroke="#95a5a6" stroke-width=".8"/></g>')
+ +wheel(0,-22,22,11)
+ +'<path d="M-27 -22 A27 27 0 0 1 27 -22 L22 -22 A22 22 0 0 0 -22 -22 Z" fill="#1f7a8c"/>'
+ +'</g>';
+}
 function hdSvg(){
  const lb=(x,y,t,cls,id)=>'<text'+(id?' id="'+id+'"':'')+' x="'+x+'" y="'+y+'" class="lb'+(cls?" "+cls:"")+'">'+t+'</text>';
  const tank=(x,y,s,fill)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="0" y="6" width="40" height="52" rx="9" fill="'+(fill||"#2e86c1")+'"/><rect x="5" y="12" width="5" height="38" rx="2.5" fill="rgba(255,255,255,.35)"/><ellipse cx="20" cy="6" rx="8" ry="2.6" fill="#1b4f72"/></g>';
@@ -2326,17 +2364,18 @@ function hdSvg(){
  const rain=(x,y)=>'<g transform="translate('+x+' '+y+')"><path d="M-16 4 a9 9 0 0 1 2 -17 a12 12 0 0 1 22 -2 a8 8 0 0 1 8 19 Z" fill="#b4c3cc"/><path d="M-8 8 l-3 8 M0 8 l-3 8 M8 8 l-3 8" stroke="#3498db" stroke-width="2.2" stroke-linecap="round"/><path d="M-20 -20 L22 20 M22 -20 L-20 20" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/></g>';
  const tuft=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M0 0 Q-4 -12 -10 -20 M0 0 Q1 -14 2 -24 M0 0 Q5 -12 11 -18" stroke="#4f9a55" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
  const weed=(x,y,n)=>{ let s='<g transform="translate('+x+' '+y+')"><path d="M0 0 V-8" stroke="#6a9a3a" stroke-width="1.6"/>'; const a=[-50,50,-15,15].slice(0,n||4); a.forEach((g,i)=>{ s+='<ellipse cx="0" cy="-5" rx="3.6" ry="6" fill="#7cb342" transform="rotate('+g+' 0 -8) translate(0 '+(-4-i)+')"/>'; }); return s+'</g>'; };
- return '<svg viewBox="0 0 320 190" role="img" aria-label="खरपतवारनाशी छिड़काव का डेमो"><defs><linearGradient id="hdFan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4ef" stop-opacity=".95"/><stop offset="1" stop-color="#7fc4ef" stop-opacity=".12"/></linearGradient><clipPath id="hdTk"><rect x="121" y="73" width="58" height="94" rx="11"/></clipPath></defs>'
+ return '<svg viewBox="0 0 320 190" role="img" aria-label="खरपतवारनाशी छिड़काव का डेमो"><defs><linearGradient id="hdFan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4ef" stop-opacity=".95"/><stop offset="1" stop-color="#7fc4ef" stop-opacity=".12"/></linearGradient><clipPath id="hdTk"><rect x="121" y="73" width="58" height="94" rx="11"/></clipPath><clipPath id="hdTk2"><rect x="93" y="63" width="110" height="98" rx="13"/></clipPath></defs>'
  +'<rect width="320" height="190" fill="#eaf3e1"/><path d="M0 118 Q20 104 40 112 Q60 100 82 110 Q104 98 126 109 Q150 100 172 110 Q196 98 220 108 Q244 100 266 110 Q290 101 320 108 V118 H0Z" fill="#b5d6a4"/><rect y="118" width="320" height="72" fill="#e2c697"/>'
  // तैयारी: सुरक्षा का सामान और फ्लैट फैन नोजल
  +'<g class="sc" data-k="prep"><path d="M0 150 H320 M0 170 H320" stroke="#d6b886" stroke-width="2"/>'
- +'<g transform="translate(96 176)">'+hdMan({pop:true})+'</g>'
+ +'<g class="vhand"><g transform="translate(96 176)">'+hdMan({pop:true})+'</g></g>'
+ +'<g class="vtr"><g transform="translate(106 172)">'+hdTractor({pop:true, spray:true})+'</g>'+lb(64,40,"सादे पानी से जाँच")+'</g>'
  +'<g class="a-pop" style="--d:.9s"><g transform="translate(198 28)"><rect x="0" y="0" width="12" height="9" rx="3.5" fill="#8fd0f5" stroke="#1b4f72" stroke-width="1.6"/><rect x="16" y="0" width="12" height="9" rx="3.5" fill="#8fd0f5" stroke="#1b4f72" stroke-width="1.6"/><path d="M12 4.5 H16 M0 4 L-5 2 M28 4 L33 2" stroke="#1b4f72" stroke-width="1.6"/></g>'+lb(240,37,"चश्मा","st")+'</g>'
  +'<g class="a-pop" style="--d:1.7s"><g transform="translate(197 58)"><path d="M0 4 Q16 -4 32 4 L30 18 Q16 26 2 18Z" fill="#fff" stroke="#7f8c8d" stroke-width="1.2"/><path d="M4 9 H28 M5 14 H27" stroke="#bdc3c7"/></g>'+lb(240,72,"मास्क","st")+'</g>'
  +'<g class="a-pop" style="--d:2.5s"><g transform="translate(205 86) scale(.62)">'+glove+'</g>'+lb(240,102,"दस्ताने","st")+'</g>'
  +'<g class="a-pop" style="--d:3.4s"><circle cx="264" cy="146" r="30" fill="rgba(255,255,255,.6)" stroke="#9fb7a3" stroke-width="1.5"/><path d="M236 126 L258 136" stroke="#5b5b5b" stroke-width="3" stroke-linecap="round"/><rect x="256" y="133" width="10" height="6" rx="1.5" fill="#e67e22" transform="rotate(25 261 136)"/><path class="a-spray" d="M263 141 L240 170 L288 170 Z" fill="url(#hdFan)"/>'+lb(264,187,"फ्लैट फैन नोजल")+'</g></g>'
  // घोल बनाना: आधा पानी, नापी हुई दवा, फिर पूरी टंकी और मिलाना
- +'<g class="sc" data-k="mix"><rect x="96" y="170" width="132" height="6" rx="3" fill="rgba(60,40,20,.15)"/>'
+ +'<g class="sc" data-k="mix"><g class="vhand"><rect x="96" y="170" width="132" height="6" rx="3" fill="rgba(60,40,20,.15)"/>'
  +'<g class="a-in" style="--d:6.3s"><g class="a-stir" style="--d:6.5s"><rect x="147" y="36" width="6" height="76" rx="3" fill="#a0703c"/></g></g>'
  +'<rect x="118" y="70" width="64" height="100" rx="14" fill="rgba(255,255,255,.72)"/><g clip-path="url(#hdTk)"><rect class="a-fill" x="121" y="73" width="58" height="94"/></g>'
  +'<rect x="118" y="70" width="64" height="100" rx="14" fill="none" stroke="#2e86c1" stroke-width="3"/><path d="M121 96.5 h8 M121 120 h10 M121 143.5 h8" stroke="#2e86c1" stroke-width="2"/><ellipse cx="150" cy="70" rx="12" ry="3.4" fill="#1b4f72"/><path d="M182 150 h10 v-48" stroke="#555" stroke-width="3" stroke-linecap="round" fill="none"/>'
@@ -2346,6 +2385,21 @@ function hdSvg(){
  +lb(206,32,"नापकर डालें","st")+'<text id="hdDoseLb" class="lb st big" x="206" y="50"></text>'
  +'<g class="a-pop" style="--d:6.1s"><path d="M106 80 H118" stroke="#1d3324" stroke-width="1.2" stroke-dasharray="3 2"/><text id="hdFullLb" class="lb" x="70" y="84">पूरी टंकी</text></g>'
  +'<g class="a-pop" style="--d:6.6s">'+lb(122,52,"मिलाएँ")+'</g></g>'
+ +'<g class="vtr"><rect x="84" y="170" width="132" height="6" rx="3" fill="rgba(60,40,20,.15)"/>'
+ +'<g transform="translate(46 172)"><circle cx="0" cy="-22" r="22" fill="#2b2b2b"/><circle cx="0" cy="-22" r="11" fill="#f1c40f"/><circle cx="0" cy="-22" r="4" fill="#7f8c8d"/><rect x="-30" y="-31" width="60" height="9" rx="3" fill="#34495e"/><path d="M-27 -22 A27 27 0 0 1 27 -22 L22 -22 A22 22 0 0 0 -22 -22 Z" fill="#1f7a8c"/></g>'
+ +'<path d="M74 150 L92 140 M74 136 L92 128" stroke="#555" stroke-width="3" stroke-linecap="round"/><path d="M100 164 V172 M196 164 V172" stroke="#555" stroke-width="3"/>'
+ +'<rect x="90" y="60" width="116" height="104" rx="16" fill="rgba(255,255,255,.72)"/><g clip-path="url(#hdTk2)"><rect class="a-fill2" x="93" y="63" width="110" height="98"/></g>'
+ +'<rect x="90" y="60" width="116" height="104" rx="16" fill="none" stroke="#2e86c1" stroke-width="3"/><path d="M93 87.5 h8 M93 112 h10 M93 136.5 h8" stroke="#2e86c1" stroke-width="2"/><ellipse cx="148" cy="60" rx="13" ry="3.6" fill="#1b4f72"/>'
+ +'<g class="a-in" style="--d:7.1s"><g class="a-swirl" style="--d:7.2s"><g transform="translate(148 120)"><path d="M-18 0 A18 18 0 0 1 14 -11" stroke="#1b4f72" stroke-width="2.4" fill="none"/><path d="M14 -11 l-1 7 l6 -4z" fill="#1b4f72"/><path d="M18 0 A18 18 0 0 1 -14 11" stroke="#1b4f72" stroke-width="2.4" fill="none"/><path d="M-14 11 l1 -7 l-6 4z" fill="#1b4f72"/></g></g></g>'
+ +'<g class="a-pop" style="--d:1.6s"><path d="M80 112 H93" stroke="#1d3324" stroke-width="1.2" stroke-dasharray="3 2"/>'+lb(50,108,"आधा पानी")+'</g>'
+ +'<g class="a-pop" style="--d:6.7s"><path d="M84 68 H93" stroke="#1d3324" stroke-width="1.2" stroke-dasharray="3 2"/><text id="hdFullLbT" class="lb" x="46" y="72">500 लीटर तक</text></g>'
+ +'<path d="M214 132 H246 L242 160 H218 Z" fill="#95a5a6"/><path d="M214 132 Q230 118 246 132" stroke="#7f8c8d" stroke-width="1.6" fill="none"/>'
+ +'<g class="a-tilt" style="--d:2s"><g transform="translate(255 86)"><path d="M0 0 H24 L22 30 H2 Z" fill="rgba(255,255,255,.92)" stroke="#7f8c8d" stroke-width="1.5"/><rect x="3" y="15" width="18" height="14" fill="#e67e22" opacity=".85"/><path d="M4 8 h5 M4 14 h7 M4 20 h5" stroke="#7f8c8d"/></g></g>'
+ +sdFall(230,102,6,2.8,"#e67e22",0,"drop")
+ +'<g class="a-in" style="--d:3.9s"><g class="a-stir" style="--d:4s"><rect x="228" y="104" width="4" height="46" rx="2" fill="#a0703c"/></g></g>'
+ +lb(262,50,"नापकर बाल्टी में")+'<text id="hdDoseLbT" class="lb big" x="262" y="68"></text>'
+ +'<g class="a-pop" style="--d:4.8s"><path d="M216 126 Q196 40 162 52" stroke="#1d3324" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/><path d="M160 53 l9 -6 l-1 10z" fill="#1d3324"/>'+lb(196,34,"टंकी में डालें")+'</g>'
+ +'<g class="a-pop" style="--d:7.2s">'+lb(148,186,"पंप चलाकर मिलाएँ")+'</g></g></g>'
  // कब छिड़कें: बुवाई के बाद वाली दवा (pre) और खड़ी फसल वाली दवा (post)
  +'<g class="sc" data-k="when">'
  +'<g class="vpre"><rect y="118" width="320" height="11" fill="#c9a36b"/><g fill="#5dade2">'+[18,58,104,150,196,240,286].map((x,i)=>'<ellipse cx="'+x+'" cy="'+(121+(i%2)*3)+'" rx="2.4" ry="1.5"/>').join("")+'</g>'
@@ -2360,7 +2414,7 @@ function hdSvg(){
  +'<g class="a-pop" style="--d:1.4s">'+wind(150,42)+lb(160,82,"तेज हवा नहीं")+'</g>'
  +'<g class="a-pop" style="--d:2.3s">'+rain(260,38)+lb(260,82,"बारिश से पहले नहीं")+'</g></g>'
  // छिड़काव: बुवाई के बाद वाली दवा में पीछे की ओर चलना; खड़ी फसल में आगे
- +'<g class="sc" data-k="spray"><path d="M0 136 H320 M0 152 H320" stroke="#d6b886" stroke-width="2"/>'
+ +'<g class="sc" data-k="spray"><g class="vhand"><path d="M0 136 H320 M0 152 H320" stroke="#d6b886" stroke-width="2"/>'
  +'<g class="vpre"><rect class="a-band" style="--du:8s;--d:.6s" x="31" y="166" width="180" height="11" rx="3" fill="#7a5a35" opacity=".3"/>'
  +'<g class="a-walk" style="--dx:180px;--du:8s;--d:.6s"><g transform="translate(80 174) scale(-1 1)">'+hdMan({walk:true, spray:true})+'</g></g>'
  +'<g class="a-pop" style="--d:.4s">'+lb(96,34,"पीछे की ओर चलें")+'</g></g>'
@@ -2369,14 +2423,21 @@ function hdSvg(){
  +'<g class="a-walk" style="--dx:190px;--du:8s;--d:.6s"><g transform="translate(30 174)">'+hdMan({walk:true, spray:true})+'</g></g>'
  +'<g class="a-pop" style="--d:.4s">'+lb(96,34,"एक जैसी चाल से चलें")+'</g></g>'
  +'<g class="a-pop" style="--d:1.2s">'+lb(96,54,"एक जगह दोबारा नहीं")+'</g>'
- +'<g class="a-pop" style="--d:1.8s"><rect x="200" y="14" width="112" height="26" rx="13" fill="#fff" stroke="#9fb7a3" stroke-width="1.5"/><text id="hdTkLb" class="lb" x="256" y="31.5"></text></g>'
  +'<path d="M84 186 H246" stroke="#1d3324" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M252 186 l-8 -4 v8z" fill="#1d3324"/></g>'
+ +'<g class="vtr"><polygon points="20,122 140,122 182,180 62,180" fill="#7a5a35" opacity=".3"/>'
+ +'<g class="a-walk" style="--dx:120px;--du:8s;--d:.6s"><polygon transform="translate(110 172)" points="-92.9,-54 420,-54 420,18 -40.8,18" fill="#e2c697"/></g>'
+ +'<path d="M0 126 H320 M0 136 H320 M0 148 H320 M0 162 H320 M0 178 H320" stroke="#d6b886" stroke-width="1.6"/>'
+ +'<g class="vpost">'+[14,54,94,134,174,214,254,294].map(x=>'<g transform="translate('+x+' 148) scale(.7)">'+tuft(0,0)+'</g>').join("")+[22,66,110,154,198,242,286].map(x=>tuft(x,178)).join("")+'</g>'
+ +'<g class="a-walk" style="--dx:120px;--du:8s;--d:.6s"><g transform="translate(110 172)">'+hdTractor({spin:true, spray:true})+'</g></g>'
+ +'<g class="a-pop" style="--d:.4s">'+lb(96,34,"एक जैसी चाल")+'</g><g class="a-pop" style="--d:1.2s">'+lb(96,54,"पट्टी पर दोबारा नहीं")+'</g></g>'
+ +'<g class="a-pop" style="--d:1.8s"><rect x="200" y="14" width="112" height="26" rx="13" fill="#fff" stroke="#9fb7a3" stroke-width="1.5"/><text id="hdTkLb" class="lb" x="256" y="31.5"></text></g></g>'
  // बाद में: टंकी धोना, 2,4-D की टंकी अलग (या नहाना), खाली डिब्बा दबाना, निराई
  +'<g class="sc" data-k="after"><rect width="320" height="190" fill="#f1f6ea"/><path d="M160 8 V182 M8 95 H312" stroke="#d5dfcc" stroke-width="1.5"/>'
- +'<g class="a-pop" style="--d:.3s">'+tank(38,40,.75)+'<g class="a-tilt" style="--d:.8s"><g transform="translate(78 4)"><path d="M0 0 H26 L22 22 H4 Z" fill="#95a5a6"/><path d="M0 0 Q13 -12 26 0" stroke="#7f8c8d" stroke-width="1.6" fill="none"/></g></g>'+sdFall(57,15,6,1.5,"#5dade2",0,"drop")
+ +'<g class="a-pop" style="--d:.3s"><g class="vhand">'+tank(38,40,.75)+'<g class="a-tilt" style="--d:.8s"><g transform="translate(78 4)"><path d="M0 0 H26 L22 22 H4 Z" fill="#95a5a6"/><path d="M0 0 Q13 -12 26 0" stroke="#7f8c8d" stroke-width="1.6" fill="none"/></g></g>'+sdFall(57,15,6,1.5,"#5dade2",0,"drop")+'</g>'
+ +'<g class="vtr"><g transform="translate(28 40)"><rect width="60" height="38" rx="9" fill="#f4f6f6" stroke="#2e86c1" stroke-width="2"/><ellipse cx="30" cy="1" rx="8" ry="2.4" fill="#1b4f72"/><text x="30" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#2e86c1">500</text></g><path d="M2 34 Q12 6 40 10 Q54 12 56 22" stroke="#27ae60" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="53" y="20" width="6" height="5" rx="1" fill="#1e8449"/>'+sdFall(58,8,6,1.2,"#5dade2",0,"drop")+'</g>'
  +'<g transform="translate(96 50)"><rect width="26" height="30" rx="3" fill="#fff" stroke="#2e86c1" stroke-width="1.5"/><text x="13" y="19" text-anchor="middle" font-size="9" font-weight="700" fill="#2e86c1">सोडा</text></g>'
  +'<g class="dclk"><g transform="translate(140 30)"><circle r="11" fill="#fff" stroke="#34495e" stroke-width="2"/><path d="M0 0 V-7 M0 0 L5 3" stroke="#34495e" stroke-width="2" stroke-linecap="round"/></g>'+lb(140,56,"2 घंटे")+'</g>'+lb(80,91,"पानी, फिर सोडे से धोएँ")+'</g>'
- +'<g class="a-pop" style="--d:2.6s"><g class="d24">'+tank(186,22,.8)+'<g transform="translate(270 54)"><path d="M0 26 V-6 M0 6 L-10 -4 M0 0 L10 -10" stroke="#4f9a55" stroke-width="2.4" stroke-linecap="round"/><g fill="#f4d03f">'+[[-10,-8],[10,-14],[0,-10],[-4,-14],[5,-6]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4"/>').join("")+'</g></g><path d="M226 50 H252" stroke="#c0392b" stroke-width="2"/><path d="M233 38 L247 62 M247 38 L233 62" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/>'+lb(240,91,"2,4-D वाली टंकी अलग")+'</g>'
+ +'<g class="a-pop" style="--d:2.6s"><g class="d24"><g class="vhand">'+tank(186,22,.8)+'</g><g class="vtr"><g transform="translate(176 32)"><rect width="46" height="30" rx="8" fill="#f4f6f6" stroke="#2e86c1" stroke-width="2"/><ellipse cx="23" cy="1" rx="6" ry="2" fill="#1b4f72"/></g></g>'+'<g transform="translate(270 54)"><path d="M0 26 V-6 M0 6 L-10 -4 M0 0 L10 -10" stroke="#4f9a55" stroke-width="2.4" stroke-linecap="round"/><g fill="#f4d03f">'+[[-10,-8],[10,-14],[0,-10],[-4,-14],[5,-6]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4"/>').join("")+'</g></g><path d="M226 50 H252" stroke="#c0392b" stroke-width="2"/><path d="M233 38 L247 62 M247 38 L233 62" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/>'+lb(240,91,"2,4-D वाली टंकी अलग")+'</g>'
  +'<g class="nod"><g transform="translate(240 50)"><rect x="-22" y="-6" width="44" height="20" rx="9" fill="#f5b7b1" stroke="#d98880" stroke-width="1.5"/><g fill="#fff" stroke="#aed6f1">'+[[-16,-14,6],[-2,-20,7],[13,-14,5],[20,-24,4]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'"/>').join("")+'</g></g>'+lb(240,91,"साबुन से नहाएँ")+'</g></g>'
  +'<g class="a-pop" style="--d:4s"><ellipse cx="80" cy="164" rx="34" ry="8" fill="#6d4c41"/><path d="M40 160 q12 -14 26 -2" fill="#a1887f"/>'
  +'<g class="a-sink" style="--d:4.2s"><g transform="translate(74 134)"><rect x="0" y="6" width="13" height="22" rx="3" fill="#ecf0f1" stroke="#95a5a6"/><rect x="3" y="0" width="7" height="7" rx="1.5" fill="#c0392b"/></g></g>'
@@ -2389,7 +2450,7 @@ function hdInfo(){
  const c=CROPS[S.crop], u=UNITS.find(x=>x.id===S.unit), area=S.area>0?S.area:0, ha=area*u.m2/10000, water=ha*S.water, tanks=water/S.tank;
  const rows=c.rows.filter(r=>!r.group), r=rows[HD&&HD.sel>=0&&HD.sel<rows.length?HD.sel:0];
  const full=Math.floor(tanks+1e-6); let remW=water-full*S.tank; if(remW<0.5) remW=0;
- return {c:c, u:u, area:area, ha:ha, water:water, tanks:tanks, full:full, remW:remW, r:r, perTank:r.ha*S.tank/S.water, perL:r.ha/S.water, total:r.ha*ha, pre:weedTime(r)!=="post", is24:/^2,4-D/.test(r.name), tk:/^2,4-D/.test(r.name)?(/एस्टर/.test(r.name)?"e":"d"):/ग्लाइफोसेट/.test(r.name)?"g":""};
+ return {c:c, u:u, area:area, ha:ha, water:water, tanks:tanks, full:full, remW:remW, r:r, perTank:r.ha*S.tank/S.water, perL:r.ha/S.water, total:r.ha*ha, pre:weedTime(r)!=="post", is24:/^2,4-D/.test(r.name), tk:/^2,4-D/.test(r.name)?(/एस्टर/.test(r.name)?"e":"d"):/ग्लाइफोसेट/.test(r.name)?"g":"", tr:S.tank>=100};
 }
 function hdCard(c){
  const rows=c.rows.filter(r=>!r.group);
@@ -2405,16 +2466,21 @@ function hdCard(c){
  const NM={prep:"तैयारी",mix:"घोल बनाना",when:"कब छिड़कें",spray:"छिड़काव",after:"बाद में"};
  HD.api=demoBox(card,{id:"hd", min:9500, title:"डेमो: खरपतवारनाशी कैसे छिड़कें", svg:hdSvg(), cls:"hdst", top:top, list:["prep","mix","when","spray","after"], names:NM,
   hint:"मात्रा ऊपर भरी जमीन, टंकी और पानी के हिसाब से है। दवा बदलनी हो तो ऊपर चुनें; नीचे हर दवा के कार्ड में भी यही मात्रा है।",
-  onShow:(k,st)=>{ const D=hdInfo(); st.dataset.t=D.pre?"pre":"post"; st.dataset.d=D.tk==="g"?"g":D.tk?"d":"";
+  onShow:(k,st)=>{ const D=hdInfo(); st.dataset.m=D.tr?"tr":"hand"; st.dataset.t=D.pre?"pre":"post"; st.dataset.d=D.tk==="g"?"g":D.tk?"d":"";
    const t=(id,v)=>{ const e=st.querySelector("#"+id); if(e) e.textContent=v; };
    t("hdDoseLb", D.full>=1 && D.perTank<2 && S.tank<100 ? "घोल "+num(1000/D.tanks)+" मिली" : amt(D.full<1?D.total:D.perTank, D.r.u));
    t("hdFullLb", D.full<1 ? num(D.water)+" लीटर" : S.tank+" लीटर तक");
+   t("hdDoseLbT", amt(D.full<1?D.total:D.perTank, D.r.u)); t("hdFullLbT", D.full<1 ? num(D.water)+" लीटर तक" : S.tank+" लीटर तक");
    t("hdWeedLb", D.tk==="g" ? "मात्रा नापकर, ज्यादा नहीं" : "खरपतवार 2-4 पत्ती के हों");
    t("hdTkLb", D.area>0 ? "कुल "+hdTanks(D.full,D.remW) : S.tank+" लीटर टंकी"); },
   cap:k=>{ const D=hdInfo(), r=D.r, A=v=>amt(v,r.u), from=r.from ? "यह दवा आपके जिले की सिफारिश में नहीं है; यह "+ZAREA[r.from]+" जिलों की सिफारिश है।" : "";
-   if(k==="prep") return {t:"तैयारी", p:"छिड़काव से पहले दस्ताने, मास्क, चश्मा और पूरी बाँह के कपड़े पहनें। स्प्रेयर में फ्लैट फैन या फ्लड जेट नोजल लगाएँ और पहले सादे पानी से चलाकर देख लें कि कहीं से रिसाव न हो।"};
+   if(k==="prep") return {t:"तैयारी", p:"छिड़काव से पहले दस्ताने, मास्क, चश्मा और पूरी बाँह के कपड़े पहनें। "+(D.tr ? "बूम पर फ्लैट फैन या फ्लड जेट नोजल लगाएँ और पहले सादे पानी से चलाकर देख लें कि सब नोजल बराबर छिड़क रहे हैं और कहीं से रिसाव न हो।" : "स्प्रेयर में फ्लैट फैन या फ्लड जेट नोजल लगाएँ और पहले सादे पानी से चलाकर देख लें कि कहीं से रिसाव न हो।")};
    if(k==="mix"){ const tiny=D.full>=1 && D.perTank<2 && S.tank<100; let p, rows=[];
-    if(D.full<1 && D.area>0){ p="आपके खेत के लिए केवल "+num(D.water)+" लीटर पानी चाहिए। टंकी में आधा पानी भरें, "+r.name+" "+A(D.total)+" सिरिंज या नपने से नापकर डालें, फिर "+num(D.water)+" लीटर तक पानी भरकर डंडे से अच्छी तरह मिलाएँ।"; rows=[["पूरी जमीन के लिए कुल दवा",A(D.total)],["पानी",num(D.water)+" लीटर"]]; }
+    if(D.tr){ const amtT=D.full<1&&D.area>0?D.total:D.perTank, fill=D.full<1&&D.area>0?num(D.water)+" लीटर":S.tank+" लीटर";
+     p=(D.full<1&&D.area>0 ? "आपके खेत के लिए केवल "+num(D.water)+" लीटर पानी चाहिए। " : "")+"ट्रैक्टर की टंकी में आधा साफ पानी भरें। "+r.name+" "+A(amtT)+" नपने से नापें, पहले बाल्टी में थोड़े पानी में घोलें और फिर टंकी में डालें। टंकी "+fill+" तक भरें और पंप चलाकर घोल को अच्छी तरह मिलने दें।";
+     rows= D.full<1&&D.area>0 ? [["पूरी जमीन के लिए कुल दवा",A(D.total)],["पानी",num(D.water)+" लीटर"]] : [["हर "+S.tank+" लीटर टंकी में",A(D.perTank)]];
+     if(!(D.full<1) && D.remW>0) rows.push(["आखिरी टंकी: "+num(D.remW)+" लीटर पानी में",A(D.perL*D.remW)]); if(!(D.full<1) && D.area>0) rows.push(["पूरी जमीन के लिए कुल दवा",A(D.total)]); }
+    else if(D.full<1 && D.area>0){ p="आपके खेत के लिए केवल "+num(D.water)+" लीटर पानी चाहिए। टंकी में आधा पानी भरें, "+r.name+" "+A(D.total)+" सिरिंज या नपने से नापकर डालें, फिर "+num(D.water)+" लीटर तक पानी भरकर डंडे से अच्छी तरह मिलाएँ।"; rows=[["पूरी जमीन के लिए कुल दवा",A(D.total)],["पानी",num(D.water)+" लीटर"]]; }
     else if(tiny){ p="दवा की मात्रा बहुत कम है, इसलिए पहले कुल "+A(D.total)+" "+r.name+" को 1 लीटर पानी में घोल लें। फिर हर टंकी में आधा पानी भरकर इस घोल का "+num(1000/D.tanks)+" मिली डालें, टंकी "+S.tank+" लीटर तक भरें और डंडे से मिलाएँ।"; rows=[["कुल दवा, 1 लीटर पानी में",A(D.total)],["हर टंकी में यह घोल",num(1000/D.tanks)+" मिली"]]; }
     else { p="टंकी में आधा साफ पानी भरें। फिर "+r.name+" "+A(D.perTank)+" सिरिंज या नपने से नापकर डालें। टंकी "+S.tank+" लीटर तक भरें और डंडे से अच्छी तरह मिलाएँ।"; rows=[["हर "+S.tank+" लीटर टंकी में",A(D.perTank)]];
      if(D.remW>0) rows.push(["आखिरी टंकी: "+num(D.remW)+" लीटर पानी में",A(D.perL*D.remW)]); if(D.area>0) rows.push(["पूरी जमीन के लिए कुल दवा",A(D.total)]); }
@@ -2426,14 +2492,16 @@ function hdCard(c){
      : "कब छिड़कें: "+r.when+"। खड़ी फसल में दवा तब डालें जब खरपतवार 2 से 4 पत्ती के हों। पाले का डर हो, तेज हवा चल रही हो या बारिश आने वाली हो तो न छिड़कें; ऊपर “आज छिड़काव के लिए मौसम” देख लें।";
     return {t:"कब छिड़कें", p:p, note:from}; }
    if(k==="spray"){ const tk = D.area>0 ? (D.full<1 ? " आपकी "+num(D.area)+" "+D.u.name+" जमीन में "+num(D.water)+" लीटर घोल लगेगा, एक टंकी से कम।" : " आपकी "+num(D.area)+" "+D.u.name+" जमीन में कुल "+num(D.water)+" लीटर घोल लगेगा, यानी "+hdTanks(D.full,D.remW)+"।") : "";
-    const big=S.tank>=100, p=(big ? "ट्रैक्टर स्प्रेयर की चाल और बूम की ऊँचाई एक जैसी रखें।" : D.pre ? "नोजल को जमीन से एक जैसी ऊँचाई पर रखें और एक जैसी चाल से चलें। बुवाई के बाद वाली दवा छिड़कते समय पीछे की ओर चलें, ताकि छिड़की हुई जमीन पर पैर न पड़ें।" : "नोजल को खरपतवार से एक जैसी ऊँचाई पर रखें और एक जैसी चाल से चलें, ताकि पूरे खेत में दवा एकसार पड़े।")+" एक ही जगह दोबारा न छिड़कें, दोहरा छिड़काव फसल को नुकसान करता है।"+tk;
+    const big=D.tr, p=(big ? "ट्रैक्टर एक जैसी चाल से चलाएँ और बूम को जमीन से एक जैसी ऊँचाई पर रखें। अगली पट्टी पिछली पट्टी के किनारे से शुरू करें, ताकि कोई जगह छूटे नहीं।" : D.pre ? "नोजल को जमीन से एक जैसी ऊँचाई पर रखें और एक जैसी चाल से चलें। बुवाई के बाद वाली दवा छिड़कते समय पीछे की ओर चलें, ताकि छिड़की हुई जमीन पर पैर न पड़ें।" : "नोजल को खरपतवार से एक जैसी ऊँचाई पर रखें और एक जैसी चाल से चलें, ताकि पूरे खेत में दवा एकसार पड़े।")+" एक ही जगह दोबारा न छिड़कें, दोहरा छिड़काव फसल को नुकसान करता है।"+tk;
     return {t:"छिड़काव", p:p, rows: D.area>0 ? [["कुल घोल",num(D.water)+" लीटर ("+S.water+" लीटर प्रति हेक्टेयर)"],["टंकियाँ ("+S.tank+" लीटर)",hdTanks(D.full,D.remW)]] : []}; }
-   const end="दवा के खाली डिब्बे गड्ढे में दबाएँ और साबुन से नहाएँ। दवा के 30 से 45 दिन बाद एक निराई-गुड़ाई जरूर करें।";
-   if(!D.tk) return {t:"बाद में", p:"छिड़काव के बाद टंकी को दो बार साफ पानी से, फिर कपड़े धोने के सोडे के घोल (15 लीटर में 75 ग्राम) से और आखिर में फिर साफ पानी से धोएँ। "+end};
-   const nm=D.tk==="g"?"ग्लाइफोसेट":"2,4-D", rows=[["सोडा, हर 15 लीटर पानी में","75 ग्राम"]];
-   if(D.tk!=="g") rows.push(["सोडे का घोल टंकी में रखें","कम से कम 2 घंटे"]); if(D.tk==="e") rows.push(["मिट्टी का तेल, हर 15 लीटर में","600 मिली"]);
+   const end="दवा के खाली डिब्बे गड्ढे में दबाएँ और साबुन से नहाएँ। दवा के 30 से 45 दिन बाद एक निराई-गुड़ाई जरूर करें।", T=tankAmt(S.tank), W=T.w+" लीटर", SO=amt(T.soda,"g");
+   const rinse = T.tr ? "टंकी में "+W+" साफ पानी डालें, पंप चलाकर बूम और नोजल से निकाल दें; ऐसा दो बार करें।" : "टंकी को दो बार साफ पानी से धोएँ।";
+   if(!D.tk) return {t:"बाद में", p:"छिड़काव के बाद "+(T.tr ? rinse+" फिर "+W+" पानी में "+SO+" कपड़े धोने का सोडा घोलकर पंप चलाएँ और बूम से निकालें, और आखिर में फिर साफ पानी से धोएँ। " : "टंकी को दो बार साफ पानी से, फिर कपड़े धोने के सोडे के घोल ("+W+" में "+SO+") से और आखिर में फिर साफ पानी से धोएँ। ")+end};
+   const nm=D.tk==="g"?"ग्लाइफोसेट":"2,4-D", rows=[["सोडा, हर "+W+" पानी में",SO]];
+   if(D.tk!=="g") rows.push(["सोडे का घोल टंकी में रखें","कम से कम 2 घंटे"]); if(D.tk==="e") rows.push(["मिट्टी का तेल, हर "+W+" में",amt(T.ker,"ml")]);
+   const soda = T.tr ? "फिर "+W+" पानी में "+SO+" कपड़े धोने का सोडा घोलें और पंप चलाकर बूम तक घोल भरें" : "फिर "+W+" पानी में "+SO+" कपड़े धोने का सोडा घोलकर टंकी भरें और थोड़ा घोल नोजल से निकालें";
    return {t:"बाद में: "+nm+" की टंकी की सफाई", rows:rows, note:"पूरा तरीका नीचे इस दवा के कार्ड में “इस दवा के बाद टंकी कैसे साफ करें” में है।",
-    p:"छिड़काव खत्म होते ही बचा घोल उसी खेत में छिड़क दें। टंकी को दो बार साफ पानी से धोएँ। फिर 15 लीटर पानी में 75 ग्राम कपड़े धोने का सोडा घोलकर टंकी भरें और थोड़ा घोल नोजल से निकालें"+(D.tk==="g"?", फिर बाकी भी निकाल दें।":"; बाकी घोल कम से कम 2 घंटे, हो सके तो रात भर टंकी में रहने दें।")+(D.tk==="e"?" यह दवा तेल वाली है, इसलिए सोडे के घोल में 600 मिली मिट्टी का तेल और एक चम्मच कपड़े धोने का पाउडर भी मिलाएँ।":"")+" नोजल और छलनी अलग से धोकर आखिर में दो बार साफ पानी से धोएँ। "+(D.tk==="g" ? "धोने के बाद ही यह टंकी किसी दूसरी दवा या फसल के लिए काम में लें; हो सके तो ग्लाइफोसेट के लिए अलग टंकी रखें। " : "यह टंकी सरसों, चना, जीरा या सब्जी पर न चलाएँ; हो सके तो 2,4-D के लिए अलग टंकी रखें। ")+end}; }});
+    p:"छिड़काव खत्म होते ही बचा घोल उसी खेत में छिड़क दें। "+rinse+" "+soda+(D.tk==="g"?", फिर बाकी भी निकाल दें।":"; यह घोल कम से कम 2 घंटे, हो सके तो रात भर टंकी में रहने दें।")+(D.tk==="e"?" यह दवा तेल वाली है, इसलिए सोडे के घोल में "+amt(T.ker,"ml")+" मिट्टी का तेल और लगभग "+T.det+" ग्राम कपड़े धोने का पाउडर भी मिलाएँ।":"")+" नोजल, छलनी"+(T.tr?", फिल्टर":"")+" अलग से धोकर आखिर में दो बार साफ पानी से धोएँ। "+(D.tk==="g" ? "धोने के बाद ही यह टंकी किसी दूसरी दवा या फसल के लिए काम में लें; हो सके तो ग्लाइफोसेट के लिए अलग टंकी रखें। " : "यह टंकी सरसों, चना, जीरा या सब्जी पर न चलाएँ; हो सके तो 2,4-D के लिए अलग टंकी रखें। ")+end}; }});
  se.onchange=()=>{ HD.sel=+se.value; S.hdr[c.name]=rows[HD.sel].name; save(); HD.api.refresh(); };
  return card;
 }
@@ -2605,13 +2673,17 @@ function weedFilter(crop){
  NSW DPI "Cleaning spray equipment" (2,4-D एस्टर: 100 लीटर में 500 ग्राम सोडा + 4 लीटर मिट्टी का तेल + 125 ग्राम डिटर्जेंट, कम से कम 2 घंटे या रात भर);
  Cornell NRCCA (2,4-D लवण या अमाइन: सोडे का घोल कम से कम 2 घंटे); PNW Weed Management Handbook (तीन बार धुलाई, नोजल-छलनी अलग से, धुली टंकी से सादा पानी छिड़ककर जाँच);
  UF/IFAS PI291 (बचा घोल रात भर टंकी में न छोड़ें)। k: "e" 2,4-D एस्टर, "d" 2,4-D लवण या अमाइन, "g" ग्लाइफोसेट, "" सब एक साथ। */
+// टंकी के नाप से मात्रा: हाथ वाली टंकी पूरी भरकर; ट्रैक्टर की टंकी में हर धुलाई के लिए टंकी का दसवाँ हिस्सा पानी (SDSU Extension, "General Cleaning Recommendations for Sprayer Equipment")।
+// सोडा 0.5% (हर लीटर में 5 ग्राम), मिट्टी का तेल 4% (40 मिली), कपड़े धोने का पाउडर लगभग 1.25 ग्राम प्रति लीटर (NSW DPI का अनुपात)।
+function tankAmt(T){ const tr=T>=100, w=tr?Math.round(T/10):T; return {tr:tr, w:w, soda:w*5, ker:w*40, det:Math.max(5,Math.round(w*4/3/5)*5)}; }
 function tankSteps(k){
+ const A=tankAmt(S.tank||15), W=A.w+" लीटर", SO=amt(A.soda,"g");
  const L=[["छिड़काव खत्म होते ही","बचा घोल उसी खेत में छिड़क दें। घोल टंकी में रात भर न छोड़ें।"],
-  ["दो बार साफ पानी","टंकी में साफ पानी भरकर हिलाएँ और नोजल से चलाकर निकाल दें। ऐसा दो बार करें।"],
-  ["सोडे का घोल","15 लीटर पानी में 75 ग्राम कपड़े धोने का सोडा घोलकर टंकी भरें और थोड़ा घोल नोजल से निकालें। "+(k==="g" ? "फिर बाकी घोल भी नोजल से निकाल दें।" : k ? "बाकी घोल टंकी में कम से कम 2 घंटे, हो सके तो रात भर रहने दें, फिर निकाल दें।" : "2,4-D के बाद यह घोल टंकी में कम से कम 2 घंटे, हो सके तो रात भर रहने दें; ग्लाइफोसेट के बाद तुरंत निकाल सकते हैं।")]];
- if(k==="e"||k==="") L.push([k?"यह दवा तेल वाली (एस्टर) है":"2,4-D एथिल एस्टर (EC) के बाद","सोडे के इसी घोल में 600 मिली मिट्टी का तेल और एक चम्मच (लगभग 20 ग्राम) कपड़े धोने का पाउडर भी मिलाएँ।"]);
- L.push(["नोजल और छलनी","नोजल, छलनी और ढक्कन खोलकर अलग से धोएँ।"],
-  ["फिर दो बार पानी","आखिर में साफ पानी से दो बार धोकर नोजल से चलाएँ।"],
+  ["दो बार साफ पानी", A.tr ? "टंकी में "+W+" (टंकी का दसवाँ हिस्सा) साफ पानी डालें, पंप चलाकर बूम और नोजल से निकाल दें। ऐसा दो बार करें।" : "टंकी में साफ पानी भरकर हिलाएँ और नोजल से चलाकर निकाल दें। ऐसा दो बार करें।"],
+  ["सोडे का घोल",(A.tr ? W+" पानी में "+SO+" कपड़े धोने का सोडा घोलें और पंप चलाकर बूम तक घोल भरें। " : W+" पानी में "+SO+" कपड़े धोने का सोडा घोलकर टंकी भरें और थोड़ा घोल नोजल से निकालें। ")+(k==="g" ? (A.tr ? "फिर घोल बूम से निकाल दें।" : "फिर बाकी घोल भी नोजल से निकाल दें।") : k ? (A.tr ? "यह" : "बाकी")+" घोल टंकी में कम से कम 2 घंटे, हो सके तो रात भर रहने दें, फिर निकाल दें।" : "2,4-D के बाद यह घोल टंकी में कम से कम 2 घंटे, हो सके तो रात भर रहने दें; ग्लाइफोसेट के बाद तुरंत निकाल सकते हैं।")]];
+ if(k==="e"||k==="") L.push([k?"यह दवा तेल वाली (एस्टर) है":"2,4-D एथिल एस्टर (EC) के बाद","सोडे के इसी घोल में "+amt(A.ker,"ml")+" मिट्टी का तेल और "+(A.det<=25?"एक चम्मच (लगभग "+A.det+" ग्राम)":"लगभग "+A.det+" ग्राम")+" कपड़े धोने का पाउडर भी मिलाएँ।"]);
+ L.push(["नोजल और छलनी", A.tr ? "नोजल, छलनी, फिल्टर और ढक्कन खोलकर अलग से धोएँ।" : "नोजल, छलनी और ढक्कन खोलकर अलग से धोएँ।"],
+  ["फिर दो बार पानी", A.tr ? "आखिर में दो बार साफ पानी ("+W+" हर बार) डालकर पंप चलाएँ और बूम से निकालें।" : "आखिर में साफ पानी से दो बार धोकर नोजल से चलाएँ।"],
   ["धुलाई का पानी","कुएँ, नाली, तालाब या दूसरी फसल के पास न डालें। उसी फसल के खेत में छिड़कें जिसमें यह दवा डाली थी, या खाली जमीन में गड्ढे में डालें।"],
   ["अलग टंकी","हो सके तो 2,4-D और ग्लाइफोसेट के लिए अलग टंकी रखें और उस पर निशान लगा दें। वही टंकी सरसों, चना, जीरा या सब्जी पर चलानी पड़े तो ऊपर के तरीके से धोएँ और पहले कुछ पौधों पर उससे सादा पानी छिड़ककर देख लें।"]);
  return L;
@@ -2620,11 +2692,12 @@ function tankClean(k, title){
  const d=el("details","tclean"), L=tankSteps(k);
  d.appendChild(el("summary",null,title||"2,4-D या ग्लाइफोसेट के बाद टंकी कैसे साफ करें"));
  const ol=el("ol"); L.forEach(x=>{ const li=el("li"); li.appendChild(el("b",null,x[0]+": ")); li.appendChild(document.createTextNode(x[1])); ol.appendChild(li); }); d.appendChild(ol);
- d.appendChild(el("div","tcn","मात्रा 15 लीटर टंकी की है, यानी हर लीटर पानी में 5 ग्राम सोडा"+(k==="e"||k===""?" और 40 मिली मिट्टी का तेल":"")+"। बड़ी टंकी में उसी हिसाब से बढ़ाएँ।"));
+ const A=tankAmt(S.tank||15); d.appendChild(el("div","tcn","मात्रा आपकी "+(S.tank||15)+" लीटर "+(A.tr?"ट्रैक्टर ":"")+"टंकी के लिए है"+(A.tr?": हर धुलाई में टंकी का दसवाँ हिस्सा ("+A.w+" लीटर) पानी लें":"")+"। हर लीटर पानी में 5 ग्राम सोडा"+(k==="e"||k===""?" और 40 मिली मिट्टी का तेल":"")+"। ऊपर टंकी का नाप बदलें तो मात्रा भी बदल जाएगी।"));
  const a=el("div","acts"); a.appendChild(speakBtn(()=>(title||"2,4-D या ग्लाइफोसेट के बाद टंकी कैसे साफ करें")+"। "+L.map(x=>x[0]+": "+x[1]).join(" "))); d.appendChild(a);
  return d;
 }
-document.querySelectorAll("[data-tc]").forEach(x=>x.appendChild(tankClean("")));
+function tankRules(){ window.TC_TANK=S.tank; document.querySelectorAll("[data-tc]").forEach(x=>{ x.textContent=""; x.appendChild(tankClean("")); }); }
+tankRules();
 
 /* ---- बड़े अक्षर ---- */
 function bigSet(){ document.body.classList.toggle("bigtext", !!S.big); $("bigBtn").setAttribute("aria-pressed", String(!!S.big)); }
