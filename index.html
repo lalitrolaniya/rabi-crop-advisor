@@ -276,6 +276,16 @@ details.legend>div{margin-top:5px}
 .share .copy{margin-top:0;text-decoration:none;display:inline-flex;align-items:center}
 .copy.wa{background:linear-gradient(160deg,#128a45,#1fa855);box-shadow:inset 0 -3px 0 #0c6b35}
 .copy.alt{background:var(--surface);color:var(--leaf);border:1.5px solid var(--leaf);box-shadow:none}
+.pvs{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);color:var(--ink);border-top:2px solid var(--line);box-shadow:0 -8px 28px rgba(0,0,0,.2);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.pvs .in{max-width:720px;margin:0 auto}
+.pvs b{display:block;font-size:calc(19px*var(--fs))}
+.pvs p{margin:6px 0 12px;font-size:calc(16px*var(--fs));line-height:1.5}
+.pvs .row{display:flex;flex-wrap:wrap;gap:8px}
+.pvs button{min-height:46px;padding:8px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:calc(16px*var(--fs));cursor:pointer}
+.pvs .go{background:var(--leaf);color:#fff;border:0}
+.pvs .alt{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.pvbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 12px}
+.pvbar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 .mini{border:1.5px solid var(--line);background:var(--surface);color:var(--leaf);border-radius:999px;padding:5px 13px;font-size:calc(14px*var(--fs));font-weight:700;cursor:pointer;min-height:38px}
 .mini[aria-pressed="true"]{background:var(--tint);border-color:var(--leaf)}
@@ -2011,29 +2021,40 @@ function shareRow(lines){
 
 /* ---- सुनें ---- */
 let SPK=null;
-// पढ़ने लायक सादी हिंदी: चिह्नों और छोटे रूपों की जगह पूरे शब्द
-function sayable(t){ return t.replace(/%/g," प्रतिशत ").replace(/\|/g,"। ").replace(/₹/g," रुपये ")
+// पढ़ने लायक सादी हिंदी: चिह्नों, अंग्रेजी अक्षरों और छोटे रूपों की जगह पूरे शब्द
+const SAY_LAT={A:"ए",B:"बी",C:"सी",D:"डी",E:"ई",F:"एफ",G:"जी",H:"एच",I:"आई",J:"जे",K:"के",L:"एल",M:"एम",N:"एन",O:"ओ",P:"पी",Q:"क्यू",R:"आर",S:"एस",T:"टी",U:"यू",V:"वी",W:"डब्ल्यू",X:"एक्स",Y:"वाई",Z:"ज़ेड"};
+function sayable(t){ return String(t).replace(/%/g," प्रतिशत ").replace(/\|/g,"। ").replace(/₹/g," रुपये ")
  .replace(/(\d[\d.]*)\s*[-–]\s*(\d[\d.]*)(?=\s+[\u0900-\u097F])/g,(m,a,b,i,str)=>/[\d\-–.]/.test(str.charAt(i-1)||"") ? m : a+" से "+b).replace(/\s\+\s/g," और ").replace(/×/g," गुणा ").replace(/\s=\s/g," बराबर ")
- .replace(/वर्ग मी\./g,"वर्ग मीटर").replace(/सेमी/g,"सेंटीमीटर").replace(/(\d)\s*मिली(?![\u0900-\u097F])/g,"$1 मिलीलीटर").replace(/\s+/g," "); }
-// हिंदी की पुरुष आवाज: फोन या कंप्यूटर में जो आवाजें हैं उनमें से नाम से पुरुष आवाज चुनी जाती है (Hemant, Madhur, Google की hid / hie आदि)।
-// पुरुष आवाज न मिले तो फोन की हिंदी आवाज को थोड़ा भारी (नीचा सुर) करके बोला जाता है।
-const SPK_MALE=/hemant|madhur|prabhat|ravi|rishi|\bmale\b|#male|पुरुष|hi-in-x-hi[de]/i, SPK_FEMALE=/kalpana|swara|lekha|heera|kiyara|neerja|female|महिला|hi-in-x-hi[ac]/i;
+ .replace(/\b[A-Z]{1,6}\b/g,w=>" "+w.split("").map(c=>SAY_LAT[c]).join(" ")+" ")
+ .replace(/(किलो|ग्राम|मिली|मिलीलीटर|लीटर|क्विंटल|टन|पैकेट)\s*\/\s*(हे\.?|हेक्टेयर|बीघा|एकड़|किलो|लीटर|टंकी)/g,"$1 प्रति $2").replace(/(^|[\s(])हे\.(?=$|[\s)।,])/g,"$1हेक्टेयर")
+ .replace(/([\u0900-\u097F])\.(?=[\u0900-\u097F])/g,"$1 ").replace(/([\u0900-\u097F])\.(?=\s+[\d(\u0900-\u097F])/g,"$1").replace(/([\u0900-\u097F])\s*-\s*(?=[\u0900-\u097F])/g,"$1 ")
+ .replace(/वर्ग मी\./g,"वर्ग मीटर").replace(/सेमी/g,"सेंटीमीटर").replace(/(\d)\s*मिली(?![\u0900-\u0963\u0966-\u097F])/g,"$1 मिलीलीटर").replace(/\s+([।,])/g,"$1").replace(/\s+/g," ").trim(); }
+// फोन की आवाज: फोन में पुरुष हिंदी आवाज हो (Hemant, Madhur आदि) तो वही, नहीं तो फोन की अपनी हिंदी आवाज ज्यों की त्यों (सुर नहीं बदलते)।
+const SPK_MALE=/hemant|madhur|prabhat|ravi|rishi|\bmale\b|#male|पुरुष/i, SPK_FEMALE=/kalpana|swara|lekha|heera|kiyara|neerja|female|महिला/i;
 function spkVoice(){ const vs=(window.speechSynthesis.getVoices()||[]).filter(v=>/^hi/i.test(v.lang||""));
  const m=vs.find(v=>SPK_MALE.test(v.name+" "+(v.voiceURI||"")) && !SPK_FEMALE.test(v.name));
- return {any:vs.length>0, v:m||vs.find(v=>!SPK_FEMALE.test(v.name+" "+(v.voiceURI||"")))||vs[0]||null, male:!!m}; }
+ return {any:vs.length>0, v:m||vs[0]||null, male:!!m}; }
 if("speechSynthesis" in window){ try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged=()=>{}; }catch(e){} }
+function spkReset(b){ if(SPK===b) SPK=null; b.textContent="सुनें"; }
+function spkStop(){ try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){} if(typeof pvStop==="function") pvStop(); if(SPK){ SPK.textContent="सुनें"; SPK=null; } }
+function devSpeak(b,txt){
+ const syn=window.speechSynthesis; if(!syn || typeof SpeechSynthesisUtterance==="undefined"){ spkReset(b); return; }
+ const u=new SpeechSynthesisUtterance(txt); u.lang="hi-IN"; u.rate=0.9; u.pitch=1;
+ const vs=syn.getVoices(), pk=spkVoice(); if(pk.v) u.voice=pk.v;
+ u.onend=u.onerror=()=>{ if(SPK===b){ SPK=null; b.textContent="सुनें"; } };
+ SPK=b; b.textContent="रोकें"; syn.speak(u);
+ if(vs.length && !pk.any && !b.dataset.w){ b.dataset.w="1"; b.insertAdjacentElement("afterend", el("span","copied","इस फोन में हिंदी आवाज नहीं मिली")); }
+}
 function speakBtn(getText){
  const b=el("button","mini spk","सुनें"); b.type="button";
- if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined"){ b.hidden=true; return b; }
+ const dev=("speechSynthesis" in window) && typeof SpeechSynthesisUtterance!=="undefined", pv=typeof pvOk==="function" && pvOk();
+ if(!dev && !pv){ b.hidden=true; return b; }
  b.onclick=()=>{
-  const syn=window.speechSynthesis;
-  if(SPK===b){ syn.cancel(); SPK=null; b.textContent="सुनें"; return; }
-  syn.cancel(); if(SPK) SPK.textContent="सुनें";
-  const u=new SpeechSynthesisUtterance(sayable(getText())); u.lang="hi-IN"; u.rate=0.9;
-  const vs=syn.getVoices(), pk=spkVoice(), hv=pk.v; if(hv) u.voice=hv; u.pitch = pk.male ? 1 : 0.7;
-  u.onend=u.onerror=()=>{ if(SPK===b){ SPK=null; b.textContent="सुनें"; } };
-  SPK=b; b.textContent="रोकें"; syn.speak(u);
-  if(vs.length && !hv && !b.dataset.w){ b.dataset.w="1"; b.insertAdjacentElement("afterend", el("span","copied","इस फोन में हिंदी आवाज नहीं मिली")); }
+  if(SPK===b){ spkStop(); return; }
+  spkStop();
+  const txt=sayable(getText());
+  if(pv && SPV!=="phone"){ pvCtx(); pvStart(b,txt,dev); return; }
+  devSpeak(b,txt);
  };
  return b;
 }
@@ -2245,6 +2266,147 @@ function wxLoad(lat,lon,label){
  $("instBtn").onclick=()=>{ if(dp){ dp.prompt(); dp=null; $("instBtn").hidden=true; } };
  window.addEventListener("appinstalled",()=>{ $("instBtn").hidden=true; });
 })();
+
+/* ---------- सुनें: ऐप की अपनी पुरुष आवाज (हिंदी) ----------
+ फोन का ब्राउज़र आम तौर पर फोन में चुनी एक ही हिंदी आवाज देता है (ज्यादातर महिला की), इसलिए ऐप अपनी आवाज साथ लाता है:
+ Piper की हिंदी पुरुष आवाज "रोहन", जो फोन के अंदर ही बोलती है। पहली बार सुनें दबाने पर किसान से पूछकर आवाज एक बार
+ डाउनलोड होती है (लगभग 75 MB), फिर फोन में रखी रहती है और बिना इंटरनेट भी चलती है।
+ आवाज न चल सके (पुराना फोन, डाउनलोड न हो, किसान मना करे) तो फोन की अपनी हिंदी आवाज बोलती है।
+ आवाज का डेटा: Indic TTS, Hindi Mono Male (IIT Madras), copyright 2016 TTS Consortium, TDIL, MeitY;
+ लाइसेंस https://www.iitm.ac.in/donlab/indictts/downloads/license.pdf . मॉडल Hugging Face (rhasspy/piper-voices) से सीधे आता है।
+ दूसरी आवाज "प्रथम" (CC BY-NC-SA 4.0) भी रखी है; PV_ID बदलकर चुनें।
+*/
+const PV_V={
+ rohan:{n:"रोहन", p:"hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx", b:63221984},
+ pratham:{n:"प्रथम", p:"hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx", b:63516050}
+};
+const PV_ID="rohan";
+const PV_HF="https://huggingface.co/rhasspy/piper-voices/resolve/5e5cbfd83ff2692b1220d72e3effc4a4a62c6dd7/";
+const PV_ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+const PV_PH="https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/";
+const PV_CACHE="rca-voice-1";
+// हर फाइल का पूरा आकार (बाइट), डाउनलोड का प्रतिशत दिखाने के लिए
+const PV_FILES=()=>{ const v=PV_V[PV_ID], m=PV_HF+v.p; return [
+ [m+".json",7000],[m,v.b],[PV_ORT+"ort.wasm.min.js",49026],[PV_ORT+"ort-wasm-simd-threaded.mjs",24618],[PV_ORT+"ort-wasm-simd-threaded.wasm",11246032],
+ [PV_PH+"piper_phonemize.js",120714],[PV_PH+"piper_phonemize.wasm",635212],[PV_PH+"piper_phonemize.data",18077249]]; };
+let PV=null, PVL=null, PVCTX=null, PVRUN=null, SPV="";
+function pvOk(){ try{ return !window.PV_OFF && typeof WebAssembly==="object" && !!(window.AudioContext||window.webkitAudioContext) && typeof BigInt64Array==="function" && !!window.fetch && "caches" in window && window.isSecureContext!==false; }catch(e){ return false; } }
+async function pvGet(url,onB,sig){
+ let c=null;
+ try{ c=await caches.open(PV_CACHE); const hit=await c.match(url); if(hit){ const b=await hit.arrayBuffer(); if(onB) onB(b.byteLength); return b; } }catch(e){ c=null; }
+ const r=await fetch(url,{signal:sig, mode:"cors", credentials:"omit"}); if(!r.ok) throw new Error("http "+r.status+" "+url);
+ let u8;
+ if(r.body && r.body.getReader){ const rd=r.body.getReader(), parts=[]; let n=0;
+  for(;;){ const x=await rd.read(); if(x.done) break; parts.push(x.value); n+=x.value.length; if(onB) onB(x.value.length); }
+  u8=new Uint8Array(n); let o=0; for(const p of parts){ u8.set(p,o); o+=p.length; } }
+ else { u8=new Uint8Array(await r.arrayBuffer()); if(onB) onB(u8.length); }
+ try{ if(c) await c.put(url,new Response(u8,{headers:{"content-type":r.headers.get("content-type")||"application/octet-stream"}})); }catch(e){}
+ return u8.buffer;
+}
+async function pvHave(){ try{ const c=await caches.open(PV_CACHE); for(const f of PV_FILES()){ if(!(await c.match(f[0]))) return false; } return true; }catch(e){ return false; } }
+function pvScript(src){ return new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>no(new Error("script")); document.head.appendChild(s); }); }
+async function pvLoad(onP,sig){
+ const F=PV_FILES(), tot=F.reduce((a,f)=>a+f[1],0); let got=0;
+ const onB=n=>{ got+=n; if(onP) onP(Math.min(99,Math.floor(got*100/tot))); };
+ const B=await Promise.all(F.map(f=>pvGet(f[0],onB,sig)));
+ const blob=(b,t)=>URL.createObjectURL(new Blob([b],{type:t}));
+ const cfg=JSON.parse(new TextDecoder().decode(B[0]));
+ if(!window.ort) await pvScript(blob(B[2],"text/javascript"));
+ // ORT का .mjs blob से चलता है; उसमें import.meta.url की जगह CDN का पता, ताकि वह blob के पते से रास्ता न बनाए (wasm हम खुद देते हैं)
+ const mjs=new TextDecoder().decode(B[3]).split("import.meta.url").join(JSON.stringify(PV_ORT+"ort-wasm-simd-threaded.mjs"));
+ ort.env.wasm.numThreads=1; ort.env.wasm.wasmPaths={mjs:blob(mjs,"text/javascript")}; ort.env.wasm.wasmBinary=B[4];
+ const sess=await ort.InferenceSession.create(new Uint8Array(B[1]),{executionProviders:["wasm"]});
+ if(!window.createPiperPhonemize) await pvScript(blob(B[5],"text/javascript"));
+ let out=null; const pw=blob(B[6],"application/wasm"), pd=blob(B[7],"application/octet-stream");
+ const ph=await createPiperPhonemize({print:d=>{ out=d; }, printErr:()=>{}, noInitialRun:true, locateFile:u=>u.endsWith(".wasm")?pw:u.endsWith(".data")?pd:u});
+ const phon=t=>{ out=null; ph.callMain(["-l",(cfg.espeak&&cfg.espeak.voice)||"hi","--input",JSON.stringify([{text:t}]),"--espeak_data","/espeak-ng-data"]); try{ return out ? JSON.parse(out).phoneme_ids||[] : []; }catch(e){ return []; } };
+ if(onP) onP(100);
+ return {sess:sess, cfg:cfg, phon:phon};
+}
+function pvLoadOnce(onP,sig){ if(PV) return Promise.resolve(PV); if(!PVL){ PVL=pvLoad(onP,sig).then(p=>{ PV=p; return p; },e=>{ PVL=null; throw e; }); } return PVL; }
+async function pvSynth(P,text){
+ const ids=P.phon(text); if(ids.length<6) return null;
+ const I=P.cfg.inference||{}, sc=[I.noise_scale!=null?I.noise_scale:0.667, I.length_scale!=null?I.length_scale:1, I.noise_w!=null?I.noise_w:0.8];
+ const L=BigInt(ids.length), feeds={input:new ort.Tensor("int64",BigInt64Array.from(ids,x=>BigInt(x)),[1,ids.length]), input_lengths:new ort.Tensor("int64",BigInt64Array.from([L]),[1]), scales:new ort.Tensor("float32",Float32Array.from(sc),[3])};
+ if((P.cfg.num_speakers||1)>1) feeds.sid=new ort.Tensor("int64",BigInt64Array.from([BigInt(0)]),[1]);
+ const r=await P.sess.run(feeds), a=r[P.sess.outputNames[0]].data; let m=0;
+ for(let i=0;i<a.length;i++){ const v=a[i]<0?-a[i]:a[i]; if(v>m) m=v; }
+ const k=0.9/Math.max(m,0.01), o=new Float32Array(a.length); for(let i=0;i<a.length;i++) o[i]=a[i]*k;
+ return o;
+}
+// बोलने लायक छोटे टुकड़े: वाक्य "।" या "." पर, बहुत लंबा वाक्य अल्पविराम पर
+function pvChunks(t){
+ const out=[]; String(t).replace(/([^\d\s])\.\s+/g,"$1.\n").replace(/([।!?])\s*/g,"$1\n").split("\n").forEach(s=>{ s=s.trim(); if(!s) return;
+  if(s.length<=170){ out.push({t:s,g:0.3}); return; }
+  let cur=""; s.replace(/([,;:])\s+/g,"$1\n").split("\n").forEach(p=>{ if(cur && (cur+" "+p).length>170){ out.push({t:cur,g:0.15}); cur=p; } else cur=cur?cur+" "+p:p; });
+  if(cur) out.push({t:cur,g:0.3}); });
+ return out;
+}
+function pvCtx(){ try{ if(!PVCTX) PVCTX=new (window.AudioContext||window.webkitAudioContext)(); if(PVCTX.state==="suspended") PVCTX.resume(); }catch(e){ PVCTX=null; } return PVCTX; }
+async function pvSpeak(text,onEnd){
+ const ctx=pvCtx(), run={stop:false,srcs:[]}; PVRUN=run;
+ const done=()=>{ if(PVRUN===run){ PVRUN=null; if(onEnd) onEnd(); } };
+ if(!ctx){ done(); return; }
+ let t=0, last=null;
+ try{
+  for(const p of pvChunks(text)){
+   if(run.stop) return;
+   await new Promise(r=>setTimeout(r,0));
+   const a=await pvSynth(PV,p.t); if(run.stop) return; if(!a) continue;
+   const buf=ctx.createBuffer(1,a.length,(PV.cfg.audio&&PV.cfg.audio.sample_rate)||22050); buf.copyToChannel(a,0);
+   const s=ctx.createBufferSource(); s.buffer=buf; s.connect(ctx.destination);
+   t=Math.max(t,ctx.currentTime+0.05); s.start(t); run.srcs.push(s); t+=buf.duration+p.g; last=s;
+  }
+ }catch(e){ if(!last){ done(); return; } }
+ if(last) last.onended=done; else done();
+}
+function pvStop(){ const r=PVRUN; PVRUN=null; if(r){ r.stop=true; r.srcs.forEach(s=>{ try{ s.onended=null; s.stop(); }catch(e){} }); } }
+// पहली बार: किसान से पूछें
+function pvAsk(b,txt,dev){
+ const old=$("pvSheet"); if(old) old.remove();
+ const sh=el("div","pvs"); sh.id="pvSheet"; sh.setAttribute("role","dialog"); sh.setAttribute("aria-label","पुरुष आवाज");
+ const inn=el("div","in"); sh.appendChild(inn);
+ const close=()=>{ sh.remove(); };
+ const draw=(st,pc)=>{ inn.textContent="";
+  inn.appendChild(el("b",null,"पुरुष आवाज में सुनें"));
+  if(st==="ask"){
+   inn.appendChild(el("p",null,"यह आवाज एक बार डाउनलोड करनी होगी (लगभग 75 MB)। उसके बाद यह फोन में रहेगी और बिना इंटरनेट के भी चलेगी। Wi-Fi या अच्छे नेटवर्क पर डाउनलोड करें।"));
+  } else if(st==="dl"){
+   inn.appendChild(el("p",null,"आवाज डाउनलोड हो रही है: "+pc+"%। ऐप खुला रखें।"));
+   const bar=el("div","pvbar"), i=document.createElement("i"); i.style.width=pc+"%"; bar.appendChild(i); inn.appendChild(bar);
+  } else if(st==="err"){
+   inn.appendChild(el("p",null,"आवाज डाउनलोड नहीं हुई। इंटरनेट देखकर फिर कोशिश करें।"));
+  }
+  const row=el("div","row"); inn.appendChild(row);
+  if(st==="ask"||st==="err"){
+   const go=el("button","go",st==="err"?"फिर कोशिश करें":"आवाज डाउनलोड करें"); go.type="button"; go.id="pvGo"; row.appendChild(go);
+   go.onclick=()=>{ pvCtx(); const ac=window.AbortController?new AbortController():null; sh.ac=ac; draw("dl",0);
+    pvLoadOnce(p=>{ if(sh.isConnected && sh.dataset.st!=="err"){ const q=sh.querySelector(".pvbar i"), tx=sh.querySelector("p"); if(q) q.style.width=p+"%"; if(tx) tx.textContent="आवाज डाउनलोड हो रही है: "+p+"%। ऐप खुला रखें।"; } }, ac&&ac.signal)
+     .then(()=>{ if(!sh.isConnected) return; close(); spkStop(); SPK=b; b.textContent="रोकें"; pvSpeak(txt,()=>spkReset(b)); })
+     .catch(e=>{ if(!sh.isConnected) return; sh.dataset.st="err"; draw("err"); }); };
+   if(dev){ const ph=el("button","alt","फोन की आवाज से सुनें"); ph.type="button"; ph.id="pvPhone"; row.appendChild(ph);
+    ph.onclick=()=>{ SPV="phone"; close(); spkStop(); devSpeak(b,txt); }; }
+   const no=el("button","alt","बंद करें"); no.type="button"; no.onclick=close; row.appendChild(no);
+  } else {
+   const no=el("button","alt","डाउनलोड रोकें"); no.type="button"; no.onclick=()=>{ if(sh.ac) sh.ac.abort(); close(); }; row.appendChild(no);
+  }
+ };
+ draw("ask"); document.body.appendChild(sh);
+ const g=$("pvGo"); if(g) g.focus();
+}
+async function pvStart(b,txt,dev){
+ SPK=b;
+ if(PV){ b.textContent="रोकें"; pvSpeak(txt,()=>spkReset(b)); return; }
+ b.textContent="रुकिए…";
+ const have=await pvHave(); if(SPK!==b) return;
+ if(have){
+  try{ await pvLoadOnce(); }catch(e){}
+  if(SPK!==b) return;
+  if(PV){ b.textContent="रोकें"; pvSpeak(txt,()=>spkReset(b)); return; }
+  SPV="phone"; if(dev){ devSpeak(b,txt); return; } spkReset(b); return;
+ }
+ spkReset(b); pvAsk(b,txt,dev);
+}
 
 /* ---- किसान की समस्या और सुझाव: लिखकर और फोटो के साथ भेजना ---- */
 const FB_WA="919592768006";   // WhatsApp नंबर जिस पर किसान का संदेश खुलता है
