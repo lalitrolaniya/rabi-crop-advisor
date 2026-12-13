@@ -12,7 +12,7 @@ No login, no install, no cost. Works on any phone browser. The app always opens 
 |---|---|
 | बुवाई कैलेंडर (Sowing calendar) | Sowing time, seed quantity, spacing, seed treatment; enter the sowing date to get dated reminders for sprays, urea and irrigation |
 | खरपतवार (Weeds) | Herbicide, time of spray and dose for each crop, with a filter for weed type and spray timing |
-| खाद-उर्वरक (Fertilizer) | N-P-K dose converted to bags and kg of urea, DAP, SSP or NPK, with split timing. If the farmer drilled only DAP at sowing (केवल DAP), he enters how much, in kg or bags, per bigha or for the whole field; the nitrogen in that DAP is taken off and the urea for the later doses is worked out again. Pulses get no urea after sowing; rainfed crops get the rest of the urea only when there is moisture |
+| खाद-उर्वरक (Fertilizer) | N-P-K dose converted to bags and kg of urea, DAP, SSP or NPK, with split timing. If the farmer drilled only DAP at sowing (केवल DAP), he enters how much, in kg or bags, per bigha or for the whole field; the nitrogen in that DAP is taken off and the urea for the later doses is worked out again. Pulses get no urea after sowing; rainfed crops get the rest of the urea only when there is moisture. On irrigated fields the tab asks how water is given; with sprinklers it also shows the amount for one sprinkler line (see below) |
 | कीट-रोग (Insects and diseases) | A short list of insects and diseases with their symptoms; tapping one opens its insecticide or fungicide doses, with waiting period where the label gives one |
 | कमी के लक्षण (Deficiency symptoms) | Leaf symptoms and correction for 8 nutrients: N, P, K, S, Zn, Fe, Mn, B |
 | समस्या या सुझाव भेजें (Send a problem or suggestion) | The farmer writes, speaks or records the problem, adds up to 3 photos and sends it to the compilers |
@@ -83,7 +83,7 @@ The "खरपतवार" tab has a moving demo after the crop introduction, w
 
 ## Tank cleaning after 2,4-D or glyphosate
 
-Shown on every 2,4-D and glyphosate card in all crops and districts, in the rules of the weed, pest, fertilizer and deficiency tabs, and in the last scene of the spray demo.
+Shown on every 2,4-D and glyphosate card in all crops and districts, in the rules of the weed tab, and in the last scene of the spray demo. The pest tab of broad-leaved crops carries a one-line caution with a button that opens the method in the weed tab, and the deficiency tab carries a one-line caution. The fertilizer tab does not repeat it.
 
 - The amounts follow the tank chosen in the app. A hand sprayer is filled for each wash; a tractor tank is washed with one tenth of its volume each time (50 litres for 500 litres), with 5 g washing soda per litre and, after 2,4-D ester, 40 ml kerosene per litre. The steps below are for a 15 litre tank.
 - Spray out what is left and do not keep the mix in the tank overnight; rinse twice with clean water.
@@ -92,6 +92,16 @@ Shown on every 2,4-D and glyphosate card in all crops and districts, in the rule
 - Wash the nozzle, filter and lid separately, then rinse twice with clean water. Keep the wash water away from wells, drains and other crops.
 - Keep a separate tank for 2,4-D and glyphosate if possible. If the same tank must be used on mustard, chickpea, cumin or vegetables, clean it as above and first spray plain water from it on a few plants.
 - Sources: Punjab Agricultural University, Package of Practices for Rabi Crops (water then 0.5% washing soda after herbicide; separate pump if possible); NSW DPI, "Cleaning spray equipment" (2,4-D ester: 500 g washing soda, 4 L kerosene and 125 g detergent per 100 L, at least 2 hours or overnight); Cornell NRCCA (washing soda for 2,4-D salt or amine, at least 2 hours); PNW Weed Management Handbook, "Cleaning spray tanks" (triple rinse, nozzles and screens cleaned separately, test spray with water); UF/IFAS PI291 (do not leave the mix in the tank overnight); SDSU Extension, "General Cleaning Recommendations for Sprayer Equipment" (fill the tank one tenth with water and cleaning solution, run it through the boom, leave preferably overnight). The Rajasthan recommendations give no tank cleaning method.
+
+## Fertilizer for one sprinkler line
+
+On the "खाद-उर्वरक" tab, just above the first dose after sowing, the farmer is asked "पानी कैसे देंगे?" with three answers: फव्वारे से (sprinkler), खुला पानी (open flood water) and मावठ हुई है (winter rain has come).
+
+- With फव्वारे से the farmer enters the number of sprinklers in one line, the pipes between two sprinklers (1 or 2) and the pipes between two lines (2, 2.5 or 3). One pipe is taken as 20 ft, so the land watered by one line is sprinklers x spacing x line distance (20 sprinklers at 40 ft, lines 50 ft apart = 3716 m²). This area is also shown in the land unit the farmer chose.
+- Every dose after sowing then shows the amount for one line under the per-hectare rate, next to the amount for the whole field. The dose at sowing never shows it, because that fertilizer is drilled over the whole field. The sowing calendar, the today's work card and the shared text carry the per-line amount too.
+- In the "जैविक खाद और अन्य" card, urea given after each cutting of a fodder crop shows the per-line amount, and zinc, manganese and ferrous sulphate show it as "बाद में छिड़कना हो तो" (if broadcast later). Gypsum, sulphur and potash show no per-line amount.
+- With खुला पानी or मावठ हुई है only the whole-field amount is shown.
+- The question is not asked for unirrigated fields (असिंचित, बारानी, पेटा काश्त) or where nothing is given after sowing. The land step is not affected.
 
 ## Yield estimate tab
 
@@ -111,7 +121,7 @@ The "उपज का अंदाजा" tab estimates yield from counts in the
 - For a problem (not for a suggestion) the form also asks, all optional: the crops grown in this field in the last four seasons; the source of irrigation water and, for groundwater, whether it is sweet or saline with TDS or EC if tested; and the soil, either from a soil test report (texture, pH, EC) or as judged by look and feel, or in the farmer's own words. These go inside the message text, so the Google script needs no change.
 - The Google script emails the owner of the sheet for every new message, with the photos attached. After replacing the script code, run `setup` once (it sends a test mail) and publish a new deployment version.
 - Reply tracking: each message row has Status (starts as New), Reply given and Replied on columns for the compiler to fill.
-- Usage count: once a day per crop and district, the app sends only the crop and district name. The script adds it to a "Usage" sheet (Date, District, Crop, Opens). No name, number or location is sent.
+- Usage count: once a day for each crop and district on a phone, the app sends only the crop and district name. The script adds it to a "Usage" sheet (Date, District, Crop, Opens). No name, number or location is sent. Automated test browsers are not counted.
 - Own photo gallery: `setup` makes a Drive folder "Rabi app photo gallery" with the folders खरपतवार and कीट-रोग. A photo put there shows in the app under that tab, with the file name as its caption. A file named "फसल - नाम" shows only for that crop. Photos in these folders can be seen by anyone with the link.
 - Once a crop is chosen, the box is headed with that crop and shows its common problems as tap buttons. Tapping a button changes the grey example inside the box to that problem; nothing is typed for the farmer. The tapped problems go with the message, and if the app has advice on that problem for the farmer's district, a "सलाह देखें" button opens it.
 - Up to 3 photos can be added from the camera or the gallery. The app shrinks each photo before sending.
@@ -134,6 +144,8 @@ The sheet side is a small Google Apps Script web app, in `apps-script/Code.gs`. 
 - Share button to send the app to other farmers, and the Kisan Call Centre number (1800-180-1551) with a call button
 - Full tanks and the dose for the last part-filled tank
 - Cost for the field from the pack price
+- Notes, cautions and sources appear only in the tab and for the crop they belong to; the source list at the bottom shows the sources of the open tab
+- Amounts under 1 kg are shown in grams
 - Shop slip: a list of what to buy, sent by WhatsApp or copied
 - Listen button that reads a card aloud in the app's own Hindi male voice (see the voice note under Tabs)
 - Large text switch
