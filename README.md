@@ -12,7 +12,7 @@ No login, no install, no cost. Works on any phone browser. The app always opens 
 |---|---|
 | बुवाई कैलेंडर (Sowing calendar) | Sowing time, seed quantity, spacing, seed treatment; enter the sowing date to get dated reminders for sprays, urea and irrigation |
 | खरपतवार (Weeds) | Herbicide, time of spray and dose for each crop, with a filter for weed type and spray timing |
-| खाद-उर्वरक (Fertilizer) | N-P-K dose converted to bags and kg of urea, DAP, SSP or NPK, with split timing |
+| खाद-उर्वरक (Fertilizer) | N-P-K dose converted to bags and kg of urea, DAP, SSP or NPK, with split timing. If the farmer drilled only DAP at sowing (केवल DAP), he enters how much, in kg or bags, per bigha or for the whole field; the nitrogen in that DAP is taken off and the urea for the later doses is worked out again. Pulses get no urea after sowing; rainfed crops get the rest of the urea only when there is moisture |
 | कीट-रोग (Insects and diseases) | A short list of insects and diseases with their symptoms; tapping one opens its insecticide or fungicide doses, with waiting period where the label gives one |
 | कमी के लक्षण (Deficiency symptoms) | Leaf symptoms and correction for 8 nutrients: N, P, K, S, Zn, Fe, Mn, B |
 | समस्या या सुझाव भेजें (Send a problem or suggestion) | The farmer writes, speaks or records the problem, adds up to 3 photos and sends it to the compilers |

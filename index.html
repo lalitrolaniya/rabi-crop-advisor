@@ -278,6 +278,14 @@ details.legend>summary{font-family:var(--body);font-size:calc(13.5px*var(--fs));
 details.legend>summary .tag{margin:0 3px 0 0}
 details.legend>div{margin-top:5px}
 .tip{margin-top:8px;font-size:calc(14px*var(--fs));background:var(--warn-soft);border-radius:8px;padding:6px 10px}
+.tip div+div{margin-top:4px}
+.dapbox{margin-top:12px}
+.dapq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px}
+.dapq input,.dapq select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:calc(17px*var(--fs));min-height:46px}
+.dapq select{font-size:calc(15px*var(--fs))}
+.daph{font-size:calc(13px*var(--fs));color:var(--muted);margin-top:6px}
+.dapw{font-size:calc(13.5px*var(--fs));color:var(--warn);font-weight:700;margin-top:4px}
+.dapw:empty{display:none}
 .notes{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:10px 14px 10px 30px;margin:4px 0 0}
 .notes li{margin:3px 0}
 .none{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px}
@@ -1025,8 +1033,27 @@ const FERT = {
 const COMBOS = [
  {id:"dap", label:"यूरिया + DAP"},
  {id:"ssp", label:"यूरिया + सिंगल सुपर फॉस्फेट"},
- {id:"npk", label:"यूरिया + NPK 12:32:16"}
+ {id:"npk", label:"यूरिया + NPK 12:32:16"},
+ {id:"dapo", label:"केवल DAP"}
 ];
+// बुवाई पर केवल DAP: किसान ने कितनी DAP डाली, उसी से नत्रजन घटाकर आगे की यूरिया निकाली जाती है
+const LEG=["चना","मसूर","मटर (दाना)","मेथी","रिजका","बरसीम"];   // दलहनी फसलें: बुवाई के बाद यूरिया नहीं
+function dapUnits(u, ha){ const o=[]; if(!u.custom){ const s=uShort(u); o.push(["ku","किलो प्रति "+s],["bu","बोरी (50 किलो) प्रति "+s]); }
+ if(ha>0) o.push(["kt","किलो, पूरे खेत में"],["bt","बोरी (50 किलो), पूरे खेत में"]); return o; }
+function dapToHa(q, unit, u, ha){ const hpu=u.m2/10000;
+ return unit==="bu" ? q*50/hpu : unit==="kt" ? (ha>0 ? q/ha : NaN) : unit==="bt" ? (ha>0 ? q*50/ha : NaN) : q/hpu; }
+function dapFromHa(v, unit, u, ha){ const hpu=u.m2/10000;
+ return unit==="bu" ? v*hpu/50 : unit==="kt" ? v*ha : unit==="bt" ? v*ha/50 : v*hpu; }
+// किसान की भरी DAP, किलो प्रति हेक्टेयर में। प्रति बीघा वाली मात्रा उसी बीघा के नाप से (S.dapM2), पूरे खेत वाली आज के खेत के नाप से।
+function dapState(){
+ if(!(S.dapFor===CROPS[S.crop].name && S.dapQ>0)) return null;
+ const u=UNITS.find(x=>x.id===S.unit), ha=(S.area>0?S.area:0)*u.m2/10000, un=S.dapU||"ku"; let v;
+ if(un==="kt"||un==="bt"){ if(!(ha>0)) return null; v=(un==="bt"?S.dapQ*50:S.dapQ)/ha; }
+ else { const m2=S.dapM2>0?S.dapM2:u.m2; v=(un==="bu"?S.dapQ*50:S.dapQ)/(m2/10000); }
+ return v>0 && isFinite(v) ? v : null; }
+function dapOwn(){ return dapState()!=null; }
+function dapHaFor(c){ const v=dapState(); return v!=null ? v : c.P/0.46; }
+function dapFmt(v, unit){ return (unit==="bu"||unit==="bt") ? String(Math.round(v*100)/100) : String(v<10 ? Math.round(v*10)/10 : Math.round(v)); }
 const GRADES = [
  ["यूरिया","46","","",""],["DAP (डाई अमोनियम फॉस्फेट)","18","46","",""],["सिंगल सुपर फॉस्फेट (SSP)","","16","","गंधक 12%"],
  ["म्यूरेट ऑफ पोटाश (MOP)","","","60",""],["NPK 12:32:16","12","32","16",""],["अमोनियम सल्फेट","20.5","","",""],
@@ -1045,6 +1072,28 @@ function fertPlan(c, combo){
  // returns per-hectare product list for each split
  const Nb = c.N*c.splits[0][1];
  let basal=[], note="";
+ if(c.P>0 && combo==="dapo"){
+  const dap=dapHaFor(c), nd=dap*0.18, pd=dap*0.46, rest=Math.max(0,c.N-nd);
+  const leg=LEG.indexOf(CROPS[S.crop].name)>=0, dry=/असिंचित|बारानी/.test(c.label);
+  const lb0=c.splits[0][0], out=[{t:lb0, items:[["DAP", dap, 50]]}], t0=[], tips={0:t0};
+  t0.push("इतनी DAP से "+nn(nd)+" किलो नत्रजन और "+nn(pd)+" किलो फॉस्फोरस प्रति हेक्टेयर मिलता है।");
+  if(pd<c.P-1) t0.push("फॉस्फोरस सिफारिश ("+nn(c.P)+" किलो) से "+nn(c.P-pd)+" किलो कम है।");
+  else if(pd>c.P+1) t0.push("फॉस्फोरस सिफारिश ("+nn(c.P)+" किलो) से "+nn(pd-c.P)+" किलो अधिक है।");
+  if(c.K>0) t0.push("केवल DAP से पोटाश नहीं मिलती। इस फसल में "+nn(c.K)+" किलो पोटाश (म्यूरेट ऑफ पोटाश "+nn(c.K/0.6)+" किलो) प्रति हेक्टेयर की सिफारिश है।");
+  const later=c.splits.slice(1);
+  if(later.length){
+   const fs=later.reduce((a,x)=>a+x[1],0), eq=later.every(x=>Math.abs(x[1]-later[0][1])<1e-6);
+   later.forEach(x=>{ const q=rest*x[1]/fs/0.46; out.push({t:x[0], items: q>0.5 ? [["यूरिया", q, 45]] : []}); });
+   tips[1]=[ rest>0.5
+    ? lb0+" यूरिया नहीं डाली, इसलिए कुल "+nn(c.N)+" किलो नत्रजन में से DAP की "+nn(nd)+" किलो घटाकर बाकी "+nn(rest)+" किलो नत्रजन की यूरिया "+(later.length>1 ? "आगे की "+later.length+" किस्तों में "+(eq?"बराबर बाँटी है।":"सिफारिश के अनुपात में बाँटी है।") : "इस किस्त में दी है।")
+    : "DAP से ही पूरी नत्रजन मिल गई, इसलिए आगे यूरिया की जरूरत नहीं है।" ];
+  } else if(rest>0.5){
+   if(leg) t0.push("दलहनी फसल की जड़ों की गाँठें खुद नत्रजन बनाती हैं, इसलिए बुवाई के बाद यूरिया न डालें।");
+   else { out.push({t: dry ? "मावठ या बारिश से नमी होने पर" : "पहली सिंचाई पर", items:[["यूरिया", rest/0.46, 45]]});
+    tips[1]=[lb0+" यूरिया नहीं डाली, इसलिए DAP की "+nn(nd)+" किलो नत्रजन घटाकर बाकी "+nn(rest)+" किलो नत्रजन की यूरिया "+(dry ? "नमी होने पर डालें। सूखी मिट्टी में यूरिया न डालें।" : "पहली सिंचाई पर डालें।")]; }
+  }
+  return {plan:out, note:"", tips:tips};
+ }
  if(c.P>0){
   if(combo==="dap"){ const dap=c.P/0.46, nd=dap*0.18;
    basal.push(["DAP", dap, 50]);
@@ -1083,14 +1132,19 @@ function fertRender(){
  const opt=el("div","opt");
  if(f.conds.length>1){ const d=el("div"); d.appendChild(el("div","lab","खेत की स्थिति")); const ch=el("div","chips");
   f.conds.forEach((x,i)=>{const b=el("button","chip",x.label); b.type="button"; b.setAttribute("aria-pressed",String(i===S.cond)); b.onclick=()=>{S.cond=i; calc();}; ch.appendChild(b);}); d.appendChild(ch); opt.appendChild(d); }
- if(c.P>0){ const d=el("div"); d.appendChild(el("div","lab","कौन सी खाद उपलब्ध है")); const ch=el("div","chips");
-  COMBOS.forEach(x=>{const b=el("button","chip",x.label); b.type="button"; b.setAttribute("aria-pressed",String(x.id===S.combo)); b.onclick=()=>{S.combo=x.id; calc();}; ch.appendChild(b);}); d.appendChild(ch); opt.appendChild(d); }
+ if(c.P>0){ const d=el("div"); d.appendChild(el("div","lab","बुवाई पर कौन सी खाद")); const ch=el("div","chips");
+  COMBOS.forEach(x=>{const b=el("button","chip",x.label); b.type="button"; b.setAttribute("aria-pressed",String(x.id===S.combo)); b.onclick=()=>{S.combo=x.id; calc();}; ch.appendChild(b);}); d.appendChild(ch);
+  if(S.combo==="dapo") d.appendChild(dapBox(c,u,ha,()=>paint()));
+  opt.appendChild(d); }
  if(opt.childNodes.length) R.appendChild(opt);
  const npk=el("div","npk");
  [["नत्रजन (N)",c.N],["फॉस्फोरस (P₂O₅)",c.P],["पोटाश (K₂O)",c.K]].forEach(x=>{const d=el("div"); d.appendChild(el("small",null,x[0]+" प्रति हेक्टेयर")); d.appendChild(el("b","num", x[1]>0 ? nn(x[1])+" किलो" : "सिफारिश नहीं")); npk.appendChild(d);});
  R.appendChild(npk);
+ const box=el("div"); R.appendChild(box);
+ function paint(){ box.textContent="";
+ const R=box;
  const res=fertPlan(c, S.combo);
- const lines=[crop.name+" खाद | "+num(area)+" "+u.name+" | N-P-K "+nn(c.N)+"-"+nn(c.P)+"-"+nn(c.K)+" किलो/हे."];
+ const lines=[crop.name+" खाद | "+num(area)+" "+u.name+" | N-P-K "+nn(c.N)+"-"+nn(c.P)+"-"+nn(c.K)+" किलो/हे."+(S.combo==="dapo"&&c.P>0?" | बुवाई पर केवल DAP":"")];
  res.plan.forEach((sp,i)=>{
   const card=el("div","card sched");
   const h3=el("h3",null,sp.t); h3.appendChild(el("span",null, num(area)+" "+uShort(u)+" के लिए")); card.appendChild(h3);
@@ -1101,7 +1155,8 @@ function fertRender(){
    d.appendChild(left); d.appendChild(el("b","num",kg(q))); items.appendChild(d);
    lines.push(sp.t+": "+it[0]+" "+kg(q)); });
   card.appendChild(items);
-  if(i===0 && res.note) card.appendChild(el("div","tip",res.note));
+  const tl=(res.tips && res.tips[i]) || (i===0 && res.note ? [res.note] : []);
+  if(tl.length){ const t=el("div","tip"); tl.forEach(x=>t.appendChild(el("div",null,x))); card.appendChild(t); }
   R.appendChild(card);
  });
  if(f.fym || f.extras.length){
@@ -1115,6 +1170,40 @@ function fertRender(){
  R.appendChild(fertCostCard(crop, ha, area, u.name));
  const acts=el("div","acts"); acts.appendChild(slipBtn("f:"+S.crop)); acts.appendChild(speakBtn(()=>lines.join("। "))); R.appendChild(acts);
  R.appendChild(shareRow(lines));
+ }
+ paint();
+}
+
+/* बुवाई पर केवल DAP: कितनी डाली, किस इकाई में */
+function dapBox(c,u,ha,onChange){
+ const w=el("div","dapbox"), rec=c.P/0.46;
+ w.appendChild(el("div","lab","कितनी DAP डाली (या डालेंगे)?"));
+ const row=el("div","dapq"), inp=el("input"), sel=el("select");
+ inp.type="number"; inp.inputMode="decimal"; inp.min="0"; inp.step="any"; inp.setAttribute("aria-label","DAP की मात्रा");
+ sel.setAttribute("aria-label","DAP की मात्रा किसमें");
+ const opts=dapUnits(u,ha); if(!opts.length) return w;
+ let unit=S.dapU||"ku"; if(!opts.some(o=>o[0]===unit)) unit=opts[0][0];
+ opts.forEach(o=>{ const op=el("option",null,o[1]); op.value=o[0]; sel.appendChild(op); }); sel.value=unit;
+ const own=dapState();
+ if(own!=null){
+  const same = unit===(S.dapU||"ku") && (unit==="kt"||unit==="bt"||!(S.dapM2>0)||Math.abs(S.dapM2-u.m2)<0.01);
+  if(!same){ S.dapQ=+dapFmt(dapFromHa(own,unit,u,ha),unit); S.dapU=unit; S.dapM2=u.m2; save(); }   // खेत की इकाई बदली: मात्रा प्रति हेक्टेयर वही रहे
+  inp.value=String(S.dapQ);
+ } else inp.value=dapFmt(dapFromHa(rec,unit,u,ha),unit);
+ row.appendChild(inp); row.appendChild(sel); w.appendChild(row);
+ const hint=el("div","daph"), warn=el("div","dapw");
+ hint.textContent="सिफारिश के हिसाब से "+(u.custom ? "पूरे खेत में "+kg(rec*ha) : "1 "+uShort(u)+" में "+kg(rec*u.m2/10000)+(ha>0?", पूरे खेत में "+kg(rec*ha):""))+" DAP चाहिए। आपने जितनी डाली, वह भरें।";
+ w.appendChild(hint); w.appendChild(warn);
+ const check=v=>{ warn.textContent = v>400 ? "यह मात्रा बहुत अधिक है ("+kg(v)+" प्रति हेक्टेयर)। एक बार जाँच लें।" : (v>0 && v<5) ? "यह मात्रा बहुत कम है। एक बार जाँच लें।" : ""; };
+ inp.oninput=()=>{ const q=parseFloat(inp.value);
+  if(!(q>0)){ warn.textContent="DAP की मात्रा भरें।"; return; }
+  S.dapQ=q; S.dapU=sel.value; S.dapM2=u.m2; S.dapFor=CROPS[S.crop].name; save(); check(dapToHa(q,sel.value,u,ha)); onChange(); };
+ sel.onchange=()=>{ const nu=sel.value;
+  if(dapOwn()){ S.dapU=nu; S.dapM2=u.m2; }   // किसान ने अपनी संख्या भरी है: संख्या वही रहे, इकाई बदले
+  else { S.dapU=nu; inp.value=dapFmt(dapFromHa(rec,nu,u,ha),nu); }
+  save(); const q=parseFloat(inp.value); if(q>0) check(dapToHa(q,nu,u,ha)); onChange(); };
+ if(dapOwn()) check(dapHaFor(c));
+ return w;
 }
 
 /* ---------- Deficiency guide ---------- */
