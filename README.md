@@ -181,7 +181,7 @@ The doses are general recommendations. Read the product label before use and tak
 
 ## Credit
 
-Compiled by Dr. Lalit Kumar Rolaniya and Dr. Ram Lal Jat.
+Guidance: Dr. Ram Lal Jat. Compiled by Dr. Lalit Kumar Rolaniya.
 
 ## License
 
